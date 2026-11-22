@@ -178,6 +178,193 @@ function sectionScan() {
   check('26. search_kb.js に quarantine の文字列が存在しない', !/quarantine/i.test(skb));
 }
 
+// ---- 取得テスト用モック gh -------------------------------------------------
+const fetchLib = require('./lib/intake_fetch.js');
+const COMMIT = 'a'.repeat(40);
+
+/** repo 定義から ghRunner を作る。呼び出し記録 calls を持つ（ネットワーク不使用） */
+function mockGh(def) {
+  const blobs = new Map();
+  const tree = def.entries.map((e) => {
+    const content = e.content === undefined ? Buffer.from('# doc\n') : Buffer.from(e.content);
+    const realSha = fetchLib.gitBlobSha1(content);
+    const sha = e.sha || realSha;
+    if (e.type !== 'commit') blobs.set(sha, e.blobOverride ? Buffer.from(e.blobOverride) : content);
+    return { path: e.path, mode: e.mode || '100644', type: e.type || 'blob', sha: e.type === 'commit' ? 'b'.repeat(40) : sha, size: e.size !== undefined ? e.size : content.length };
+  });
+  const calls = [];
+  const runner = (args) => {
+    calls.push(args.join(' '));
+    if (args[0] !== 'api') throw new Error('unexpected gh subcommand');
+    const ep = args[1];
+    let m;
+    if ((m = ep.match(/^repos\/([^/]+)\/([^/]+)\/commits\/(.+)$/))) {
+      if (def.refs && !def.refs.includes(m[3])) throw new Error('404');
+      return JSON.stringify({ sha: def.commit || COMMIT });
+    }
+    if ((m = ep.match(/^repos\/[^/]+\/[^/]+\/git\/trees\/([0-9a-f]{40})\?recursive=1$/))) {
+      if (m[1] !== (def.commit || COMMIT)) throw new Error('404');
+      return JSON.stringify({ sha: m[1], tree, truncated: !!def.truncated });
+    }
+    if ((m = ep.match(/^repos\/[^/]+\/[^/]+\/git\/blobs\/([0-9a-f]{40})$/))) {
+      const b = blobs.get(m[1]);
+      if (!b) throw new Error('404');
+      return JSON.stringify({ sha: m[1], encoding: 'base64', size: b.length, content: b.toString('base64').replace(/(.{60})/g, '$1\n') });
+    }
+    throw new Error(`unexpected endpoint ${ep}`);
+  };
+  runner.calls = calls;
+  return runner;
+}
+
+function readManifest(qdir) { return JSON.parse(fs.readFileSync(path.join(qdir, 'manifest.json'), 'utf8')); }
+function fresh(name) { const r = path.join(SANDBOX, name); fs.mkdirSync(r, { recursive: true }); return r; }
+function throwsIntake(fn) { try { fn(); return false; } catch (e) { return e instanceof fetchLib.IntakeError; } }
+
+function sectionFetch() {
+  console.log('--- 取得（11-19）');
+  const U = 'https://github.com/octo/skills';
+
+  // blob SHA-1 既知ベクタ（git hash-object で生成）
+  check('V1. git blob SHA-1 既知ベクタ（空ファイル / hello\\n）',
+    fetchLib.gitBlobSha1(Buffer.alloc(0)) === 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    && fetchLib.gitBlobSha1(Buffer.from('hello\n')) === 'ce013625030ba8dba906f756967f9e9ca394464a');
+
+  // 11 パス検証
+  {
+    const root = fresh('q11');
+    const badPaths = ['../evil.md', 'a/../../evil.md', '/abs.md', 'C:/x.md', 'a\\b.md', 'a.md:x', 'CON.md', 'dir/com1.txt', 'lpt9.json', 'Nul.md',
+      'end.md.', 'sp.md ', 'dir./x.md', 'ctl\u0007.md', 'zw\u200B.md', 'a//b.md'];
+    const entries = [...badPaths.map((p) => ({ path: p })), { path: 'good.md' }];
+    const r = fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries }), quarantineRoot: root });
+    const mf = readManifest(r.qdir);
+    check('11a. 不正パスはすべて bad_path で拒否、good.md のみ取得', mf.files.length === 1 && mf.files[0].path === 'good.md' && mf.skipped.filter((s) => s.reason === 'bad_path').length === badPaths.length, JSON.stringify(mf.skipped.map((s) => s.reason)));
+    check('11b. 隔離外（root の親や sandbox 直下）に evil/abs/x ファイルが作られない',
+      !fs.existsSync(path.join(root, 'evil.md')) && !fs.existsSync(path.join(root, '..', 'evil.md')) && !fs.existsSync(path.join(SANDBOX, 'evil.md')) && !fs.existsSync(path.join(root, r.intake_id, 'evil.md')));
+    const inside = listTree(r.qdir).filter((p) => fs.statSync(p).isFile()).map((p) => path.relative(r.qdir, p).split(path.sep).join('/')).sort();
+    check('11c. 隔離ディレクトリ内のファイルは files/good.md と manifest.json のみ', JSON.stringify(inside) === JSON.stringify(['files/good.md', 'manifest.json']), inside.join(','));
+    check('11d. validateRelPath 単体: 正常パスは通る', fetchLib.validateRelPath('skills/foo/SKILL.md') === null && fetchLib.validateRelPath('日本語/メモ.md') === null);
+    check('11e. isInside は兄弟接頭辞を誤認しない', !fetchLib.isInside(path.join(root, 'files'), path.join(root, 'files2', 'x')) && fetchLib.isInside(path.join(root, 'files'), path.join(root, 'files', 'x')));
+  }
+
+  // 12-14
+  {
+    const root = fresh('q12');
+    const entries = [
+      { path: 'link.md', mode: '120000', content: '../../etc/passwd' },
+      { path: 'sub', mode: '160000', type: 'commit' },
+      { path: 'run.py', content: 'print(1)' }, { path: 'x.sh', content: 'echo' }, { path: 'a.ps1', content: 'x' }, { path: 'b.exe', content: 'MZ' },
+      { path: 'ok.md' },
+    ];
+    const runner = mockGh({ entries });
+    const r = fetchLib.fetchGithub(U, { ghRunner: runner, quarantineRoot: root });
+    const mf = readManifest(r.qdir);
+    const reason = (p) => (mf.skipped.find((s) => s.path === p) || {}).reason;
+    check('12. symlink（mode 120000）→ 取得されず skipped: symlink', reason('link.md') === 'symlink' && !mf.files.some((f) => f.path === 'link.md'));
+    check('13. submodule（mode 160000）→ skipped: submodule', reason('sub') === 'submodule');
+    check('14a. .py .sh .ps1 .exe は取得されず not_allowed_ext', ['run.py', 'x.sh', 'a.ps1', 'b.exe'].every((p) => reason(p) === 'not_allowed_ext') && mf.files.length === 1);
+    check('14b. scripts_present: true、skipped にパス・サイズ・拡張子のみ記録', mf.scripts_present === true && mf.skipped.find((s) => s.path === 'run.py').ext === '.py' && !('content' in mf.skipped[0]));
+    check('14c. スクリプトの blob は API で取得すらしない', !runner.calls.some((c) => c.includes('/git/blobs/') && c.includes(fetchLib.gitBlobSha1(Buffer.from('print(1)')))));
+    check('14d. 取得ファイルは読み取り専用', (() => { try { fs.writeFileSync(path.join(r.qdir, 'files', 'ok.md'), 'x'); return false; } catch { return true; } })());
+    const mfHash = fetchLib.contentHash(mf.files);
+    check('14e. manifest の content_hash が path\\0sha256\\n 連結の sha256 と一致', mf.content_hash === mfHash && mf.resolved_sha === COMMIT && mf.files[0].sha256 === crypto.createHash('sha256').update('# doc\n').digest('hex'));
+    const logLike = JSON.stringify(r);
+    check('14f. fetch の要約（標準出力用）にファイル内容・パスを含まない', !/print\(1\)|run\.py|link\.md/.test(logLike));
+  }
+
+  // 15
+  {
+    const root = fresh('q15');
+    const big = 'x'.repeat(200 * 1024 + 1);
+    const entries = [{ path: 'big.md', content: big }, { path: 'lie.md', content: 'tiny', size: 10 }];
+    // 申告サイズは小さいが実体が巨大
+    entries.push({ path: 'liar.md', content: big, size: 5 });
+    const runner = mockGh({ entries });
+    const r = fetchLib.fetchGithub(U, { ghRunner: runner, quarantineRoot: root });
+    const mf = readManifest(r.qdir);
+    check('15a. 200KB 超（申告）は取得されず too_large', mf.skipped.find((s) => s.path === 'big.md').reason === 'too_large');
+    check('15b. 申告サイズを偽った巨大 blob も too_large で破棄', (mf.skipped.find((s) => s.path === 'liar.md') || {}).reason === 'too_large' && !mf.files.some((f) => f.path === 'liar.md'));
+    // 件数超過
+    const many = Array.from({ length: 205 }, (_, i) => ({ path: `d/f${String(i).padStart(3, '0')}.md`, content: `n${i}` }));
+    const r2 = fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries: many }), quarantineRoot: root, now: new Date(Date.now() + 5000) });
+    const m2 = readManifest(r2.qdir);
+    check('15c. ファイル数 200 超 → 超過分は too_many_files', m2.files.length === 200 && m2.skipped.filter((s) => s.reason === 'too_many_files').length === 5);
+    // 総量超過（190KB x 11 = 2.09MB > 2MB）
+    const chunk = 'y'.repeat(190 * 1024);
+    const heavy = Array.from({ length: 11 }, (_, i) => ({ path: `h${i}.md`, content: chunk + i }));
+    const r3 = fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries: heavy }), quarantineRoot: root, now: new Date(Date.now() + 10000) });
+    const m3 = readManifest(r3.qdir);
+    const total = m3.files.reduce((a, f) => a + f.size, 0);
+    check('15d. 総量 2MB 超 → 超過分は total_too_large、取得合計は 2MB 以下', total <= 2 * 1024 * 1024 && m3.skipped.some((s) => s.reason === 'total_too_large') && m3.files.length === 10, `${total} ${m3.files.length}`);
+  }
+
+  // 16
+  {
+    const root = fresh('q16');
+    const before = fs.existsSync(root) ? fs.readdirSync(root).length : 0;
+    check('16. truncated: true → 全体拒否（隔離ディレクトリも作らない）',
+      throwsIntake(() => fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries: [{ path: 'a.md' }], truncated: true }), quarantineRoot: root }))
+      && fs.readdirSync(root).length === before);
+  }
+
+  // 17
+  {
+    const root = fresh('q17');
+    const entries = [{ path: 'tampered.md', content: 'original', blobOverride: 'modified-by-attacker' }, { path: 'fine.md', content: 'fine' }];
+    const r = fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries }), quarantineRoot: root });
+    const mf = readManifest(r.qdir);
+    check('17. blob SHA-1 不一致 → 破棄（sha_mismatch）、正常ファイルは取得', (mf.skipped.find((s) => s.path === 'tampered.md') || {}).reason === 'sha_mismatch' && !fs.existsSync(path.join(r.qdir, 'files', 'tampered.md')) && mf.files.length === 1);
+  }
+
+  // 18
+  {
+    const root = fresh('q18');
+    const opts = { ghRunner: mockGh({ entries: [{ path: 'a.md' }] }), quarantineRoot: root };
+    const bads = [
+      'https://x.com/someone/status/123', 'https://twitter.com/a/status/1', 'https://evil.example.invalid/octo/skills',
+      'http://github.com/octo/skills', 'https://github.com.evil.invalid/octo/skills', 'https://user@github.com/octo/skills',
+      'https://github.com:8443/octo/skills', 'https://github.com/oct$o/skills', 'https://github.com/octo/sk ills', 'https://github.com/octo',
+      'https://github.com/../skills', 'https://github.com/octo/..', 'https://github.com/octo/skills?x=1', 'ftp://github.com/octo/skills',
+      'not a url', 'https://github.com/octo/skills/issues/1', 'https://github.com/octo/skills/tree/main/..%2f..%2fx',
+    ];
+    const rejected = bads.filter((u) => !throwsIntake(() => fetchLib.fetchGithub(u, opts)));
+    check('18a. X・不正ホスト・不正 owner/repo・不正形式の URL はすべて拒否', rejected.length === 0, rejected.join(' | '));
+    check('18b. 拒否された入力では隔離ディレクトリが作られず gh も呼ばれない', fs.readdirSync(root).length === 0 && opts.ghRunner.calls.length === 0);
+    check('18c. 拒否メッセージが「中身を貼るか GitHub URL」を案内', (() => { try { fetchLib.fetchGithub('https://x.com/a/status/1', opts); } catch (e) { return /--file/.test(e.message) && /github\.com/.test(e.message); } return false; })());
+    const okUrls = ['https://github.com/octo/skills', 'https://github.com/octo/skills/', 'https://github.com/octo/skills.git', 'https://github.com/o.c-t_o/sk.ills'];
+    check('18d. 正常な GitHub URL は通る', okUrls.every((u) => { try { fetchLib.parseGithubUrl(u); return true; } catch { return false; } }));
+  }
+
+  // URL 形式: tree/blob/ref にスラッシュ
+  {
+    const root = fresh('qurl');
+    const entries = [{ path: 'skills/a/SKILL.md' }, { path: 'skills/a/ref.md' }, { path: 'skills/b/SKILL.md' }, { path: 'README.md' }];
+    const r1 = fetchLib.fetchGithub(`${U}/tree/main/skills/a`, { ghRunner: mockGh({ entries, refs: ['main'] }), quarantineRoot: root });
+    check('U1. tree/<ref>/<path> はそのパス配下のみ', readManifest(r1.qdir).files.map((f) => f.path).join() === 'skills/a/SKILL.md,skills/a/ref.md');
+    const r2 = fetchLib.fetchGithub(`${U}/blob/main/skills/b/SKILL.md`, { ghRunner: mockGh({ entries, refs: ['main'] }), quarantineRoot: root, now: new Date(Date.now() + 3000) });
+    check('U2. blob URL はそのファイル1件のみ', readManifest(r2.qdir).files.map((f) => f.path).join() === 'skills/b/SKILL.md');
+    const r3 = fetchLib.fetchGithub(`${U}/tree/feature/x/skills/b`, { ghRunner: mockGh({ entries, refs: ['feature/x'] }), quarantineRoot: root, now: new Date(Date.now() + 6000) });
+    check('U3. ref にスラッシュを含む場合も解決される', readManifest(r3.qdir).files.map((f) => f.path).join() === 'skills/b/SKILL.md');
+    check('U4. 解決できない ref は拒否', throwsIntake(() => fetchLib.fetchGithub(`${U}/tree/nope/x`, { ghRunner: mockGh({ entries, refs: ['main'] }), quarantineRoot: root })));
+    const m = readManifest(r1.qdir);
+    check('U5. intake-id が YYYYMMDD-HHMMSS-owner-repo 形式', /^\d{8}-\d{6}-octo-skills(-\d+)?$/.test(m.intake_id) && m.source.startsWith('https://github.com/octo/skills'));
+  }
+
+  // --file
+  {
+    const root = fresh('qfile');
+    const src = path.join(SANDBOX, 'pasted_in.txt');
+    fs.writeFileSync(src, '# 貼り付けたスキル\n本文\n', 'utf8');
+    const r = fetchLib.fetchFile(src, { quarantineRoot: root });
+    const mf = readManifest(r.qdir);
+    check('F1. --file は pasted.md として隔離され manifest に記録', mf.files.length === 1 && mf.files[0].path === 'pasted.md' && fs.existsSync(path.join(r.qdir, 'files', 'pasted.md')) && mf.source_type === 'file');
+    const bigf = path.join(SANDBOX, 'big_in.txt');
+    fs.writeFileSync(bigf, 'z'.repeat(200 * 1024 + 1));
+    check('F2. --file も 200KB 上限で拒否', throwsIntake(() => fetchLib.fetchFile(bigf, { quarantineRoot: root })));
+    check('F3. 存在しないファイルは拒否', throwsIntake(() => fetchLib.fetchFile(path.join(SANDBOX, 'nope.txt'), { quarantineRoot: root })));
+  }
+}
+
 /* __SECTIONS__ */
 
 function main() {
@@ -186,6 +373,7 @@ function main() {
     fs.mkdirSync(SANDBOX, { recursive: true });
     const before = new Set(listTree(ROOT));
     sectionScan();
+    sectionFetch();
     /* __RUN__ */
     // テスト19: 隔離物が sandbox 外に作られていない（sandbox と gitignore 対象外の新規パスがない）
     const after = listTree(ROOT).filter((p) => !before.has(p) && !p.startsWith(SANDBOX));
