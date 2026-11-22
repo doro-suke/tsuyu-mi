@@ -9,3 +9,7 @@ data/sample_raindrops.json
 node_modules/
 data/backups/
 data/categories/
+
+# Skill intake quarantine (external untrusted documents; repo is PUBLIC)
+data/quarantine/
+.tmp_skill_intake/
