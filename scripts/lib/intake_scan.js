@@ -120,10 +120,6 @@ function scanText(file, text, opts = {}) {
       const re = new RegExp(HIDDEN_RE.source, 'gu');
       while ((m = re.exec(ln)) !== null) {
         const cp = m[0].codePointAt(0);
-        if (i === 0 && m.index === 0 && cp === 0xFEFF) {
-          c.add(1, 'hidden_chars', 'low', 'leading_bom', ln); // 先頭 BOM は Windows 貼り付けで一般的 → low。TODO(QUESTIONS.md #2)
-          continue;
-        }
         if (first) { c.add(i + 1, 'hidden_chars', 'high', `hidden_U+${cp.toString(16).toUpperCase().padStart(4, '0')}`, ln); first = false; }
       }
       // tag 文字に隠された ASCII を復号して再スキャン
