@@ -305,6 +305,17 @@ function scanQuarantine(qdir) {
     all.push({ file: '(manifest)', line: 0, category: 'scripts_present', severity: 'medium', rule: 'scripts_present', excerpt: 'non-text/script files exist in the source (not fetched)' });
   }
 
+  // fail-closed: 取得・走査できなかったファイルがあれば NO_FLAGS にしない（未走査部分は未検査）
+  const unscanned = {};
+  for (const s of Array.isArray(manifest.skipped) ? manifest.skipped : []) {
+    const r = s && typeof s.reason === 'string' ? s.reason : 'unknown';
+    if (r === 'symlink' || r === 'submodule' || r === 'not_allowed_ext') continue;
+    unscanned[r] = (unscanned[r] || 0) + 1;
+  }
+  for (const [r, n] of Object.entries(unscanned).sort()) {
+    all.push({ file: '(manifest)', line: 0, category: 'unscanned', severity: 'medium', rule: `unscanned_${r}`.replace(/[^a-z0-9_]/g, '_'), excerpt: `${n} file(s) not fetched/scanned (${r})` });
+  }
+
   const counts = { high: 0, medium: 0, low: 0 };
   for (const f of all) counts[f.severity]++;
   return {

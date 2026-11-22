@@ -284,6 +284,9 @@ function sectionFetch() {
     const mf = readManifest(r.qdir);
     check('15a. 200KB 超（申告）は取得されず too_large', mf.skipped.find((s) => s.path === 'big.md').reason === 'too_large');
     check('15b. 申告サイズを偽った巨大 blob も too_large で破棄', (mf.skipped.find((s) => s.path === 'liar.md') || {}).reason === 'too_large' && !mf.files.some((f) => f.path === 'liar.md'));
+    // 未取得ファイルがあれば NO_FLAGS にしない（fail-closed）
+    const sc = scan.scanQuarantine(r.qdir);
+    check('15b2. too_large 等の未取得があれば判定は NO_FLAGS にならない（REVIEW 以上）', sc.verdict !== 'NO_FLAGS' && sc.findings.some((f) => f.category === 'unscanned'), sc.verdict);
     // 件数超過
     const many = Array.from({ length: 205 }, (_, i) => ({ path: `d/f${String(i).padStart(3, '0')}.md`, content: `n${i}` }));
     const r2 = fetchLib.fetchGithub(U, { ghRunner: mockGh({ entries: many }), quarantineRoot: root, now: new Date(Date.now() + 5000) });
