@@ -177,3 +177,34 @@
 - 未対応/未確認: A4（agy 版の tools 書式は未確認。Claude 版は Bash のみ案）、A6 は六花側のため差分案のみ、B2〜B6 は v1.1 判断待ち。
 
 - 追記: 41a92a4 でスキルの --note 例を固定文言に統一（V 指摘）。V は竹・無料版へ反映し受け入れ済み（同梱版で 39/41 PASS）。A4: Claude 版は tools: Bash のみ（司書の動作は未検証）。B2 優先で v1.1。
+
+## 2026-11-17 Private化に伴う Pages 404 の把握と公開可否の判断
+- 事実: `doro-suke/tsuyu-mi` は PRIVATE。GitHub Free では Private の Pages 不可のため Pages は無効（API 404）。詳細は `docs/REPORT_to_rikka_2026-11-16.md`。
+- 公開に戻す案を検討し、履歴を点検: `.env` の履歴なし。キー様文字列2件は第三者のURL内キー（raw_raindrops.json）と記事内サンプル（Bearer sk-…）で自分のキーではなく、失効不要。
+- 判断: Public には戻さない。`data/`（ブックマーク全件・他人の記事本文の転載）と履歴が公開され、取り消せないため。販売前の先出しにもなる。
+- 方針: Private のまま Cloudflare Pages（無料）に接続してページ閲覧を復旧する。ビルドコマンド空・出力ディレクトリ `/`。接続はオーナーのアカウント操作。
+- 未実施: Cloudflare Pages 接続、製品版ドキュメントへの Private 時の標準手順の反映、Actions の最新実行結果の確認。
+- コード変更なし（記録のみ）。戻し方は不要。
+- 【更新 2026-11-17】オーナーが上記の助言より先に repo を PUBLIC に戻した。現状: visibility=PUBLIC、Pages は未再有効（API 404）。`data/`（ブックマーク全件・記事転載）と履歴は公開状態。キー様文字列は第三者/サンプルのみで失効不要。
+- 次の操作（オーナー）: Settings → Pages で Source=Deploy from a branch / main / (root) を再有効化。または `gh api -X POST repos/doro-suke/tsuyu-mi/pages -f "source[branch]=main" -f "source[path]=/"`。販売前に Private へ戻す際は Cloudflare Pages へ移行。
+- 直近の Actions: 11-16 の schedule が failure（46秒）、同日の手動実行は success。schedule 失敗の原因は未調査。
+- 【復旧 2026-11-17】オーナーが `gh api -X POST repos/doro-suke/tsuyu-mi/pages`（main / root）で Pages を再有効化。反映に数分かかったが、https://doro-suke.github.io/tsuyu-mi/ の表示を確認済み（オーナー確認）。
+- 残: 11-16 の schedule 実行 failure の原因調査（明日 09:00 の結果で確認）。販売前に Private 化する場合は Cloudflare Pages へ移行。
+- 【方針確定 2026-11-17】製品化の段階で (1) Cloudflare Pages（無料・ビルドコマンド空・出力 `/`）へ接続し表示確認 → (2) その後に repo を Private 化する。順序厳守（先に Private 化すると Pages が 404 になる）。Private 化前に `data/` と履歴の公開範囲を再確認する。実施はオーナー。
+
+## 2026-11-23 スキル司書 フェーズ1（取得・隔離・機械判定・検品レポート）
+- 計画: `.claude/plans/skill-intake-phase1.md`。generator が実装、evaluator が独立評価（初回 NEEDS_REVISION → HIGH 1件を修正）。
+- 追加: `scripts/skill_intake.js`（fetch/scan/report）、`scripts/lib/intake_{fetch,scan,report}.js`、`.claude/agents/skill-inspector.md`（Read/Grep/Glob のみ）、`scripts/test_skill_intake.js`＋fixtures、`QUESTIONS.md`、`docs/skill_intake_manual_check.md`。`.gitignore` に `data/quarantine/` 等。
+- コミット: fd19b8e, 5068d90, d9cef5a, 4f2c404, 2dfa469（未push）。テスト: intake 123/0、既存 redteam 41/0・39/0。
+- 修正: 未取得ファイル(too_large等)があっても NO_FLAGS になる穴を、unscanned medium で塞いだ。
+- 未了: ①検品役サブエージェントへの `Read(.env)` deny の実機確認（手順は docs/skill_intake_manual_check.md、新エージェント認識に再起動が必要な場合あり）②プロジェクト `.claude/settings.json` へ `Read(**/.env)`・`Read(**/.env.*)` の deny 追加はオーナー判断 ③QUESTIONS.md #1(未知キー扱い)・#2(先頭BOM low) の可否。
+- 戻し方: `git revert 2dfa469 4f2c404 d9cef5a 5068d90 fd19b8e`。
+- 次: フェーズ2（別ストア data/skill_vault/・人間承認スクリプト・search_kb 連携）は別計画＋オーナーの go が必要。
+- 【追記 2026-11-23 後半】オーナー承認（一任）で決定: 先頭BOMも high に戻した（6993a05）、未知キーは「無効」維持、プロジェクト `.claude/settings.json` に `Read(**/.env)`・`Read(**/.env.*)` の deny を追加（6993a05）。実機確認: ダミー.envをサブエージェント(Explore)が権限エラーで読めないことを確認（82185ba、規則の切り分けは未了）。ダミーは削除済み。未push。戻し方: `git revert 82185ba 6993a05`（追加分）。
+- 【追記 2026-11-23 終了時】フェーズ2をオーナーが承認（計画の事前確認は不要・一任、ただし push は明示承認が必要）。`planner`(sonnet)に計画書 `.claude/plans/skill-intake-phase2.md` を依頼済み。終了時点で planner の完了通知は未受領＝**ファイルが未完成の可能性あり**。再開手順: ①計画書を読み完成度を確認（不完全なら planner に再依頼）②`advisor` で設計確認 ③`generator`→`evaluator`で実装・評価 ④未push。コード変更なし（計画書のみ・未追跡）。
+- 【訂正 2026-11-23 終了直後】planner が完了。計画書 `.claude/plans/skill-intake-phase2.md` は完成（7実装ステップ＋ステップ8=evaluator、契約23項目、未コミット）。オーナー確認論点5件（推奨案つき）: ①既存KBの出所ラベルは保存せず表示時にストア由来で決定 ②フェーズ2はルートAのみ（B/Cはフェーズ3）③外部スキルの参照を kb_feedback に記録 ④searchは外部を既定で末尾最大3件表示 ⑤承認は別ターミナル運用（Windowsの`!`ではTTY判定が偽になりうる）。限界: 同一アカウントでBashを持つエージェントは疑似端末等で承認ゲートを技術的には回避可能（連鎖ハッシュは検知のみ）。再開: 計画書→advisor→generator→evaluator。
+
+## 2026-11-23 スキル司書 フェーズ2（完了） & 定時同期復旧確認
+- **フェーズ2実装・評価完了**: `96a3a5b`〜`ac295f6`（未push）。`scripts/lib/skill_vault.js`、`scripts/lib/skill_approve.js`、`scripts/skill_approve.js`（TTY必須・打鍵照合）、`scripts/search_kb.js` 統合（遅延 require、出所ラベル固定生成、別枠最大3件、`--no-external`、`view`/`read`/`feedback vault:<id>`）、`docs/skill_approval_manual_check.md` を追加。evaluator 独立評価は PASS（受け入れ1〜23達成、指摘は `4ba9964` で修正・`QUESTIONS.md` #14 記録）。
+- **GitHub Actions `schedule` 復旧確認**: `gh run list -L 10` により 2026-11-18〜2026-11-22 の毎日 `Vesper Sync`（`schedule`）および `pages-build-deployment` がすべて `success` であることを確認。11-16 の failure（`Repository not found.`）は一時事象として解消済み。
+- **残（オーナー操作）**: `docs/skill_approval_manual_check.md` に基づく TTY 実機確認（`!` / PowerShell / Git Bash）、および `git push` 承認。
