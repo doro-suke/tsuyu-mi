@@ -224,3 +224,4 @@
 - 変えた内容: `arjun988/blender-skills` を fetch/scan/検品/report（intake_id `20261123-181049-arjun988-blender-skills`、隔離のまま・vault 未承認）。検品は危険記述なし・推奨ルートC。`scripts/lib/intake_scan.js` の `approved_en` を「承認済みの主張」形に限定（9023194）。テスト 6c3 追加、`test_skill_intake` 135/0。判定は BLOCK_RECOMMEND→REVIEW。
 - 戻し方: `git revert 9023194`。
 - 次回課題: 3D制作を始める際に `skill_approve.js approve <id> --route B --target <rules>`（オーナーTTY操作）。未スキャン355ファイルあり。push 未実施。
+- 追記: blender-skills を route A で vault 承認（オーナー実施、vault_id `20261123-181049-arjun988-blender-skills`、REVIEW）。`search_kb search "Blender"` で `vault:` として検索ヒットを確認。title が先頭スキル名 `analog-found-footage-horror` になる件は QUESTIONS #14（title/source 保護）で扱う。戻し方: `node scripts/skill_approve.js revoke <vault-id>`。
