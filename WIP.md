@@ -207,4 +207,5 @@
 ## 2026-11-23 スキル司書 フェーズ2（完了） & 定時同期復旧確認
 - **フェーズ2実装・評価完了**: `96a3a5b`〜`ac295f6`（未push）。`scripts/lib/skill_vault.js`、`scripts/lib/skill_approve.js`、`scripts/skill_approve.js`（TTY必須・打鍵照合）、`scripts/search_kb.js` 統合（遅延 require、出所ラベル固定生成、別枠最大3件、`--no-external`、`view`/`read`/`feedback vault:<id>`）、`docs/skill_approval_manual_check.md` を追加。evaluator 独立評価は PASS（受け入れ1〜23達成、指摘は `4ba9964` で修正・`QUESTIONS.md` #14 記録）。
 - **GitHub Actions `schedule` 復旧確認**: `gh run list -L 10` により 2026-11-18〜2026-11-22 の毎日 `Vesper Sync`（`schedule`）および `pages-build-deployment` がすべて `success` であることを確認。11-16 の failure（`Repository not found.`）は一時事象として解消済み。
-- **残（オーナー操作）**: `docs/skill_approval_manual_check.md` に基づく TTY 実機確認（`!` / PowerShell / Git Bash）、および `git push` 承認。
+- **TTY 実機確認済み（2026-11-23 オーナー実施）**: Windows 端末にて `stdin.isTTY: true, stdout.isTTY: true` および `node scripts/skill_approve.js list`（`(vault is empty)`）を確認済み。
+- **残（オーナー操作）**: `git push` 承認。

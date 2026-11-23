@@ -18,7 +18,7 @@
 - `gh run list` で 11-18〜11-22 の定時 `Vesper Sync`（schedule）および Pages ビルドが連続 `success` であることを確認（11-16 の failure は Private 切り替え直後の一時事象で解消済み）。
 
 ## 次回課題・既知の課題
-- **スキル司書フェーズ2 未了（オーナー操作）**: TTY ゲートの実機確認（`docs/skill_approval_manual_check.md`）、`git push` 承認。次フェーズ候補は `QUESTIONS.md`（#14 台帳の title/source 保護等）。
+- **スキル司書フェーズ2 未了（オーナー操作）**: `git push` 承認（PowerShell/cmd での TTY 実機確認 `{ stdin: true, stdout: true }` と `list` 動作は確認済み）。次フェーズ候補は `QUESTIONS.md`（#14 台帳の title/source 保護等）。
 - **製品化時（オーナー操作）**: 「Cloudflare Pages 接続・表示確認 → その後 Private 化」の順で実施（`docs/REPORT_to_rikka_2026-11-16.md`）。
 - **未検証**: Mac/Linux・古い curl での実環境動作。
 - 戻し方: 第1弾 `git revert eba2b61 797f28a` / 第2弾 `git revert 8d81256` / フェーズ2 `git revert ac295f6..96a3a5b`。
