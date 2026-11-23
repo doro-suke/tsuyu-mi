@@ -10,9 +10,11 @@ const crypto = require('crypto');
 
 const DEFAULT_VAULT_ROOT = path.join(__dirname, '..', '..', 'data', 'skill_vault');
 const SHA256_RE = /^[0-9a-f]{64}$/;
+const SHA1_HEX_RE = /^[0-9a-f]{40}$/;
 const VAULT_ID_RE = /^[A-Za-z0-9._-]{1,200}$/;
 const ALLOWED_VERDICTS = new Set(['NO_FLAGS', 'REVIEW']);
 const ALLOWED_STATUSES = new Set(['active', 'revoked']);
+const ALLOWED_ROUTES = new Set(['A', 'B']);
 const CONTROL_INVISIBLE_RE = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u00AD\u061C\u180E]|[\u{E0000}-\u{E007F}]/gu;
 
 class VaultError extends Error {}
@@ -172,10 +174,26 @@ function validateEntry(entry) {
   if (!isPlainObject(entry)) return false;
   if (typeof entry.vault_id !== 'string' || !VAULT_ID_RE.test(entry.vault_id) || entry.vault_id === '.' || entry.vault_id === '..') return false;
   if (typeof entry.intake_id !== 'string' || !VAULT_ID_RE.test(entry.intake_id)) return false;
-  if (typeof entry.source !== 'string' || entry.source.length === 0) return false;
-  if (entry.resolved_sha !== null && typeof entry.resolved_sha !== 'string') return false;
+  if (typeof entry.source !== 'string' || entry.source.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(entry.source)) return false;
+  if (entry.resolved_sha !== null && (typeof entry.resolved_sha !== 'string' || !SHA1_HEX_RE.test(entry.resolved_sha))) return false;
   if (typeof entry.content_hash !== 'string' || !SHA256_RE.test(entry.content_hash)) return false;
-  if (entry.route !== 'A') return false;
+  if (!ALLOWED_ROUTES.has(entry.route)) return false;
+  if (entry.route === 'A') {
+    if (entry.target_path !== undefined || entry.target_sha256 !== undefined) return false;
+  } else if (entry.route === 'B') {
+    if (
+      typeof entry.target_path !== 'string' ||
+      entry.target_path.length === 0 ||
+      entry.target_path.length > 300 ||
+      new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(entry.target_path)
+    ) return false;
+    if (typeof entry.target_sha256 !== 'string' || !SHA256_RE.test(entry.target_sha256)) return false;
+    if (
+      entry.target_sha256_before !== undefined &&
+      entry.target_sha256_before !== null &&
+      (typeof entry.target_sha256_before !== 'string' || !SHA256_RE.test(entry.target_sha256_before))
+    ) return false;
+  }
   if (typeof entry.approved_at !== 'string' || Number.isNaN(Date.parse(entry.approved_at))) return false;
   if (!ALLOWED_VERDICTS.has(entry.verdict_at_approval)) return false;
   if (!isPlainObject(entry.counts_at_approval)) return false;
@@ -183,12 +201,41 @@ function validateEntry(entry) {
     if (!Number.isInteger(entry.counts_at_approval[k]) || entry.counts_at_approval[k] < 0) return false;
   }
   if (!ALLOWED_STATUSES.has(entry.status)) return false;
-  if (typeof entry.title !== 'string' || entry.title.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source,"u").test(entry.title)) return false;
+  if (typeof entry.title !== 'string' || entry.title.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(entry.title)) return false;
   return true;
 }
 
 function ledgerPath(vaultRoot) {
   return path.join(vaultRoot, 'approvals.jsonl');
+}
+
+/** 台帳レコードの必須フィールド検証（旧形式も fail-closed で拒否） */
+function validateLedgerRecord(obj) {
+  if (!isPlainObject(obj)) return false;
+  if (obj.action !== 'approve' && obj.action !== 'revoke') return false;
+  if (typeof obj.timestamp !== 'string' || Number.isNaN(Date.parse(obj.timestamp))) return false;
+  if (typeof obj.vault_id !== 'string' || !VAULT_ID_RE.test(obj.vault_id) || obj.vault_id === '.' || obj.vault_id === '..') return false;
+  if (typeof obj.intake_id !== 'string' || !VAULT_ID_RE.test(obj.intake_id)) return false;
+  if (typeof obj.content_hash !== 'string' || !SHA256_RE.test(obj.content_hash)) return false;
+  if (!ALLOWED_ROUTES.has(obj.route)) return false;
+  if (!ALLOWED_VERDICTS.has(obj.verdict_at_approval)) return false;
+  if (!isPlainObject(obj.counts_at_approval)) return false;
+  for (const k of ['high', 'medium', 'low']) {
+    if (!Number.isInteger(obj.counts_at_approval[k]) || obj.counts_at_approval[k] < 0) return false;
+  }
+  if (typeof obj.title !== 'string' || obj.title.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(obj.title)) return false;
+  if (typeof obj.source !== 'string' || obj.source.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(obj.source)) return false;
+  if (obj.resolved_sha !== null && (typeof obj.resolved_sha !== 'string' || !SHA1_HEX_RE.test(obj.resolved_sha))) return false;
+  if (obj.route === 'B') {
+    if (
+      typeof obj.target_path !== 'string' ||
+      obj.target_path.length === 0 ||
+      obj.target_path.length > 300 ||
+      new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(obj.target_path)
+    ) return false;
+    if (typeof obj.target_sha256 !== 'string' || !SHA256_RE.test(obj.target_sha256)) return false;
+  }
+  return true;
 }
 
 /**
@@ -221,6 +268,10 @@ function verifyLedger(vaultRoot) {
       errors.push(`ledger line ${i + 1}: not an object`);
       if (brokenFromIndex === -1) brokenFromIndex = i;
       break;
+    }
+    if (!validateLedgerRecord(obj)) {
+      errors.push(`ledger line ${i + 1}: missing or invalid protected fields`);
+      if (brokenFromIndex === -1) brokenFromIndex = i;
     }
     if (obj.prev_hash !== expectedPrev) {
       errors.push(`ledger line ${i + 1}: prev_hash mismatch`);
@@ -282,6 +333,29 @@ function setReadOnlyRecursive(dir) {
   }
 }
 
+function buildLedgerFields(entry, action, timestamp) {
+  const rec = {
+    timestamp,
+    action,
+    vault_id: entry.vault_id,
+    intake_id: entry.intake_id,
+    content_hash: entry.content_hash,
+    route: entry.route,
+    verdict_at_approval: entry.verdict_at_approval,
+    counts_at_approval: entry.counts_at_approval,
+    title: entry.title,
+    source: entry.source,
+    resolved_sha: entry.resolved_sha,
+    approver: 'tty',
+  };
+  if (entry.route === 'B') {
+    rec.target_path = entry.target_path;
+    rec.target_sha256 = entry.target_sha256;
+    rec.target_sha256_before = entry.target_sha256_before ?? null;
+  }
+  return rec;
+}
+
 /**
  * vault に新規エントリを原子的に書き込む。
  * files: Array<{ rel: string, buf: Buffer }>
@@ -292,7 +366,7 @@ function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false 
   const entriesDir = path.join(vaultRoot, 'entries');
   fs.mkdirSync(entriesDir, { recursive: true });
 
-  // 重複チェック（同一 vault_id または同一 content_hash）
+  // 重複チェック（route A は同一 content_hash を拒否。route B は同一 content_hash + target_path + target_sha256 を拒否）
   for (const ent of fs.readdirSync(entriesDir, { withFileTypes: true })) {
     if (!ent.isDirectory() || ent.name.startsWith('.tmp-')) continue;
     if (ent.name === entry.vault_id) {
@@ -303,7 +377,17 @@ function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false 
       try {
         const ex = JSON.parse(fs.readFileSync(existingEntryPath, 'utf8'));
         if (ex && ex.content_hash === entry.content_hash) {
-          throw new VaultError(`content_hash already approved: ${entry.content_hash}`);
+          if (entry.route === 'A' && ex.route === 'A') {
+            throw new VaultError(`content_hash already approved: ${entry.content_hash}`);
+          }
+          if (
+            entry.route === 'B' &&
+            ex.route === 'B' &&
+            ex.target_path === entry.target_path &&
+            ex.target_sha256 === entry.target_sha256
+          ) {
+            throw new VaultError(`route B merge already recorded for same target state: ${entry.target_path}`);
+          }
         }
       } catch (e) {
         if (e instanceof VaultError) throw e;
@@ -355,17 +439,7 @@ function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false 
 
   // 台帳追記（万一失敗したら finalDir を削除してロールバック）
   try {
-    appendLedger(vaultRoot, {
-      timestamp: entry.approved_at,
-      action: 'approve',
-      vault_id: entry.vault_id,
-      intake_id: entry.intake_id,
-      content_hash: entry.content_hash,
-      route: entry.route,
-      verdict_at_approval: entry.verdict_at_approval,
-      counts_at_approval: entry.counts_at_approval,
-      approver: 'tty',
-    });
+    appendLedger(vaultRoot, buildLedgerFields(entry, 'approve', entry.approved_at));
   } catch (e) {
     rmTree(finalDir);
     throw e;
@@ -395,17 +469,7 @@ function revokeVaultEntry({ vaultRoot, vaultId, now = new Date() }) {
   const ts = now.toISOString();
   const updated = { ...entry, status: 'revoked', revoked_at: ts };
 
-  appendLedger(vaultRoot, {
-    timestamp: ts,
-    action: 'revoke',
-    vault_id: entry.vault_id,
-    intake_id: entry.intake_id,
-    content_hash: entry.content_hash,
-    route: entry.route,
-    verdict_at_approval: entry.verdict_at_approval,
-    counts_at_approval: entry.counts_at_approval,
-    approver: 'tty',
-  });
+  appendLedger(vaultRoot, buildLedgerFields(entry, 'revoke', ts));
 
   chmodWritable(entryPath);
   fs.writeFileSync(entryPath, JSON.stringify(updated, null, 2), 'utf8');
@@ -414,18 +478,24 @@ function revokeVaultEntry({ vaultRoot, vaultId, now = new Date() }) {
   return updated;
 }
 
+function sameCounts(a, b) {
+  return Boolean(a && b && a.high === b.high && a.medium === b.medium && a.low === b.low);
+}
+
 /**
  * vault 全体を読み込み、整合性検証を行う（fail-closed）。
  * 不整合な項目は除外し、warnings に警告文字列を追加する。
+ * 返り値: { items (active route A), merged (active route B), revoked, warnings }
  */
 function loadVault(vaultRoot = DEFAULT_VAULT_ROOT) {
   const items = [];
+  const merged = [];
   const revoked = [];
   const warnings = [];
 
   const entriesDir = path.join(vaultRoot, 'entries');
   if (!fs.existsSync(entriesDir)) {
-    return { items, revoked, warnings };
+    return { items, merged, revoked, warnings };
   }
 
   const ledger = verifyLedger(vaultRoot);
@@ -493,13 +563,22 @@ function loadVault(vaultRoot = DEFAULT_VAULT_ROOT) {
       continue;
     }
 
-    // 台帳レコードと entry.json の重要フィールド一致確認
+    // 台帳レコードと entry.json の全重要フィールド一致確認（#14-a: title/source/resolved_sha/counts/route B 対象含む）
+    const routeBMatch = entry.route !== 'B' || (
+      ledgerRec.target_path === entry.target_path &&
+      ledgerRec.target_sha256 === entry.target_sha256
+    );
     if (
       ledgerRec.content_hash !== entry.content_hash ||
       ledgerRec.intake_id !== entry.intake_id ||
       ledgerRec.route !== entry.route ||
       ledgerRec.verdict_at_approval !== entry.verdict_at_approval ||
-      ledgerRec.timestamp !== entry.approved_at
+      ledgerRec.timestamp !== entry.approved_at ||
+      ledgerRec.title !== entry.title ||
+      ledgerRec.source !== entry.source ||
+      ledgerRec.resolved_sha !== entry.resolved_sha ||
+      !sameCounts(ledgerRec.counts_at_approval, entry.counts_at_approval) ||
+      !routeBMatch
     ) {
       warnings.push(`vault entry ${vaultId}: ledger/entry mismatch (excluded)`);
       continue;
@@ -520,15 +599,80 @@ function loadVault(vaultRoot = DEFAULT_VAULT_ROOT) {
       continue;
     }
 
-    items.push({
+    const loadedItem = {
       ...entry,
       vaultDir: entryDir,
       filesDir,
       files: hashed.files,
-    });
+    };
+    if (entry.route === 'B') {
+      merged.push(loadedItem);
+    } else {
+      items.push(loadedItem);
+    }
   }
 
-  return { items, revoked, warnings };
+  return { items, merged, revoked, warnings };
+}
+
+/**
+ * ルート C 昇格候補の適格判定（kb_feedback.json の実測値に基づく可視化用）。
+ * search_kb.js の記録仕様に合わせ、direct(useful/miss) と query_feedback を合算し、
+ * 直近30日の文脈付き useful を基準とする。
+ */
+function evaluatePromotionEligibility(items, feedbackData, now = new Date()) {
+  const articles = (feedbackData && isPlainObject(feedbackData.articles)) ? feedbackData.articles : {};
+  const nowMs = now.getTime();
+  const cutoffMs = nowMs - 30 * 24 * 60 * 60 * 1000;
+
+  return (Array.isArray(items) ? items : []).map((item) => {
+    const fb = isPlainObject(articles[`vault:${item.vault_id}`]) ? articles[`vault:${item.vault_id}`] : {};
+    const directUseful = Number.isInteger(fb.useful) && fb.useful >= 0 ? fb.useful : 0;
+    const directMiss = Number.isInteger(fb.miss) && fb.miss >= 0 ? fb.miss : 0;
+    const qf = Array.isArray(fb.query_feedback) ? fb.query_feedback : [];
+
+    const qfUseful = qf.filter((x) => x && x.type === 'useful');
+    const qfMiss = qf.filter((x) => x && x.type === 'miss');
+    const usefulTotal = directUseful + qfUseful.length;
+    const missTotal = directMiss + qfMiss.length;
+
+    const inWindow = (x) => {
+      if (!x || typeof x.at !== 'string') return false;
+      const ms = Date.parse(x.at);
+      return !Number.isNaN(ms) && ms >= cutoffMs && ms <= nowMs;
+    };
+    const recentUsefulList = qfUseful.filter(inWindow);
+    const recentMissList = qfMiss.filter(inWindow);
+    const distinctContexts30d = new Set(
+      recentUsefulList
+        .map((x) => (typeof x.query === 'string' ? x.query.trim().toLowerCase() : ''))
+        .filter((q) => q.length > 0)
+    ).size;
+
+    const reasons = [];
+    if (item.status !== 'active') reasons.push('not active');
+    if (item.route !== 'A') reasons.push(`route is ${item.route}`);
+    if (item.verdict_at_approval !== 'NO_FLAGS') reasons.push(`verdict is ${item.verdict_at_approval}`);
+    if (recentUsefulList.length < 3) reasons.push(`recent_useful_30d ${recentUsefulList.length} < 3`);
+    if (distinctContexts30d < 2) reasons.push(`distinct_contexts_30d ${distinctContexts30d} < 2`);
+    if (missTotal > usefulTotal) reasons.push(`miss_total ${missTotal} > useful_total ${usefulTotal}`);
+    if (recentMissList.length > recentUsefulList.length) reasons.push(`recent_miss_30d ${recentMissList.length} > recent_useful_30d ${recentUsefulList.length}`);
+
+    return {
+      vault_id: item.vault_id,
+      title: item.title,
+      verdict_at_approval: item.verdict_at_approval,
+      eligible: reasons.length === 0,
+      reasons,
+      metrics: {
+        useful_total: usefulTotal,
+        miss_total: missTotal,
+        recent_useful_30d: recentUsefulList.length,
+        recent_miss_30d: recentMissList.length,
+        distinct_contexts_30d: distinctContexts30d,
+      },
+    };
+  });
 }
 
 module.exports = {
@@ -543,9 +687,11 @@ module.exports = {
   sanitizeTitle,
   extractTitle,
   validateEntry,
+  validateLedgerRecord,
   verifyLedger,
   appendLedger,
   writeVaultEntry,
   revokeVaultEntry,
   loadVault,
+  evaluatePromotionEligibility,
 };

@@ -111,6 +111,39 @@ function testIntegrityAndTamper() {
   check('台帳1行目改変で verifyLedger が false', ledgerCheck.ok === false && ledgerCheck.errors.length >= 1);
   loaded = vault.loadVault(vr3);
   check('台帳改変時は fail-closed で除外され警告が出る', loaded.items.length === 0 && loaded.warnings.length >= 1);
+
+  // #14-a: entry.json の title / source / resolved_sha / counts_at_approval の単独改ざん
+  const vr4 = path.join(SANDBOX, 'v_14a');
+  const f4 = makeSampleFiles();
+  const base4 = makeEntry('id-14a', f4);
+  vault.writeVaultEntry({ vaultRoot: vr4, entry: base4, files: f4 });
+  const ep4 = path.join(vr4, 'entries', base4.vault_id, 'entry.json');
+  const tamperCases = [
+    ['title', { ...base4, title: 'official-builtin-skill' }],
+    ['source', { ...base4, source: 'https://github.com/anthropics/official' }],
+    ['resolved_sha', { ...base4, resolved_sha: 'f'.repeat(40) }],
+    ['counts_at_approval', { ...base4, counts_at_approval: { high: 0, medium: 2, low: 0 } }],
+  ];
+  for (const [field, mod] of tamperCases) {
+    fs.chmodSync(ep4, 0o666);
+    fs.writeFileSync(ep4, JSON.stringify(mod, null, 2), 'utf8');
+    const r = vault.loadVault(vr4);
+    check(`#14-a entry.${field} 改ざんで除外され警告が出る`, r.items.length === 0 && r.warnings.length >= 1);
+  }
+
+  // 旧形式台帳（title/source 欠落）を fail-closed で拒否
+  const vrLegacy = path.join(SANDBOX, 'v_legacy');
+  const fLeg = makeSampleFiles();
+  const eLeg = makeEntry('id-leg', fLeg);
+  vault.writeVaultEntry({ vaultRoot: vrLegacy, entry: eLeg, files: fLeg });
+  const lpLeg = path.join(vrLegacy, 'approvals.jsonl');
+  const legObj = JSON.parse(fs.readFileSync(lpLeg, 'utf8').trim());
+  delete legObj.title;
+  delete legObj.source;
+  fs.writeFileSync(lpLeg, `${JSON.stringify(legObj)}\n`, 'utf8');
+  const legVer = vault.verifyLedger(vrLegacy);
+  const legLoad = vault.loadVault(vrLegacy);
+  check('#14-a title/source 欠落の旧形式台帳行を fail-closed 拒否', !legVer.ok && legLoad.items.length === 0 && legLoad.warnings.length >= 1);
 }
 
 function testRevokeAndSimulateFailure() {
@@ -168,6 +201,104 @@ function testStaticGuards() {
   check('.gitignore に data/skill_vault/ が含まれる', gitignore.includes('data/skill_vault/'));
 }
 
+function testRouteBAndCandidates() {
+  console.log('--- route B 分離・整合性・昇格適格判定');
+  const vr = path.join(SANDBOX, 'v_rb');
+  const files = makeSampleFiles();
+  const entryA = makeEntry('id-shared', files, { route: 'A' });
+  vault.writeVaultEntry({ vaultRoot: vr, entry: entryA, files });
+
+  const targetSha = vault.sha256(Buffer.from('# updated rule\n', 'utf8'));
+  const entryB = makeEntry('id-shared--b-1', files, {
+    intake_id: 'id-shared',
+    route: 'B',
+    target_path: 'docs/rules.md',
+    target_sha256: targetSha,
+    target_sha256_before: vault.sha256(Buffer.from('# old\n', 'utf8')),
+  });
+  vault.writeVaultEntry({ vaultRoot: vr, entry: entryB, files });
+
+  const loaded = vault.loadVault(vr);
+  check('route B は items に入らず merged に入る', loaded.items.length === 1 && loaded.merged.length === 1 && loaded.merged[0].target_path === 'docs/rules.md');
+
+  let dupB = false;
+  try {
+    vault.writeVaultEntry({ vaultRoot: vr, entry: { ...entryB, vault_id: 'id-shared--b-2' }, files });
+  } catch { dupB = true; }
+  check('route B の同一 content_hash + target 状態は重複拒否', dupB);
+
+  const epB = path.join(vr, 'entries', 'id-shared--b-1', 'entry.json');
+  fs.chmodSync(epB, 0o666);
+  fs.writeFileSync(epB, JSON.stringify({ ...entryB, target_path: 'CLAUDE.md' }, null, 2), 'utf8');
+  const tamperedB = vault.loadVault(vr);
+  check('route B の target_path 改ざんは除外され警告が出る', tamperedB.merged.length === 0 && tamperedB.warnings.length >= 1);
+
+  // 昇格適格判定
+  const now = new Date('2026-11-23T12:00:00Z');
+  const recent1 = '2026-11-22T00:00:00Z';
+  const old = '2026-10-01T00:00:00Z';
+  const items = [
+    { vault_id: 'ok-1', title: 'OK', status: 'active', route: 'A', verdict_at_approval: 'NO_FLAGS' },
+    { vault_id: 'single-ctx', title: 'SingleCtx', status: 'active', route: 'A', verdict_at_approval: 'NO_FLAGS' },
+    { vault_id: 'stale-1', title: 'Stale', status: 'active', route: 'A', verdict_at_approval: 'NO_FLAGS' },
+    { vault_id: 'rev-1', title: 'Review', status: 'active', route: 'A', verdict_at_approval: 'REVIEW' },
+    { vault_id: 'miss-1', title: 'Miss', status: 'active', route: 'A', verdict_at_approval: 'NO_FLAGS' },
+  ];
+  const feedback = {
+    articles: {
+      'vault:ok-1': {
+        useful: 0, miss: 0,
+        query_feedback: [
+          { type: 'useful', query: 'Claude', at: recent1 },
+          { type: 'useful', query: 'Agent', at: recent1 },
+          { type: 'useful', query: 'claude', at: recent1 },
+        ],
+      },
+      'vault:single-ctx': {
+        useful: 2, miss: 0,
+        query_feedback: [
+          { type: 'useful', query: 'Claude', at: recent1 },
+          { type: 'useful', query: 'claude', at: recent1 },
+          { type: 'useful', query: 'Claude', at: recent1 },
+        ],
+      },
+      'vault:stale-1': {
+        useful: 0, miss: 0,
+        query_feedback: [
+          { type: 'useful', query: 'A', at: old },
+          { type: 'useful', query: 'B', at: old },
+          { type: 'useful', query: 'C', at: recent1 },
+        ],
+      },
+      'vault:rev-1': {
+        useful: 0, miss: 0,
+        query_feedback: [
+          { type: 'useful', query: 'A', at: recent1 },
+          { type: 'useful', query: 'B', at: recent1 },
+          { type: 'useful', query: 'C', at: recent1 },
+        ],
+      },
+      'vault:miss-1': {
+        useful: 0, miss: 4,
+        query_feedback: [
+          { type: 'useful', query: 'A', at: recent1 },
+          { type: 'useful', query: 'B', at: recent1 },
+          { type: 'useful', query: 'C', at: recent1 },
+        ],
+      },
+    },
+  };
+  const res = vault.evaluatePromotionEligibility(items, feedback, now);
+  const byId = Object.fromEntries(res.map((r) => [r.vault_id, r]));
+  check('candidates 判定: 条件達成のみ eligible=true',
+    byId['ok-1'].eligible === true &&
+    byId['single-ctx'].eligible === false &&
+    byId['stale-1'].eligible === false &&
+    byId['rev-1'].eligible === false &&
+    byId['miss-1'].eligible === false
+  );
+}
+
 function main() {
   rmTree(SANDBOX);
   fs.mkdirSync(SANDBOX, { recursive: true });
@@ -177,6 +308,7 @@ function main() {
     testRevokeAndSimulateFailure();
     testTitleExtraction();
     testStaticGuards();
+    testRouteBAndCandidates();
   } finally {
     rmTree(SANDBOX);
   }
