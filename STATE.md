@@ -11,7 +11,6 @@
 - b9239cb: intake の approved_ja 誤検知（「承認されてから」）を除外。game-ui-basics を vault に承認（未push）
 - ac295f6 / 4ba9964 / 657e5cc / d6be038 / 30efed0 / 2ae2f7c / 96a3a5b: スキル司書フェーズ2（vault・承認CLI・search_kb統合・evaluator PASS、未push）
 - 82185ba..fd19b8e: スキル司書フェーズ1（取得・隔離・機械判定・検品レポート、未push）
-- 41a92a4 docs(skill): feedback の --note 例を固定文言に揃える（未 push）
 - 8d81256 fix(security): search_kb.js の非信頼データ境界・型補正・feedback 制限（push 済み）
 
 ## 今回（2026-11-23）の動き
