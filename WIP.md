@@ -216,3 +216,6 @@
 - 検品役は所見=問題なしだが recommended_route=reject と矛盾（confidence medium）。人間が report を見て承認。
 - 戻し方: ルール修正 `git revert b9239cb`。vault 登録の取消は skill_approve.js のサブコマンドで（未確認、要 `--help` 相当の確認）。
 - 次回課題: 検品役の recommended_route と所見の矛盾（プロンプト改善候補）。`data/quarantine/` は gitignore 済み。未push。
+- 【終了時 2026-11-23】コミット運用ミス: `git commit -am` が他セッションの未コミット11ファイルを巻き込んだため、オーナーが `git reset --mixed HEAD~1` で解消し STATE.md のみ再コミット（5c5e5a2）。再発防止: 共有作業ツリーでは `-a` を使わず `git add <明示ファイル>` のみ。
+- 現在: 本セッションの未push コミットは b9239cb / 915df60 / 5c5e5a2。他セッション分11ファイルは未コミットのまま作業ツリーに存在。次回開始: STATE.md → `git status` で未コミット分の持ち主確認 → push はオーナー承認後。
+- 補足: `docs/lessons.md` が約36KBで運用上限(25KB)超。アーカイブ候補の提示は次回、移動はオーナー承認後。
