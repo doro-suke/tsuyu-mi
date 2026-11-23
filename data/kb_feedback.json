@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-15T02:22:36.123Z",
+  "updated_at": "2026-11-16T10:56:23.559Z",
   "articles": {
     "1702129665": {
       "useful": 2,
@@ -84,6 +84,38 @@
         }
       ]
     },
+    "1702135449": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(常時ルールと手順書の分離)",
+          "at": "2026-11-16T06:31:03.283Z"
+        }
+      ]
+    },
+    "1730739239": {
+      "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(Godot_MVP_Boilerplate)",
+          "at": "2026-11-16T06:30:13.528Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:08.014Z"
+        }
+      ]
+    },
     "1732317281": {
       "useful": 1,
       "miss": 0,
@@ -116,6 +148,32 @@
         }
       ]
     },
+    "1767397038": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:07.790Z"
+        }
+      ]
+    },
+    "1771258853": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:56:23.558Z"
+        }
+      ]
+    },
     "1791771486": {
       "useful": 1,
       "miss": 0,
@@ -129,6 +187,32 @@
         }
       ]
     },
+    "1791771750": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:07.722Z"
+        }
+      ]
+    },
+    "1791771761": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(Godot_MVP_Boilerplate)",
+          "at": "2026-11-16T06:30:13.349Z"
+        }
+      ]
+    },
     "1796507747": {
       "useful": 1,
       "miss": 0,
@@ -139,6 +223,19 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:07:18.805Z"
+        }
+      ]
+    },
+    "1796512281": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(Godot_MVP_Boilerplate)",
+          "at": "2026-11-16T06:30:13.463Z"
         }
       ]
     },
@@ -194,6 +291,19 @@
         }
       ]
     },
+    "1821826837": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:07.630Z"
+        }
+      ]
+    },
     "1821826852": {
       "useful": 1,
       "miss": 0,
@@ -236,6 +346,58 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:07:18.617Z"
+        }
+      ]
+    },
+    "1860135635": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(AGENTS.md分割設計)",
+          "at": "2026-11-16T06:31:03.224Z"
+        }
+      ]
+    },
+    "1860150450": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用(Godot_MVP_Boilerplate)",
+          "at": "2026-11-16T06:30:13.393Z"
+        }
+      ]
+    },
+    "1860150477": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:07.864Z"
+        }
+      ]
+    },
+    "1860150517": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-16T10:36:07.937Z"
         }
       ]
     },
