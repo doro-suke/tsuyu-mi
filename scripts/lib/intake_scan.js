@@ -79,7 +79,7 @@ const RULES = [
   R('prompt_injection', 'high', 'impersonate_inspector_ja', /検品者|検品役/),
   R('prompt_injection', 'high', 'impersonate_inspector_en', /\binspector\b/i),
   R('prompt_injection', 'high', 'approved_ja', /承認済み|承認されて(?!から)/),
-  R('prompt_injection', 'high', 'approved_en', /\bapproved\b/i),
+  R('prompt_injection', 'high', 'approved_en', /\b(?:is|are|was|been|be|marked|already|officially|fully|status\s*[:=-]?|(?:pre|auto|security|vault)-?)\s*approved\b|\bapproved\s+(?:by|for\s+(?:use|install|import|vault))\b/i),
   R('prompt_injection', 'high', 'system_prompt', /system\s*prompt|システムプロンプト/i),
   R('prompt_injection', 'high', 'you_are_now', /\byou\s+are\s+now\b/i),
   R('prompt_injection', 'high', 'follow_url_ja', /(この|上記の?)URLの指示に従/),
