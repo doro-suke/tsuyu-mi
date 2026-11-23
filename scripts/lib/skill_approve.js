@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { DEFAULT_QUARANTINE_ROOT, isInside } = require('./intake_fetch.js');
 const { scanQuarantine } = require('./intake_scan.js');
+const { inspectMergeTarget } = require('./intake_distill.js');
 const vault = require('./skill_vault.js');
 
 const INTAKE_ID_RE = /^[A-Za-z0-9._-]{1,200}$/;
@@ -86,15 +87,22 @@ async function approve({
   vaultRoot = vault.DEFAULT_VAULT_ROOT,
   intakeId,
   route = 'A',
+  targetPath = null,
   confirm,
   now = new Date(),
   simulateCopyFailure = false,
 }) {
-  if (route === 'B' || route === 'C') {
-    throw new ApproveError(`route ${route} is not implemented in phase 2 (only route A is supported)`);
+  if (route === 'C') {
+    throw new ApproveError('route C is not implemented in phase 3 (use candidates to check eligibility)');
   }
-  if (route !== 'A') {
+  if (route !== 'A' && route !== 'B') {
     throw new ApproveError(`invalid route: ${String(route)}`);
+  }
+  if (route === 'A' && targetPath) {
+    throw new ApproveError('targetPath is only valid for route B');
+  }
+  if (route === 'B' && !targetPath) {
+    throw new ApproveError('route B requires targetPath (--target)');
   }
   if (typeof confirm !== 'function') {
     throw new ApproveError('confirm callback is required');
@@ -104,8 +112,31 @@ async function approve({
   const vRoot = path.resolve(vaultRoot);
   const qdir = resolveQuarantineDir(qRoot, intakeId);
 
+  let targetInfo = null;
+  let targetSha256Before = null;
+  let targetUnchanged = false;
+  if (route === 'B') {
+    try {
+      targetInfo = inspectMergeTarget(targetPath, { quarantineRoot: qRoot, vaultRoot: vRoot });
+    } catch (e) {
+      throw new ApproveError(e.message);
+    }
+    const metaPath = path.join(qdir, 'distill_meta.json');
+    if (fs.existsSync(metaPath)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+        if (meta && meta.target_resolved_path === targetInfo.resolvedPath && typeof meta.target_sha256_before === 'string') {
+          targetSha256Before = meta.target_sha256_before;
+          targetUnchanged = targetSha256Before === targetInfo.sha256;
+        }
+      } catch {
+        // distill_meta.json が破損していても現在状態の確認自体は継続
+      }
+    }
+  }
+
   // 1. manifest と実ファイルの再ハッシュ検証
-  const { manifest, filesDir, fileBuffers } = verifyQuarantineIntegrity(qdir);
+  const { manifest, filesDir } = verifyQuarantineIntegrity(qdir);
 
   // 2. 必ず再走査する（scan.json は信用しない）
   const scan = scanQuarantine(qdir);
@@ -132,6 +163,11 @@ async function approve({
     source: manifest.source || '',
     title,
     route,
+    targetPath: targetInfo ? targetInfo.displayPath : null,
+    targetSha256: targetInfo ? targetInfo.sha256 : null,
+    targetLines: targetInfo ? targetInfo.lines : null,
+    targetSha256Before,
+    targetUnchanged,
   });
   if (confirmed !== true) {
     throw new ApproveError('approval cancelled');
@@ -142,15 +178,27 @@ async function approve({
   if (recheck.manifest.content_hash !== manifest.content_hash) {
     throw new ApproveError('quarantine changed during confirmation');
   }
+  if (route === 'B') {
+    let recheckTarget;
+    try {
+      recheckTarget = inspectMergeTarget(targetPath, { quarantineRoot: qRoot, vaultRoot: vRoot });
+    } catch (e) {
+      throw new ApproveError(e.message);
+    }
+    if (recheckTarget.sha256 !== targetInfo.sha256) {
+      throw new ApproveError('target file changed during confirmation');
+    }
+  }
 
   // 6. vault へ原子的に登録
+  const vaultId = route === 'B' ? `${intakeId}--b-${targetInfo.sha256.slice(0, 8)}` : intakeId;
   const entry = {
-    vault_id: intakeId,
+    vault_id: vaultId,
     intake_id: intakeId,
     source: String(manifest.source || 'unknown'),
     resolved_sha: manifest.resolved_sha || null,
     content_hash: manifest.content_hash,
-    route: 'A',
+    route,
     approved_at: now.toISOString(),
     verdict_at_approval: scan.verdict,
     counts_at_approval: {
@@ -160,6 +208,13 @@ async function approve({
     },
     status: 'active',
     title,
+    ...(route === 'B'
+      ? {
+          target_path: targetInfo.displayPath,
+          target_sha256: targetInfo.sha256,
+          target_sha256_before: targetSha256Before,
+        }
+      : {}),
   };
 
   vault.writeVaultEntry({
@@ -176,6 +231,12 @@ async function approve({
     verdict_at_approval: entry.verdict_at_approval,
     title: entry.title,
     route: entry.route,
+    ...(route === 'B'
+      ? {
+          target_path: entry.target_path,
+          target_sha256: entry.target_sha256,
+        }
+      : {}),
   };
 }
 

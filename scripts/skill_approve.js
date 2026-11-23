@@ -3,7 +3,9 @@
  * 人間専用の外部スキル承認 CLI（TTY 必須）。
  *
  *   node scripts/skill_approve.js approve <intake-id> [--route A] [--quarantine-root <dir>] [--vault-root <dir>]
+ *   node scripts/skill_approve.js approve <intake-id> --route B --target <path> [--quarantine-root <dir>] [--vault-root <dir>]
  *   node scripts/skill_approve.js list [--vault-root <dir>]
+ *   node scripts/skill_approve.js candidates [--vault-root <dir>] [--feedback-json <path>]
  *   node scripts/skill_approve.js revoke <vault-id> [--vault-root <dir>]
  *
  * 制約:
@@ -20,13 +22,22 @@ const { DEFAULT_QUARANTINE_ROOT } = require('./lib/intake_fetch.js');
 const vault = require('./lib/skill_vault.js');
 const approveLib = require('./lib/skill_approve.js');
 
+const DEFAULT_FEEDBACK_JSON = path.join(__dirname, '..', 'data', 'kb_feedback.json');
+
 class CliError extends Error {}
 
 function parseArgs(argv) {
   const out = { _: [], flags: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--route' || a === '--quarantine-root' || a === '--vault-root') {
+    if (
+      a === '--route' ||
+      a === '--quarantine-root' ||
+      a === '--vault-root' ||
+      a === '--target' ||
+      a === '--feedback-json' ||
+      a === '--now'
+    ) {
       if (i + 1 >= argv.length) throw new CliError(`${a} requires a value`);
       out.flags[a.slice(2)] = argv[++i];
     } else if (a.startsWith('--') || a.startsWith('-')) {
@@ -70,6 +81,12 @@ async function run(argv, io = {}) {
 
   const args = parseArgs(argv);
   const cmd = args._[0];
+  if (cmd !== 'candidates' && (args.flags.now !== undefined || args.flags['feedback-json'] !== undefined)) {
+    throw new CliError('--now and --feedback-json are only supported for candidates');
+  }
+  if (cmd !== 'approve' && (args.flags.route !== undefined || args.flags.target !== undefined)) {
+    throw new CliError('--route and --target are only supported for approve');
+  }
   const vRoot = path.resolve(args.flags['vault-root'] || vault.DEFAULT_VAULT_ROOT);
   const qRoot = path.resolve(args.flags['quarantine-root'] || DEFAULT_QUARANTINE_ROOT);
 
@@ -80,6 +97,7 @@ async function run(argv, io = {}) {
     }
     const all = [
       ...loaded.items.map((x) => ({ ...x, status: 'active' })),
+      ...loaded.merged.map((x) => ({ ...x, status: 'merged' })),
       ...loaded.revoked,
     ].sort((a, b) => (a.vault_id < b.vault_id ? -1 : a.vault_id > b.vault_id ? 1 : 0));
 
@@ -88,7 +106,39 @@ async function run(argv, io = {}) {
       return 0;
     }
     for (const item of all) {
-      out(`${item.vault_id} | status=${item.status} | verdict=${item.verdict_at_approval} | approved_at=${item.approved_at} | title=${sanitizeShort(item.title, 120)}`);
+      const targetPart = item.route === 'B' && item.target_path ? ` | target=${sanitizeShort(item.target_path, 100)}` : '';
+      out(`${item.vault_id} | status=${item.status} | route=${item.route} | verdict=${item.verdict_at_approval} | approved_at=${item.approved_at}${targetPart} | title=${sanitizeShort(item.title, 120)}`);
+    }
+    return 0;
+  }
+
+  if (cmd === 'candidates') {
+    const loaded = vault.loadVault(vRoot);
+    for (const w of loaded.warnings) {
+      errOut(`warning: ${sanitizeShort(w, 200)}`);
+    }
+    const fbPath = path.resolve(args.flags['feedback-json'] || DEFAULT_FEEDBACK_JSON);
+    let fbData = { articles: {} };
+    if (fs.existsSync(fbPath)) {
+      try {
+        fbData = JSON.parse(fs.readFileSync(fbPath, 'utf8'));
+      } catch {
+        throw new CliError('invalid feedback json');
+      }
+    }
+    const now = args.flags.now ? new Date(args.flags.now) : new Date();
+    if (Number.isNaN(now.getTime())) {
+      throw new CliError('invalid --now timestamp');
+    }
+    const evaluated = vault.evaluatePromotionEligibility(loaded.items, fbData, now);
+    if (evaluated.length === 0) {
+      out('(no active route A items in vault)');
+      return 0;
+    }
+    for (const r of evaluated) {
+      const state = r.eligible ? 'ELIGIBLE' : 'NOT_ELIGIBLE';
+      const reasons = r.reasons.length > 0 ? r.reasons.join('; ') : 'OK';
+      out(`${r.vault_id} | ${state} | useful_30d=${r.metrics.recent_useful_30d} | contexts_30d=${r.metrics.distinct_contexts_30d} | total=${r.metrics.useful_total}/${r.metrics.miss_total} | reasons=${sanitizeShort(reasons, 120)} | title=${sanitizeShort(r.title, 100)}`);
     }
     return 0;
   }
@@ -98,8 +148,9 @@ async function run(argv, io = {}) {
       throw new CliError('TTY required: stdin and stdout must both be interactive terminals (no pipes, redirects, or --yes)');
     }
     const intakeId = args._[1];
-    if (!intakeId) throw new CliError('usage: skill_approve.js approve <intake-id> [--route A]');
+    if (!intakeId) throw new CliError('usage: skill_approve.js approve <intake-id> [--route A | --route B --target <path>]');
     const route = args.flags.route || 'A';
+    const targetPath = args.flags.target || null;
 
     const prompter = createTerminalPrompter(io.prompter);
     try {
@@ -108,6 +159,7 @@ async function run(argv, io = {}) {
         vaultRoot: vRoot,
         intakeId,
         route,
+        targetPath,
         confirm: async (info) => {
           const prefix12 = info.contentHash.slice(0, 12);
           out('--- Approval Confirmation ---');
@@ -117,6 +169,14 @@ async function run(argv, io = {}) {
           out(`verdict     : ${info.verdict} (high=${info.counts.high}, medium=${info.counts.medium}, low=${info.counts.low})`);
           out(`route       : ${info.route}`);
           out(`hash_prefix : ${prefix12}`);
+          if (info.route === 'B') {
+            out(`target_path : ${sanitizeShort(info.targetPath, 160)}`);
+            out(`target_hash : ${info.targetSha256.slice(0, 12)}`);
+            out(`target_lines: ${info.targetLines}`);
+            if (info.targetUnchanged) {
+              out('warning     : target file has not changed since distill');
+            }
+          }
 
           const ansId = (await prompter.ask('Type intake_id to confirm: ')).trim();
           if (ansId !== info.intakeId) return false;
@@ -127,6 +187,13 @@ async function run(argv, io = {}) {
           if (info.verdict === 'REVIEW') {
             const ansRev = (await prompter.ask('Verdict is REVIEW. Type REVIEW to confirm: ')).trim();
             if (ansRev !== 'REVIEW') return false;
+          }
+          if (info.route === 'B') {
+            const ansMerge = (await prompter.ask('Route is B (merge). Type MERGE to confirm: ')).trim();
+            if (ansMerge !== 'MERGE') return false;
+            const targetPrefix8 = info.targetSha256.slice(0, 8);
+            const ansTargetHash = (await prompter.ask('Type first 8 chars of target_hash: ')).trim();
+            if (ansTargetHash !== targetPrefix8) return false;
           }
           return true;
         },
@@ -151,13 +218,16 @@ async function run(argv, io = {}) {
       if (ans !== vaultId) throw new CliError('revoke cancelled');
       const updated = vault.revokeVaultEntry({ vaultRoot: vRoot, vaultId });
       out(`revoked: ${updated.vault_id}`);
+      if (updated.route === 'B' && updated.target_path) {
+        out(`warning: route B target file is not modified automatically; manual rollback required: ${sanitizeShort(updated.target_path, 160)}`);
+      }
       return 0;
     } finally {
       if (prompter && typeof prompter.close === 'function') prompter.close();
     }
   }
 
-  throw new CliError('usage: skill_approve.js <approve|list|revoke> ...');
+  throw new CliError('usage: skill_approve.js <approve|list|candidates|revoke> ...');
 }
 
 if (require.main === module) {

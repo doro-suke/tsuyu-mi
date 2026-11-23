@@ -178,12 +178,12 @@ async function testCoreApproval() {
   });
   check('5. REVIEW は confirm が true のときだけ承認される', rejRev && okRev.verdict_at_approval === 'REVIEW');
 
-  // 6: route B / C / 不正値拒否
+  // 6: route B（--target 無し）/ C / 不正値拒否
   const rRoute = createIntake(qRoot, { 'SKILL.md': '# RouteTest\nOk\n' }, new Date('2026-11-23T01:07:00Z'));
-  const rejB = await expectReject(() => approveLib.approve({ quarantineRoot: qRoot, vaultRoot: vRoot, intakeId: rRoute.intake_id, route: 'B', confirm: () => true }));
+  const rejBNoTarget = await expectReject(() => approveLib.approve({ quarantineRoot: qRoot, vaultRoot: vRoot, intakeId: rRoute.intake_id, route: 'B', confirm: () => true }));
   const rejC = await expectReject(() => approveLib.approve({ quarantineRoot: qRoot, vaultRoot: vRoot, intakeId: rRoute.intake_id, route: 'C', confirm: () => true }));
   const rejX = await expectReject(() => approveLib.approve({ quarantineRoot: qRoot, vaultRoot: vRoot, intakeId: rRoute.intake_id, route: 'Z', confirm: () => true }));
-  check('6. route B / C / 不正値は拒否される', rejB && rejC && rejX);
+  check('6. route B(--target無し) / C / 不正値は拒否される', rejBNoTarget && rejC && rejX);
 
   // 7: 同じ content_hash の再承認拒否 & コピー途中失敗模擬
   const rDup = createIntake(qRoot, {
@@ -323,12 +323,118 @@ async function testCliAndBypassPrevention() {
   check('11. stdout / stderr に取得ファイルの本文が出ない', !allOutput.includes(secretBodyToken));
 }
 
+async function testRouteBAndCandidatesCli() {
+  console.log('--- ルート B 承認 CLI と candidates コマンド');
+  const qRoot = path.join(SANDBOX, 'q_rb');
+  const vRoot = path.join(SANDBOX, 'v_rb');
+  const cliScript = path.join(ROOT, 'scripts', 'skill_approve.js');
+  const makePrompter = (answers) => {
+    let idx = 0;
+    return { async ask() { return answers[idx++] || ''; }, close() {} };
+  };
+
+  const rB = createIntake(qRoot, { 'SKILL.md': '# Mergeable Skill\nUse clean tests.\n' }, new Date('2026-11-23T03:00:00Z'));
+  const mB = JSON.parse(fs.readFileSync(path.join(rB.qdir, 'manifest.json'), 'utf8'));
+  const prefix12 = mB.content_hash.slice(0, 12);
+
+  const targetMd = path.join(SANDBOX, 'project_rules.md');
+  fs.writeFileSync(targetMd, '# Rules\n- rule 1\n', 'utf8');
+  const targetSha = vault.sha256(fs.readFileSync(targetMd));
+  const targetPrefix8 = targetSha.slice(0, 8);
+
+  // TTY なしは route B でも拒否
+  const noTtyB = spawnSync(process.execPath, [cliScript, 'approve', rB.intake_id, '--route', 'B', '--target', targetMd, '--quarantine-root', qRoot, '--vault-root', vRoot], {
+    input: `${rB.intake_id}\n${prefix12}\nMERGE\n${targetPrefix8}\n`,
+    encoding: 'utf8',
+  });
+  check('RB1. route B も TTY 必須でパイプ入力を拒否', noTtyB.status !== 0);
+
+  // .env ターゲットは拒否
+  const envTarget = path.join(SANDBOX, '.env');
+  fs.writeFileSync(envTarget, 'SECRET=1\n', 'utf8');
+  let envRejected = false;
+  try {
+    await approveCli.run(
+      ['approve', rB.intake_id, '--route', 'B', '--target', envTarget, '--quarantine-root', qRoot, '--vault-root', vRoot],
+      { isTty: true, prompter: makePrompter([rB.intake_id, prefix12, 'MERGE', '00000000']) }
+    );
+  } catch { envRejected = true; }
+  check('RB2. route B で .env 等禁止ターゲットは拒否', envRejected);
+
+  // MERGE または target_hash 不一致なら拒否
+  let wrongHashRejected = false;
+  try {
+    await approveCli.run(
+      ['approve', rB.intake_id, '--route', 'B', '--target', targetMd, '--quarantine-root', qRoot, '--vault-root', vRoot],
+      { isTty: true, prompter: makePrompter([rB.intake_id, prefix12, 'MERGE', 'deadbeef']) }
+    );
+  } catch { wrongHashRejected = true; }
+  check('RB3. target_hash 不一致で route B 承認拒否', wrongHashRejected);
+
+  // 正しい打鍵で route B 承認成功
+  const outsB = [];
+  const okB = await approveCli.run(
+    ['approve', rB.intake_id, '--route', 'B', '--target', targetMd, '--quarantine-root', qRoot, '--vault-root', vRoot],
+    { isTty: true, prompter: makePrompter([rB.intake_id, prefix12, 'MERGE', targetPrefix8]), out: (s) => outsB.push(s) }
+  );
+  const loadedB = vault.loadVault(vRoot);
+  const listB = spawnSync(process.execPath, [cliScript, 'list', '--vault-root', vRoot], { encoding: 'utf8' });
+  check('RB4. route B 承認成功で merged に入り list に表示される',
+    okB === 0 &&
+    loadedB.items.length === 0 &&
+    loadedB.merged.length === 1 &&
+    loadedB.merged[0].target_sha256 === targetSha &&
+    listB.stdout.includes('status=merged | route=B')
+  );
+
+  // route B の revoke は手動ロールバック警告を出す（target ファイルは消さない）
+  const revOuts = [];
+  const revBId = loadedB.merged[0].vault_id;
+  await approveCli.run(
+    ['revoke', revBId, '--vault-root', vRoot],
+    { isTty: true, prompter: makePrompter([revBId]), out: (s) => revOuts.push(s) }
+  );
+  check('RB5. route B revoke で manual rollback 警告を出し target ファイルは保持',
+    revOuts.some((l) => l.includes('manual rollback required')) && fs.existsSync(targetMd)
+  );
+
+  // candidates CLI（route A 登録 + feedback json）
+  const rA = createIntake(qRoot, { 'SKILL.md': '# Cand Skill\nClean.\n' }, new Date('2026-11-23T03:05:00Z'));
+  const mA = JSON.parse(fs.readFileSync(path.join(rA.qdir, 'manifest.json'), 'utf8'));
+  await approveCli.run(
+    ['approve', rA.intake_id, '--route', 'A', '--quarantine-root', qRoot, '--vault-root', vRoot],
+    { isTty: true, prompter: makePrompter([rA.intake_id, mA.content_hash.slice(0, 12)]), out: () => {} }
+  );
+  const fbPath = path.join(SANDBOX, 'fb.json');
+  fs.writeFileSync(fbPath, JSON.stringify({
+    articles: {
+      [`vault:${rA.intake_id}`]: {
+        useful: 0, miss: 0,
+        query_feedback: [
+          { type: 'useful', query: 'design', at: '2026-11-20T00:00:00Z' },
+          { type: 'useful', query: 'testing', at: '2026-11-21T00:00:00Z' },
+          { type: 'useful', query: 'design', at: '2026-11-22T00:00:00Z' },
+        ],
+      },
+    },
+  }), 'utf8');
+  const candRes = spawnSync(
+    process.execPath,
+    [cliScript, 'candidates', '--vault-root', vRoot, '--feedback-json', fbPath, '--now', '2026-11-23T10:00:00Z'],
+    { encoding: 'utf8' }
+  );
+  check('C1. candidates CLI（非TTY可）で ELIGIBLE が判定表示される',
+    candRes.status === 0 && candRes.stdout.includes(`${rA.intake_id} | ELIGIBLE | useful_30d=3 | contexts_30d=2`)
+  );
+}
+
 async function main() {
   rmTree(SANDBOX);
   fs.mkdirSync(SANDBOX, { recursive: true });
   try {
     await testCoreApproval();
     await testCliAndBypassPrevention();
+    await testRouteBAndCandidatesCli();
   } finally {
     rmTree(SANDBOX);
   }

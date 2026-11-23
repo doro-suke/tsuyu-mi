@@ -207,6 +207,35 @@ function testIntegrationAndRanking() {
   const clRes = cli('checklist', 'エージェント', '--tier', 'all');
   check('20a. checklist に外部項目が出ない', !clRes.stdout.includes('vault:') && !clRes.stdout.includes('外部スキル'));
 
+  // route B (merged) 項目は search_kb の search / view / read に出ない
+  const rbFiles = [{ rel: 'SKILL.md', buf: Buffer.from('# エージェント統合済みB\n検索に出てはいけない。\n', 'utf8') }];
+  const rbHash = vault.computeContentHash(rbFiles.map((f) => ({ path: f.rel, sha256: vault.sha256(f.buf) })));
+  vault.writeVaultEntry({
+    vaultRoot: vRoot,
+    entry: {
+      vault_id: 'ext-route-b',
+      intake_id: 'ext-route-b',
+      source: 'https://github.com/ext/repo-b',
+      resolved_sha: 'c'.repeat(40),
+      content_hash: rbHash,
+      route: 'B',
+      target_path: 'docs/rules.md',
+      target_sha256: vault.sha256(Buffer.from('# rules\n', 'utf8')),
+      approved_at: '2026-11-23T06:00:00.000Z',
+      verdict_at_approval: 'NO_FLAGS',
+      counts_at_approval: { high: 0, medium: 0, low: 0 },
+      status: 'active',
+      title: 'エージェント統合済みB',
+    },
+    files: rbFiles,
+  });
+  const sRouteB = cli('search', 'エージェント統合済みB');
+  const vRouteB = cli('view', 'vault:ext-route-b');
+  const rRouteB = cli('read', 'vault:ext-route-b');
+  check('RB. route B 項目は search_kb の検索・view・read に露出しない',
+    !sRouteB.stdout.includes('vault:ext-route-b') && vRouteB.code !== 0 && rRouteB.code !== 0
+  );
+
   // ステップ6: feedback vault:<id>
   const fbRes = cli('feedback', 'vault:ext-1', '--useful', '--query', 'エージェント', '--note', 'テスト記録');
   const fbData = JSON.parse(fs.readFileSync(path.join(SANDBOX, 'data', 'kb_feedback.json'), 'utf8'));
