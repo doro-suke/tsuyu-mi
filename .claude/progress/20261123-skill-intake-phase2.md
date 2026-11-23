@@ -19,3 +19,14 @@
 - 同一OSアカウントのエージェントが擬似端末/直接書込で回避しうる限界は文書化済み。
 - 11-16 schedule 失敗の原因調査（Antigravity タスクB）結果は未受領。
 - push はオーナー承認後。STATE.md / WIP.md はオーナーの整理後に更新。
+
+## 追記（wrap-up）
+- 評価: evaluator が 82185ba..HEAD を PASS 判定（受け入れ1〜23すべて○、LOW 4件）。LOW 1・3・4 は 4ba9964 で対応、LOW 2（台帳が title/source 未保護）は QUESTIONS #14 に据え置き。
+- 最終コミット: 96a3a5b, 2ae2f7c, 30efed0, d6be038, 657e5cc, 4ba9964（未push、フェーズ1分と合わせ約15件先行）。
+- 他者の未コミット変更が STATE.md / WIP.md / data/kb_feedback.json に混在しているため、これらは未更新。オーナー整理後に本ファイルの内容を反映すること。
+
+## 次回セッションの開始手順
+1. `git log --oneline -10` と本ファイル、`.claude/plans/skill-intake-phase2.md` を読む。
+2. オーナー操作: TTY 実機確認（docs/skill_approval_manual_check.md）→ push 承認。
+3. 11-16 schedule 失敗の調査結果（Antigravity タスクB）を受領したら STATE.md に反映。
+4. 次フェーズ候補: QUESTIONS #14（台帳に title/source を含める、base64 curl|bash の検知）。
