@@ -488,9 +488,6 @@ function queryArticles(positionals, flags, { defaultTier = null, defaultLimit = 
 }
 
 /**
- * 記事一覧からクエリとフィルタに一致する記事を検索・スコアリングする
- */
-/**
  * data/skill_vault/entries が存在する場合のみ ./lib/skill_vault.js を遅延読み込みする。
  * 存在しない場合は空結果を返し、既存テストのサンドボックス（3本コピー）を壊さない。
  */
@@ -608,6 +605,9 @@ function printExternalSearchResults(extResult) {
   }
 }
 
+/**
+ * 記事一覧からクエリとフィルタに一致する記事を検索・スコアリングする
+ */
 function handleSearch(positionals, flags) {
   const { items, totalMatched, queryText, tokens, isOrFallback } = queryArticles(positionals, flags, {
     defaultTier: null,
@@ -686,9 +686,6 @@ function printSearchResults(items, totalMatched, queryText, tokens, isOrFallback
   }
 }
 
-/**
- * 記事の詳細メタデータ・要約・見出し一覧を表示する
- */
 function handleVaultView(rawId) {
   const vaultId = String(rawId).slice(VAULT_PREFIX.length);
   const { items, vaultLib } = loadVaultSafe();
@@ -737,6 +734,9 @@ function handleVaultView(rawId) {
   console.log(`Next Step: node "${SCRIPT_FWD_PATH}" read ${VAULT_PREFIX}${item.vault_id}`);
 }
 
+/**
+ * 記事の詳細メタデータ・要約・見出し一覧を表示する
+ */
 function handleView(positionals) {
   const id = positionals[0];
   if (!id) {
@@ -827,9 +827,6 @@ function handleView(positionals) {
   console.log(`Next Step: node "${SCRIPT_FWD_PATH}" read ${article.id}`);
 }
 
-/**
- * 記事の Markdown 本文（または指定セクション）を文字数制限付きで読み込む
- */
 function handleVaultRead(rawId, flags) {
   const vaultId = String(rawId).slice(VAULT_PREFIX.length);
   const { items, vaultLib } = loadVaultSafe();
@@ -906,6 +903,9 @@ function handleVaultRead(rawId, flags) {
   }
 }
 
+/**
+ * 記事の Markdown 本文（または指定セクション）を文字数制限付きで読み込む
+ */
 function handleRead(positionals, flags) {
   const id = positionals[0];
   if (!id) {

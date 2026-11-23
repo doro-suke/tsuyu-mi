@@ -48,3 +48,8 @@
 
 ### #13 `skill_approve.js list` の TTY 要件
 - 仮実装: `approve` と `revoke` は `stdin.isTTY && stdout.isTTY` を必須とし、読み取り専用の `list` は非 TTY でも実行可能とした。
+
+### #14 vault 台帳が title / source を保護していない（2026-11-23 評価で指摘・未対応）
+- entry.json の `title` と `source` は台帳照合にも content_hash にも含まれず、同一アカウントで書き換えると出所ラベルを偽装できる。
+- 台帳に両項目を含めれば検知できるが、台帳形式（#11）とテストの変更を伴う。フェーズ2の限界（同一OSアカウントの直接書込）の範囲として据え置き、次フェーズで判断する。
+- 併せて次フェーズ課題: 走査器が base64 化した `curl | bash` を BLOCK にしない。

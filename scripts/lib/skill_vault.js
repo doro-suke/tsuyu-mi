@@ -183,7 +183,7 @@ function validateEntry(entry) {
     if (!Number.isInteger(entry.counts_at_approval[k]) || entry.counts_at_approval[k] < 0) return false;
   }
   if (!ALLOWED_STATUSES.has(entry.status)) return false;
-  if (typeof entry.title !== 'string' || entry.title.length === 0 || CONTROL_INVISIBLE_RE.test(entry.title)) return false;
+  if (typeof entry.title !== 'string' || entry.title.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source,"u").test(entry.title)) return false;
   return true;
 }
 
