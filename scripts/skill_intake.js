@@ -7,6 +7,7 @@
  *   node scripts/skill_intake.js fetch --file <path>         貼り付け済みテキストを pasted.md として隔離
  *   node scripts/skill_intake.js scan <intake-id>            機械判定（scan.json）
  *   node scripts/skill_intake.js report <intake-id> [--inspector <json>]   report.md を生成
+ *   node scripts/skill_intake.js distill <intake-id> [--target <path>]     ルートB統合ドラフト生成
  *   共通: --quarantine-root <dir>  隔離ルートの上書き（テスト用。既定 data/quarantine）
  *
  * 標準出力に出すのは ID・件数・判定・出力パスだけ。ファイル内容や出所由来のパス文字列は出さない。
@@ -18,6 +19,7 @@ const path = require('path');
 const fetchLib = require('./lib/intake_fetch.js');
 const scanLib = require('./lib/intake_scan.js');
 const reportLib = require('./lib/intake_report.js');
+const distillLib = require('./lib/intake_distill.js');
 
 const MAX_INSPECTOR_BYTES = 64 * 1024;
 
@@ -25,7 +27,7 @@ function parseArgs(argv) {
   const out = { _: [], flags: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--file' || a === '--inspector' || a === '--quarantine-root') {
+    if (a === '--file' || a === '--inspector' || a === '--quarantine-root' || a === '--target' || a === '--vault-root') {
       if (i + 1 >= argv.length) throw new fetchLib.IntakeError(`${a} requires a value`);
       out.flags[a.slice(2)] = argv[++i];
     } else if (a.startsWith('--')) throw new fetchLib.IntakeError(`unknown option: ${a.slice(0, 40).replace(/[^\x20-\x7E]/g, '?')}`);
@@ -90,7 +92,22 @@ function run(argv, io = { out: (s) => process.stdout.write(`${s}\n`) }) {
     io.out(`verdict: ${rep.verdict}`);
     return 0;
   }
-  throw new fetchLib.IntakeError('usage: skill_intake.js <fetch|scan|report> ... (see header of this file)');
+  if (cmd === 'distill') {
+    const dir = resolveIntakeDir(root, args._[1]);
+    const res = distillLib.distillQuarantine({
+      qdir: dir,
+      targetPath: args.flags.target || null,
+      quarantineRoot: root,
+      vaultRoot: args.flags['vault-root'] || undefined,
+    });
+    io.out(`distill_draft: ${res.draftPath}`);
+    io.out(`verdict: ${res.verdict}`);
+    if (res.targetInfo) {
+      io.out(`target_lines: ${res.targetInfo.lines}/${distillLib.LINE_BUDGET}`);
+    }
+    return 0;
+  }
+  throw new fetchLib.IntakeError('usage: skill_intake.js <fetch|scan|report|distill> ... (see header of this file)');
 }
 
 if (require.main === module) {
