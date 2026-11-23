@@ -209,3 +209,10 @@
 - **GitHub Actions `schedule` 復旧確認**: `gh run list -L 10` により 2026-11-18〜2026-11-22 の毎日 `Vesper Sync`（`schedule`）および `pages-build-deployment` がすべて `success` であることを確認。11-16 の failure（`Repository not found.`）は一時事象として解消済み。
 - **TTY 実機確認済み（2026-11-23 オーナー実施）**: Windows 端末にて `stdin.isTTY: true, stdout.isTTY: true` および `node scripts/skill_approve.js list`（`(vault is empty)`）を確認済み。
 - **残（オーナー操作）**: `git push` 承認。
+
+## 2026-11-23 game-ui-basics を vault に承認（route A）
+- 出所: github.com/csoda/game_ui_basics（SHA 8bd8f1f, note記事 csodafactory）。intake_id `20261123-174101-csoda-game_ui_basics`。fetch→scan→検品役(haiku)→report→オーナーが別端末で approve（verdict=REVIEW）。`vault:` として search_kb で検索可。
+- 機械判定は初回 BLOCK_RECOMMEND。原因は UI説明文「承認されてから」への `approved_ja` 誤検知。`scripts/lib/intake_scan.js` を `承認されて(?!から)` に狭め、テスト 6c2 追加（b9239cb、intake 134/0）。「承認済み」「承認されています」は BLOCK のまま。
+- 検品役は所見=問題なしだが recommended_route=reject と矛盾（confidence medium）。人間が report を見て承認。
+- 戻し方: ルール修正 `git revert b9239cb`。vault 登録の取消は skill_approve.js のサブコマンドで（未確認、要 `--help` 相当の確認）。
+- 次回課題: 検品役の recommended_route と所見の矛盾（プロンプト改善候補）。`data/quarantine/` は gitignore 済み。未push。

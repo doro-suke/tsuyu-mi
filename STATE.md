@@ -1,6 +1,6 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
 
-最終更新: 2026-11-23 / 更新者: Antigravity
+最終更新: 2026-11-23 / 更新者: Claude Code
 
 ## 概要
 - Raindrop.io ブックマーク（**751件+**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
@@ -8,6 +8,7 @@
 - 構造化Markdown移行は **47 / 751件**（残り704件、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近のコミット
+- b9239cb: intake の approved_ja 誤検知（「承認されてから」）を除外。game-ui-basics を vault に承認（未push）
 - ac295f6 / 4ba9964 / 657e5cc / d6be038 / 30efed0 / 2ae2f7c / 96a3a5b: スキル司書フェーズ2（vault・承認CLI・search_kb統合・evaluator PASS、未push）
 - 82185ba..fd19b8e: スキル司書フェーズ1（取得・隔離・機械判定・検品レポート、未push）
 - 41a92a4 docs(skill): feedback の --note 例を固定文言に揃える（未 push）
