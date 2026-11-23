@@ -35,3 +35,16 @@
 ## #10 ステップ外の確認事項（§7、実機確認が必要）
 - 検品役サブエージェントに `Read(.env)` の deny が効くかは未検証（実機でオーナー確認）。
 - 提案（generator は変更しない）: プロジェクト `.claude/settings.json` の `permissions.deny` に `Read(**/.env)` と `Read(**/.env.*)` を追加するか、効かない場合は機械判定が抽出したテキストだけを検品役に渡す方式へ変更。
+
+---
+
+## フェーズ2（ステップ2〜4）の仮実装
+
+### #11 台帳（`approvals.jsonl`）の連鎖ハッシュ仕様
+- 仮実装: 1行目の `prev_hash` を `null` とし、2行目以降は「直前行の改行を除く UTF-8 文字列の SHA-256」を `prev_hash` として記録する（`scripts/lib/skill_vault.js`）。加えて読み込み時に `entry.json` の各フィールドとも突き合わせる。
+
+### #12 `extractTitle` のリポジトリ名フォールバック形式
+- 仮実装: `SKILL.md` の frontmatter `name` および最初の H1 が見つからない場合、GitHub URL からは `<repo>` 単体ではなく `<owner>/<repo>` 形式を返すようにした（別オーナーの同名リポジトリとの区別のため）。
+
+### #13 `skill_approve.js list` の TTY 要件
+- 仮実装: `approve` と `revoke` は `stdin.isTTY && stdout.isTTY` を必須とし、読み取り専用の `list` は非 TTY でも実行可能とした。
