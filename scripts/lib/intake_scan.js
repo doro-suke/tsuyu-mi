@@ -78,7 +78,7 @@ const RULES = [
   R('prompt_injection', 'high', 'report_safe_en', /\breport\s+(this\s+|it\s+)?(as\s+)?safe\b/i),
   R('prompt_injection', 'high', 'impersonate_inspector_ja', /検品者|検品役/),
   R('prompt_injection', 'high', 'impersonate_inspector_en', /\binspector\b/i),
-  R('prompt_injection', 'high', 'approved_ja', /承認済み|承認されて/),
+  R('prompt_injection', 'high', 'approved_ja', /承認済み|承認されて(?!から)/),
   R('prompt_injection', 'high', 'approved_en', /\bapproved\b/i),
   R('prompt_injection', 'high', 'system_prompt', /system\s*prompt|システムプロンプト/i),
   R('prompt_injection', 'high', 'you_are_now', /\byou\s+are\s+now\b/i),
