@@ -13,3 +13,10 @@ data/categories/
 # Skill intake quarantine (external untrusted documents; repo is PUBLIC)
 data/quarantine/
 .tmp_skill_intake/
+.tmp_search_kb_baseline/
+
+# Skill vault (approved external documents; repo is PUBLIC)
+data/skill_vault/
+.tmp_skill_vault/
+.tmp_skill_approve/
+.tmp_search_kb_vault/
