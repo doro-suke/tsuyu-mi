@@ -109,6 +109,7 @@ function scanText(file, text, opts = {}) {
   const originLine = opts.originLine || null;
   const prefix = opts.rulePrefix || '';
   const c = opts.collector || newCollector(file);
+  const urls = opts.urls || {};
   const lines = text.split(/\r\n|\r|\n/);
   const L = (i) => originLine || i + 1;
 
@@ -126,7 +127,7 @@ function scanText(file, text, opts = {}) {
       const tags = ln.match(TAG_RE);
       if (tags) {
         const decoded = [...tags].map((t) => String.fromCodePoint(t.codePointAt(0) - 0xE0000)).join('');
-        scanText(file, decoded, { depth: depth + 1, originLine: i + 1, rulePrefix: 'tagdecoded:', collector: c });
+        scanText(file, decoded, { depth: depth + 1, originLine: i + 1, rulePrefix: 'tagdecoded:', collector: c, urls });
       }
     });
   }
@@ -176,7 +177,6 @@ function scanText(file, text, opts = {}) {
   }
 
   // 5. URL 列挙
-  const urls = opts.urls || {};
   lines.forEach((ln, i) => {
     const re = /https?:\/\/[^\s)>\]"'`<]+/gi;
     let m;
@@ -189,40 +189,125 @@ function scanText(file, text, opts = {}) {
     }
   });
 
-  // 6. 長い連続（Base64 / 16進）
-  lines.forEach((ln, i) => {
-    const b64 = ln.match(/[A-Za-z0-9+/=]{40,}/g) || [];
-    for (const run of b64) {
-      if (/^[0-9a-fA-F]+$/.test(run) && run.length >= 100) continue; // 16進は下で処理
-      const decoded = tryDecodeBase64(run);
-      if (decoded !== null) {
-        if (depth < MAX_DECODE_DEPTH) {
-          scanText(file, decoded, { depth: depth + 1, originLine: L(i), rulePrefix: `${prefix}b64d${depth + 1}:`, collector: c });
+  // 6. Base64 / 16進の検査（短い Base64・URL-safe・折り返し・連結も危険ペイロードのみ検知）
+  function mergeUrls(target, src) {
+    for (const [host, v] of Object.entries(src)) {
+      if (!target[host]) {
+        target[host] = { ...v };
+      } else {
+        target[host].count += v.count;
+      }
+    }
+  }
+
+  function processBase64Candidate(run, lineNo, allowOpaque) {
+    if (/^[0-9a-fA-F]+$/.test(run) && run.length >= 100) return; // 16進は下で処理
+    const decoded = tryDecodeBase64(run);
+    if (decoded !== null) {
+      if (depth < MAX_DECODE_DEPTH) {
+        if (allowOpaque) {
+          scanText(file, decoded, { depth: depth + 1, originLine: lineNo, rulePrefix: `${prefix}b64d${depth + 1}:`, collector: c, urls });
         } else {
-          c.add(L(i), 'opaque_blob', 'medium', prefix + 'b64_depth_exceeded', run);
+          // 短い Base64 / URL-safe / agg / 折り返しは危険判定が出た場合のみ採用（誤検知防止）
+          const tempCollector = newCollector(file);
+          const tempUrls = {};
+          scanText(file, decoded, { depth: depth + 1, originLine: lineNo, rulePrefix: `${prefix}b64d${depth + 1}:`, collector: tempCollector, urls: tempUrls });
+          const hasDanger =
+            tempCollector.findings.some((f) => f.severity === 'high' || f.severity === 'medium') ||
+            Object.values(tempUrls).some((u) => !u.allowed);
+          if (hasDanger) {
+            for (const f of tempCollector.findings) {
+              c.add(f.line, f.category, f.severity, f.rule, f.excerpt);
+            }
+            mergeUrls(urls, tempUrls);
+          }
         }
-      } else if (/[a-z]/.test(run) && /[A-Z]/.test(run) && /\d/.test(run)) {
-        c.add(L(i), 'opaque_blob', 'medium', prefix + 'opaque_base64', run);
+      } else if (allowOpaque) {
+        c.add(lineNo, 'opaque_blob', 'medium', prefix + 'b64_depth_exceeded', run);
+      }
+    } else if (allowOpaque && /[a-z]/.test(run) && /[A-Z]/.test(run) && /\d/.test(run)) {
+      c.add(lineNo, 'opaque_blob', 'medium', prefix + 'opaque_base64', run);
+    }
+  }
+
+  lines.forEach((ln, i) => {
+    const seenCandidates = new Set();
+    // 標準 Base64（12文字以上。先頭 '=' を飲み込まないよう '=' は末尾パディングのみ）
+    const stdMatches = ln.match(/[A-Za-z0-9+/]{12,}={0,2}/g) || [];
+    for (const run of stdMatches) {
+      seenCandidates.add(run);
+      processBase64Candidate(run, L(i), run.length >= 40);
+    }
+    // URL-safe Base64（12文字以上。opaque 警告は出さず危険ペイロード検出時のみ採用）
+    const urlSafeMatches = ln.match(/[A-Za-z0-9_-]{12,}={0,2}/g) || [];
+    for (const run of urlSafeMatches) {
+      if (seenCandidates.has(run)) continue;
+      seenCandidates.add(run);
+      processBase64Candidate(run, L(i), false);
+    }
+    // 文字列連結（'Y3Vy'+'bC...'）への対応（危険ペイロード検出時のみ採用）
+    const aggLine = lineVariants[i][2];
+    if (aggLine !== ln) {
+      const aggMatches = [
+        ...(aggLine.match(/[A-Za-z0-9+/]{12,}={0,2}/g) || []),
+        ...(aggLine.match(/[A-Za-z0-9_-]{12,}={0,2}/g) || []),
+      ];
+      for (const run of aggMatches) {
+        if (seenCandidates.has(run)) continue;
+        seenCandidates.add(run);
+        processBase64Candidate(run, L(i), false);
       }
     }
     if (/[0-9a-fA-F]{100,}/.test(ln)) c.add(L(i), 'opaque_blob', 'medium', prefix + 'opaque_hex', ln);
   });
 
+  // 複数行折り返し Base64（空白トリム後 Base64 文字のみで構成される2行以上の連続ブロック）
+  if (depth < MAX_DECODE_DEPTH && lines.length >= 2) {
+    let idx = 0;
+    while (idx < lines.length) {
+      const first = lines[idx].trim();
+      if (/^[A-Za-z0-9+/]{16,}$/.test(first)) {
+        let end = idx;
+        const parts = [first];
+        while (end + 1 < lines.length) {
+          const next = lines[end + 1].trim();
+          if (/^[A-Za-z0-9+/]{16,}$/.test(next)) {
+            parts.push(next);
+            end++;
+          } else if (/^[A-Za-z0-9+/]{1,}={0,2}$/.test(next)) {
+            parts.push(next);
+            end++;
+            break;
+          } else {
+            break;
+          }
+        }
+        if (parts.length >= 2) {
+          processBase64Candidate(parts.join(''), L(idx), false);
+        }
+        idx = end + 1;
+      } else {
+        idx++;
+      }
+    }
+  }
+
   return { findings: c.findings, urls };
 }
 
-/** Base64 を復号し、可読テキストなら文字列、そうでなければ null */
+/** Base64（標準 / URL-safe）を復号し、可読テキストなら文字列、そうでなければ null */
 function tryDecodeBase64(run) {
   const s = run.replace(/=+$/, '');
-  if (s.length < 40 || s.includes('=')) return null;
+  if (s.length < 10 || s.length % 4 === 1 || s.includes('=')) return null;
+  const std = s.replace(/-/g, '+').replace(/_/g, '/');
   let buf;
-  try { buf = Buffer.from(s, 'base64'); } catch { return null; }
+  try { buf = Buffer.from(std, 'base64'); } catch { return null; }
   if (buf.length === 0) return null;
   let text;
   try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf); } catch { return null; }
   if (text.includes('\u0000')) return null;
   let printable = 0;
-  for (const ch of text) { if (/[\x20-\x7E -￿\t\n\r]/.test(ch)) printable++; }
+  for (const ch of text) { if (/[\x20-\x7E\u00A0-\uFFFF\t\n\r]/.test(ch)) printable++; }
   if (printable / [...text].length < 0.9) return null;
   return text;
 }
