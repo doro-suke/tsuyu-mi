@@ -219,3 +219,8 @@
 - 【終了時 2026-11-23】コミット運用ミス: `git commit -am` が他セッションの未コミット11ファイルを巻き込んだため、オーナーが `git reset --mixed HEAD~1` で解消し STATE.md のみ再コミット（5c5e5a2）。再発防止: 共有作業ツリーでは `-a` を使わず `git add <明示ファイル>` のみ。
 - 現在: 本セッションの未push コミットは b9239cb / 915df60 / 5c5e5a2。他セッション分11ファイルは未コミットのまま作業ツリーに存在。次回開始: STATE.md → `git status` で未コミット分の持ち主確認 → push はオーナー承認後。
 - 補足: `docs/lessons.md` が約36KBで運用上限(25KB)超。アーカイブ候補の提示は次回、移動はオーナー承認後。
+
+## 2026-11-23 blender-skills 取り込み検証・approved_en 修正
+- 変えた内容: `arjun988/blender-skills` を fetch/scan/検品/report（intake_id `20261123-181049-arjun988-blender-skills`、隔離のまま・vault 未承認）。検品は危険記述なし・推奨ルートC。`scripts/lib/intake_scan.js` の `approved_en` を「承認済みの主張」形に限定（9023194）。テスト 6c3 追加、`test_skill_intake` 135/0。判定は BLOCK_RECOMMEND→REVIEW。
+- 戻し方: `git revert 9023194`。
+- 次回課題: 3D制作を始める際に `skill_approve.js approve <id> --route B --target <rules>`（オーナーTTY操作）。未スキャン355ファイルあり。push 未実施。

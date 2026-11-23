@@ -8,6 +8,7 @@
 - 構造化Markdown移行は **47 / 751件**（残り704件、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近のコミット
+- 9023194: approved_en 誤検知修正（blender-skills を隔離検品、vault 未承認・未push）
 - b9239cb: intake の approved_ja 誤検知（「承認されてから」）を除外。game-ui-basics を vault に承認（未push）
 - ac295f6 / 4ba9964 / 657e5cc / d6be038 / 30efed0 / 2ae2f7c / 96a3a5b: スキル司書フェーズ2（vault・承認CLI・search_kb統合・evaluator PASS、未push）
 - 82185ba..fd19b8e: スキル司書フェーズ1（取得・隔離・機械判定・検品レポート、未push）
