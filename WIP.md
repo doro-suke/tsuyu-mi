@@ -225,3 +225,4 @@
 - 戻し方: `git revert 9023194`。
 - 次回課題: 3D制作を始める際に `skill_approve.js approve <id> --route B --target <rules>`（オーナーTTY操作）。未スキャン355ファイルあり。push 未実施。
 - 追記: blender-skills を route A で vault 承認（オーナー実施、vault_id `20261123-181049-arjun988-blender-skills`、REVIEW）。`search_kb search "Blender"` で `vault:` として検索ヒットを確認。title が先頭スキル名 `analog-found-footage-horror` になる件は QUESTIONS #14（title/source 保護）で扱う。戻し方: `node scripts/skill_approve.js revoke <vault-id>`。
+- 追記: `docs/lessons.md` を 36.6KB→約23.8KB に整理（ユーザー承認済み）。初出90日超の 2026-05 系10項目＋2026-08-16 を `docs/lessons_detail.md` へ原文のまま退避し、lessons.md には一覧を残した。戻し方: `git revert` 該当コミット。次回課題: 20KB 超のため運用目標12KBへは未達（90日保護期間内の項目が大半）。
