@@ -37,6 +37,27 @@ node -e "console.log({ stdin: Boolean(process.stdin.isTTY), stdout: Boolean(proc
 
 ---
 
+## 1.5 ルート B（Distill & Merge）およびルート C 候補確認の運用手順（フェーズ3追加）
+
+1. **統合ドラフト生成（隔離領域内のみ・ターゲット無変更）**:
+   ```powershell
+   node scripts/skill_intake.js distill <intake-id> --target <path-to-rules.md>
+   ```
+   - `BLOCK_RECOMMEND` は拒否されます。`data/quarantine/<intake-id>/distill_draft.md` を人間が読み、必要な知見だけを `<path-to-rules.md>` へ手動反映してください（200 行予算に注意）。
+2. **反映後の承認・台帳記録（別ターミナル TTY 必須）**:
+   ```powershell
+   node scripts/skill_approve.js approve <intake-id> --route B --target <path-to-rules.md>
+   ```
+   - `intake_id`、`content_hash` 先頭 12 桁、（`REVIEW` なら `REVIEW`）、`MERGE`、`target_hash` 先頭 8 桁を打鍵照合します。
+   - 誤って取り込んだ場合も `revoke <vault-id>` は対象ファイルを自動改変しないため、手動で差し戻してください。
+3. **ルート C 昇格候補の確認（読み取り専用・非 TTY 可）**:
+   ```powershell
+   node scripts/skill_approve.js candidates
+   ```
+   - `kb_feedback.json` の実測に基づき、直近 30 日以内の文脈付き `useful >= 3` かつ異なる `query` 文脈 `>= 2` 等の昇格条件を満たす項目を表示します（実配備 `--route C` はフェーズ 4 以降）。
+
+---
+
 ## 2. 設計上の技術的限界（完全防御ではない）
 
 `skill_approve.js` の TTY ゲートおよび打鍵照合は、**通常動作・プロンプト注入・誤操作によって AI エージェントが勝手に承認を記録することを防ぐ**ための機構です。以下の限界があります：
@@ -49,6 +70,9 @@ node -e "console.log({ stdin: Boolean(process.stdin.isTTY), stdout: Boolean(proc
 2. **台帳（`approvals.jsonl`）の改ざん検知の限界**:
    - `prev_hash` による連鎖ハッシュは、途中の1行の書き換えや削除を検知するためのものであり、ファイル全体を最初から再構築された場合は検知できません。
    - 検知は、`search_kb.js` / `list` 読み込み時の実ファイル再ハッシュ検証、およびオーナー自身が `node scripts/skill_approve.js list` で意図しない登録がないか目視確認することに依存します。
+3. **ルート B / ルート C の限界（フェーズ3）**:
+   - `approve --route B` は人間が編集した後の対象ファイルの存在と SHA-256 を記録するものであり、非信頼データから危険な指示を誤ってルールファイルへ転記していないかの意味的検証までは行いません。
+   - フェーズ 3 時点でも `.claude/skills/` への実配備（`--route C`）経路は無効化されており、外部スキルが実行コンテキストへ自動ロードされることはありません。
 
 ---
 

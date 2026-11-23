@@ -49,7 +49,20 @@
 ### #13 `skill_approve.js list` の TTY 要件
 - 仮実装: `approve` と `revoke` は `stdin.isTTY && stdout.isTTY` を必須とし、読み取り専用の `list` は非 TTY でも実行可能とした。
 
-### #14 vault 台帳が title / source を保護していない（2026-11-23 評価で指摘・未対応）
-- entry.json の `title` と `source` は台帳照合にも content_hash にも含まれず、同一アカウントで書き換えると出所ラベルを偽装できる。
-- 台帳に両項目を含めれば検知できるが、台帳形式（#11）とテストの変更を伴う。フェーズ2の限界（同一OSアカウントの直接書込）の範囲として据え置き、次フェーズで判断する。
-- 併せて次フェーズ課題: 走査器が base64 化した `curl | bash` を BLOCK にしない。
+### #14 vault 台帳が title / source を保護していない（2026-11-23 評価で指摘 → **フェーズ3で解決済み**）
+- **対応内容**: `approvals.jsonl` の `approve` / `revoke` 両レコードに `title`・`source`・`resolved_sha`（および `route === 'B'` の `target_path`・`target_sha256`）を記録し、`loadVault` で `counts_at_approval` を含めて完全一致検証（旧形式台帳は後方互換なし・fail-closed で拒否）。
+- **Base64 化 `curl | bash` 対策**: `intake_scan.js` において再スキャン対象下限（12文字）と `opaque_base64` 警告下限（40文字）を分離し、`CMD=<b64>` 境界・URL-safe Base64・複数行折り返し・文字列連結からのデコード再スキャンと `urls` 引き継ぎを実装。短い/連結/折り返し候補は `high`/`medium`（または許可外 URL）ヒット時のみ採用し偽陽性を抑止。
+
+---
+
+## フェーズ3（ルート B / C 準備）の仮実装・判断
+
+### #15 ルート B（Distill & Merge）の非自動反映と手動ロールバック
+- **仮実装**: 自動パッチ適用はプロンプトインジェクション常駐化のリスクがあるため実装せず、`skill_intake.js distill <id> [--target <path>]` による隔離領域への非信頼引用ドラフト出力 ＋ 人間編集後の `skill_approve.js approve <id> --route B --target <path>`（TTY必須）による証跡台帳記録を採用した。
+- **検索隔離**: `loadVault` は `items`（active route A）と `merged`（active route B）を分離して返すため、`search_kb.js` は変更せずルート B 項目を検索対象から除外している。
+- **revoke 時**: 対象ファイルを自動改変・削除せず、台帳・entry を `revoked` にした上で手動ロールバック警告を出力する。
+
+### #16 ルート C（実インストール）の昇格条件叩き台と未配備判断
+- **判断**: `data/skill_vault/` および `kb_feedback.json` の `vault:*` 実績が 0 件のため、`.claude/skills/` への実配備（`--route C`）はフェーズ 4 送りとし、フェーズ 3 では適格判定コマンド `skill_approve.js candidates` のみを実装した。
+- **仮の適格基準**: `status === 'active'`, `route === 'A'`, `verdict_at_approval === 'NO_FLAGS'`, 直近 30 日以内の文脈付き `useful >= 3` かつ異なる `query` 文脈 `>= 2`、かつ `miss <= useful`（`search_kb.js` の `--query` あり/なしの記録仕様に合わせて合算）。
+
