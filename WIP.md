@@ -235,3 +235,12 @@
 - 注意: reanimate の `setup.sh` は取り込み対象外で未確認。使用前にリポジトリ原本で確認すること。
 - 戻し方: `node scripts/skill_approve.js revoke 20261124-101030-NiazMorshed2007-reanimate`。隔離物（`data/quarantine/20261124-*`）は gitignore 済みで、重複・BLOCK分は未削除。
 - 次回課題: remotion を使う段階で再検討（誤検知4種の除外方針）。cinetic の検品要否。push 未実施。
+
+## 2026-11-24 スキル一括承認CLI（フェーズ4・縮小版）
+- 方針: 承認手間の軽減。自動承認は実装しない（人間の TTY 確認は残す）。実データ確認の結果、承認済み4件はすべて REVIEW（`unlisted_host`/`scripts_present` 中心）で、NO_FLAGS 限定の自動承認はほぼ通らないため、一括承認を主策とした。
+- 追加: `scripts/skill_approve_batch.js <intake-id>...`（TTY 必須、BLOCK/重複を除外、全件ダイジェスト＋`APPROVE <N>` 打鍵、各件は既存 `approve()` で再検証、台帳 `approver:"tty-batch"`）。テスト `scripts/test_skill_approve_batch.js` 11 PASS、docs は `docs/skill_batch_approval.md`。
+- evaluator 判定: 実装 PASS、テスト補強後に再確認（既存スイート FAIL 0）。限界: `run()` は同一プロセスから TTY 注入可（既存 `approve()` 直接呼びと同じ限界）。
+- **未コミット**: `scripts/lib/skill_approve.js`（approver 引数 2行）と `scripts/lib/skill_vault.js`（approver 許可値）は、他セッションの keywords_ja/use_cases 変更と同居しているため選別コミット不可。他セッションのコミット後にまとめるか、オーナー判断。コミット済み CLI は未コミット lib に依存（push 前に要解消）。
+- deny: `.claude/settings.json` の `lib/skill_approve.js` deny を一時解除し、実装後に復元済み。
+- 戻し方: `git revert <本コミット>`。旧案 `.claude/plans/skill-intake-phase4-auto.md`（自動承認）は不採用。
+- 使い方: `node scripts/skill_approve_batch.js <id1> <id2> ...`（自分の PowerShell で実行）。

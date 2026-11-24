@@ -8,6 +8,7 @@
 - 構造化Markdown移行は **47 / 751件**（残り704件、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近のコミット
+- 2026-11-24: 一括承認CLI `skill_approve_batch.js` 追加（lib の approver 追記は他セッション変更と同居のため未コミット、WIP.md 参照）
 - 2026-11-24: reanimate を vault 承認（route A）。remotion/cinetic は BLOCK で見送り（WIP.md 参照）。未push
 - 9023194: approved_en 誤検知修正。blender-skills を vault 承認済み（route A、未push）
 - ac295f6..96a3a5b: スキル司書フェーズ2（vault・承認CLI、未push）
