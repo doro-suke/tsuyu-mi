@@ -12,7 +12,6 @@
 - 2026-11-24: reanimate を vault 承認（route A）。remotion/cinetic は BLOCK で見送り（WIP.md 参照）。未push
 - 9023194: approved_en 誤検知修正。blender-skills を vault 承認済み（route A、未push）
 - ac295f6..96a3a5b: スキル司書フェーズ2（vault・承認CLI、未push）
-- b9239cb: intake の approved_ja 誤検知（「承認されてから」）を除外。game-ui-basics を vault に承認（未push）
 - 8d81256 fix(security): search_kb.js の非信頼データ境界・型補正・feedback 制限（push 済み）
 
 ## 今回（2026-11-23）の動き
