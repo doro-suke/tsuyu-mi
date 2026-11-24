@@ -226,3 +226,12 @@
 - 次回課題: 3D制作を始める際に `skill_approve.js approve <id> --route B --target <rules>`（オーナーTTY操作）。未スキャン355ファイルあり。push 未実施。
 - 追記: blender-skills を route A で vault 承認（オーナー実施、vault_id `20261123-181049-arjun988-blender-skills`、REVIEW）。`search_kb search "Blender"` で `vault:` として検索ヒットを確認。title が先頭スキル名 `analog-found-footage-horror` になる件は QUESTIONS #14（title/source 保護）で扱う。戻し方: `node scripts/skill_approve.js revoke <vault-id>`。
 - 追記: `docs/lessons.md` を 36.6KB→約23.8KB に整理（ユーザー承認済み）。初出90日超の 2026-05 系10項目＋2026-08-16 を `docs/lessons_detail.md` へ原文のまま退避し、lessons.md には一覧を残した。戻し方: `git revert` 該当コミット。次回課題: 20KB 超のため運用目標12KBへは未達（90日保護期間内の項目が大半）。
+
+## 2026-11-24 動画・アニメ制作向け外部スキルの取り込み
+- 出所: 15ツール一覧（X投稿の貼り付け）のうちエージェント向けスキル4件を intake。reanimate を vault 承認（route A、REVIEW、vault_id `20261124-101030-NiazMorshed2007-reanimate`、オーナーTTY実施）。`search_kb search` で `vault:` ヒット確認。
+- motion-design-skill は前日承認済み（`20261123-103943-...`）。今回の再取得は同一 content_hash で重複拒否（正常）。
+- remotion-dev/skills: 機械判定 BLOCK_RECOMMEND（high14）。検品役は誤検知・無害と判断（ルートA）だが、CLI は BLOCK を承認不可。スキャナ緩和は検出力低下のため見送り。cinetic: BLOCK（high17）、検品未実施で見送り。
+- reanimate の BLOCK 回避: 取得URLを `.../tree/main/skills` にして `site/`（公開サイト用README）を除外 → REVIEW。スキャナのルールは未変更。
+- 注意: reanimate の `setup.sh` は取り込み対象外で未確認。使用前にリポジトリ原本で確認すること。
+- 戻し方: `node scripts/skill_approve.js revoke 20261124-101030-NiazMorshed2007-reanimate`。隔離物（`data/quarantine/20261124-*`）は gitignore 済みで、重複・BLOCK分は未削除。
+- 次回課題: remotion を使う段階で再検討（誤検知4種の除外方針）。cinetic の検品要否。push 未実施。
