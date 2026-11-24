@@ -1,6 +1,6 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
 
-最終更新: 2026-11-23 / 更新者: Claude Code
+最終更新: 2026-11-24 / 更新者: Claude Code
 
 ## 概要
 - Raindrop.io ブックマーク（**751件+**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
@@ -8,6 +8,7 @@
 - 構造化Markdown移行は **47 / 751件**（残り704件、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近のコミット
+- 2026-11-24: reanimate を vault 承認（route A）。remotion/cinetic は BLOCK で見送り（WIP.md 参照）。未push
 - 9023194: approved_en 誤検知修正。blender-skills を vault 承認済み（route A、未push）
 - ac295f6..96a3a5b: スキル司書フェーズ2（vault・承認CLI、未push）
 - b9239cb: intake の approved_ja 誤検知（「承認されてから」）を除外。game-ui-basics を vault に承認（未push）
@@ -15,7 +16,6 @@
 
 ## 今回（2026-11-23）の動き
 - スキル司書フェーズ2完了（`test_search_kb_baseline` 12/0、`test_skill_vault` 15/0、`test_skill_approve` 14/0、`test_search_kb_vault` 15/0、既存3スイート FAIL 0）。
-- `gh run list` で 11-18〜11-22 の定時 `Vesper Sync`（schedule）および Pages ビルドが連続 `success` であることを確認（11-16 の failure は Private 切り替え直後の一時事象で解消済み）。
 
 ## 次回課題・既知の課題
 - **スキル司書フェーズ2 未了（オーナー操作）**: `git push` 承認（PowerShell/cmd での TTY 実機確認 `{ stdin: true, stdout: true }` と `list` 動作は確認済み）。次フェーズ候補は `QUESTIONS.md`（#14 台帳の title/source 保護等）。
