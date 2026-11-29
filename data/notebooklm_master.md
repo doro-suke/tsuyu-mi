@@ -1,5 +1,5 @@
 # Vesper - NotebookLM Master Source
-最終更新日: 2026/11/28 5:24:00
+最終更新日: 2026/11/29 4:27:51
 対象記事数: 50 件 (未読かつHigh優先度)
 
 ---
@@ -1744,7 +1744,33 @@ claude --remote-control --name worker1
 
 ---
 
-## 41. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
+## 41. [Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ](https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops)
+- **優先度**: High
+- **スコア**: 92
+- **解析日時**: 2026/11/29
+- **AI要約**:
+  【結論】マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。
+  【NG】検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。
+- **タグ**: #AI駆動開発, #AIエージェント, #自動化パイプライン
+
+### 本文
+## 1. 解決する課題（Problem）
+- AIコーディングエージェントのマルチステップ実行において、ステップ数が増加するにつれて成功率が指数関数的に低下し、コンテキストの肥大化やコスト増大を引き起こすボトルネックを解決する。
+
+## 2. 実践ルール・判断基準（Actionable Rules）
+- **IF** 複数ステップのタスクを実行する場合 **THEN** 決定論的なテストスイートやコンパイラ等の外部検証ゲートを設け、エラー発生時には的を絞って1回だけ再試行させる構成にする。
+- **IF** エージェントの暴走を防ぐ場合 **THEN** ループのターン上限（目安最大20）、およびトークン数・費用のハードリミットを設定する。
+- **IF** プロジェクトの指示やスキルを管理する場合 **THEN** 永続的な不変条件を `AGENTS.md` に記載し、個別手順は必要な時だけ読み込まれる `SKILL.md` に分離してコンテキストを節約する。
+- **IF** 状態を維持する場合 **THEN** Gitにチェックポイントを保存し、クラッシュ後も再開できるステートレスに近いアプローチを採用する。
+
+## 3. 避けるべきアンチパターン（Anti-Patterns）
+- テストや検証をエージェント自身に甘くさせたり、テストを削除させたりするような甘いゲート設定にすること。
+- すべての指示や長大なコード例を1つのファイルに記述し、毎ターンのコンテキストウィンドウを無駄に消費させること。
+- 無限に再試行を繰り返すスピン状態を放置し、API予算が枯渇すること。
+
+---
+
+## 42. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1788,7 +1814,7 @@ newt-design-system/
 
 ---
 
-## 42. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
+## 43. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1831,7 +1857,7 @@ some_command > "$TARGET_FILE.tmp" && mv "$TARGET_FILE.tmp" "$TARGET_FILE"
 
 ---
 
-## 43. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
+## 44. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1871,7 +1897,7 @@ def _is_ascii_digits(value: str) -> bool:
 
 ---
 
-## 44. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
+## 45. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1906,7 +1932,7 @@ const NODE_BUILTINS = new Set(['fs', 'child_process', 'os', 'net', 'http', 'http
 
 ---
 
-## 45. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
+## 46. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1946,7 +1972,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 46. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
+## 47. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1991,7 +2017,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 47. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
+## 48. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2029,7 +2055,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 48. [Claude Code の Skill を自作して、設計→実装→検証→調査のワークフローを丸ごと AI に任せた話 - Qiita](https://qiita.com/N-i-ke/items/b87d1d144ef6eef9d257)
+## 49. [Claude Code の Skill を自作して、設計→実装→検証→調査のワークフローを丸ごと AI に任せた話 - Qiita](https://qiita.com/N-i-ke/items/b87d1d144ef6eef9d257)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2077,7 +2103,7 @@ description: ソフトウェア機能の要件定義・基本設計・詳細設�
 
 ---
 
-## 49. [Claude Codeを使い倒すための設定術：CLAUDE.md・自動メモリ・コンテキスト管理の3本柱](https://zenn.dev/tamai_hideyuki/articles/claude-code-config-best-practices)
+## 50. [Claude Codeを使い倒すための設定術：CLAUDE.md・自動メモリ・コンテキスト管理の3本柱](https://zenn.dev/tamai_hideyuki/articles/claude-code-config-best-practices)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2110,50 +2136,6 @@ description: ソフトウェア機能の要件定義・基本設計・詳細設�
 # コンテキスト管理のコマンド使い分け
 /compact  # 大きなタスクの区切りで要約圧縮して継続したいとき
 /clear    # 全く新しいタスクに切り替えるとき
-```
-
----
-
-## 50. [Claude Code や Codex をオーケストレーションして自動でレビュー FB ループを回して洗い物をしてる話](https://zenn.dev/nrs/articles/db4120beb0e601)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】実装エージェントとレビューエージェント（edit: false）のコンテキストを分離（1エージェント1責務）し、YAMLの「宣言的オーケストレーション」によってレビュー合格まで修正ループをプログラム的に強制する。
-  【NG】1つのAIセッションに実装とレビューの両方を兼任させたり、プロンプトやSkillのお願いベースでレビュー実行を指示してAIに手順を自己判断でスキップさせること。
-- **タグ**: #AI駆動開発, #ClaudeCode, #AIエージェント
-
-### 本文
-## 1. 解決する課題（Problem）
-- 動けばいいという場当たり的なコード（不要な後方互換サポート、DRY違反のコピペ増殖）が出てきて人間が全行レビューする必要がある
-- 人間が画面に張り付いてチェック・承認・軌道修正を繰り返す「AIのベビーシッター」状態になり自分の時間が奪われる
-- 単一セッションではLost in the MiddleやContext Rot、compactionにより制約ルールが中盤以降に薄まり無視される
-- 「実装したらレビューしてね」と頼んでもAIが自己判断で手順をスキップする
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```yaml
-movements:
-  - name: implement
-    persona: coder
-  - name: review
-    persona: reviewer
-    edit: false              # コードを編集できない
-    rules:
-      - condition: 問題なし
-        next: COMPLETE
-      - condition: 修正が必要
-        next: fix            # fix に強制遷移
-  - name: fix
-    persona: coder
-    rules:
-      - condition: 修正完了
-        next: review         # review に戻る
 ```
 
 ---

@@ -125,7 +125,7 @@
                 <span class="text-[9px] font-bold text-[#8e8e93] uppercase tracking-widest mr-1">Top Focus Tags:</span>
             </div>
             <div class="flex justify-between items-center mt-2">
-                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/11/26 5:51:13</p>
+                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/11/29 4:27:36</p>
                 <a href="./data/notebooklm_master.md" target="_blank" class="text-[9px] text-[#e8c3b9] hover:underline font-bold tracking-tight">📝 NotebookLM用統合ソースを開く</a>
             </div>
         </div>
@@ -134,6 +134,117 @@
     <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div id="articlesGrid">
             
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1946324045"
+           data-title="マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった"
+           data-summary="【結論】形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。
+【NG】曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AI駆動開発,プログラミング・インフラ,セキュリティ・品質">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/11/29</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/henteko/articles/ed8d1458246d7a" target="_blank" rel="noopener noreferrer">マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。</p><p class="leading-relaxed">・ 【NG】曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/henteko/articles/ed8d1458246d7a" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1946324045_マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1946324065"
+           data-title="マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり"
+           data-summary="【結論】市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。
+【NG】紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="個人開発・マネタイズ,AI駆動開発,生成AI・LLM,プログラミング・インフラ">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/11/29</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/tm35/articles/ead959b46bfebb" target="_blank" rel="noopener noreferrer">マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。</p><p class="leading-relaxed">・ 【NG】紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/tm35/articles/ead959b46bfebb" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1946324065_マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1946324184"
+           data-title="Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ"
+           data-summary="【結論】マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。
+【NG】検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。"
+           data-priority="high"
+           data-score="92"
+           data-tags="AI駆動開発,AIエージェント,自動化パイプライン">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 92</span></span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/11/29</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops" target="_blank" rel="noopener noreferrer">Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。</p><p class="leading-relaxed">・ 【NG】検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1946324184_Google Antigravity で耐久性の高いエージェント システムを構築する方法_ 指示からループまで _ Google Cloud 公式ブログ.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
       <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1942811804"
            data-title="AI にリバースエンジニアリングさせる REA を触って、持ち帰ったのは「証拠付きで進める」考え方でした"
@@ -6037,16 +6148,16 @@ Video Chapters:
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1821826743"
            data-title="【Stable Diffusion WebUI】Pythonから直接実行するには？[webuiapi] - AI教科書.net"
            data-summary="Stable Diffusion WebUIの本体の描画機能をPythonからコールして実行する方法です。 Stable Diffusion WebUI、Pythonから実行するには？ 利用モデルは？ ConnectionRefusedError: [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。？ Stable Diffusion WebUI、Pythonから実行するには？ Stable Diffusion WebUIは便利ですが、プロンプトを変えて出力を自動化したい場合はPythonからそれを直接コールできた方が楽です。 webuiapi…"
-           data-priority="medium"
+           data-priority="low"
            data-score="50"
            data-tags="画像生成AI,プログラミング・インフラ">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
-                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 50</span></span>
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 50</span></span>
                   <div class="flex items-center gap-2">
                     <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
                         既読にする
@@ -28286,18 +28397,18 @@ NewsAPIで取得したデータをgemma3:27bモデルへ渡し、要約・分析
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1709405323"
            data-title="クオンツ入門：なぜ最初に「リターン分析」をするのか？ - Qiita"
            data-summary="価格推移ではなく変化率（リターン）を分析し、市場の統計的性質やリスク量を可視化する重要性を解説。
 対数リターンの加法性や定常性の利点、金融データ特有のファットテールや正規分布との乖離を指摘。
 USD/JPYの4時間足データを例に、ボラティリティ・クラスタリングや取引コストの許容度を具体的に分析。"
-           data-priority="medium"
+           data-priority="low"
            data-score="48"
            data-tags="プログラミング・インフラ">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
-                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 48</span></span>
+                  <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 48</span></span>
                   <div class="flex items-center gap-2">
                     <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
                         既読にする

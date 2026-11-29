@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-26T05:51:13.249Z",
+  "updated_at": "2026-11-29T04:27:36.409Z",
   "articles": [
     {
       "id": "1702129693",
@@ -13839,6 +13839,97 @@
       "is_structured": true,
       "analyzed_at": "2026-11-26T05:51:13.249Z",
       "markdown_path": "data/notebooklm_sources/1942811804_AI にリバースエンジニアリングさせる REA を触って、持ち帰ったのは「証拠付きで進める」考え方でした.md"
+    },
+    {
+      "id": "1946324184",
+      "url": "https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops",
+      "title": "Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ",
+      "excerpt": "Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで",
+      "summary": "【結論】マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。\n【NG】検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。",
+      "score": 92,
+      "domain": "other",
+      "source": "Google Cloud blog",
+      "core_rule": "マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。",
+      "anti_pattern": "検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。",
+      "specific_tags": [
+        "Google Antigravity",
+        "エージェントループ",
+        "検証ゲート",
+        "AGENTS.md",
+        "SKILL.md"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "自動化パイプライン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:01.207Z",
+      "markdown_path": "data/notebooklm_sources/1946324184_Google Antigravity で耐久性の高いエージェント システムを構築する方法_ 指示からループまで _ Google Cloud 公式ブログ.md"
+    },
+    {
+      "id": "1946324065",
+      "url": "https://zenn.dev/tm35/articles/ead959b46bfebb",
+      "title": "マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり",
+      "excerpt": "取りたい資格や学びたいことがあれば、あんまり世の中に有用な学習資料がなくっても AI でいい感じに自分専用学習アプリをつくれるのでマジでいい時代。",
+      "summary": "【結論】市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。\n【NG】紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。",
+      "anti_pattern": "紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。",
+      "specific_tags": [
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "PWA",
+        "Claude Code",
+        "個人開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "個人開発・マネタイズ",
+        "AI駆動開発",
+        "生成AI・LLM",
+        "プログラミング・インフラ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:18.929Z",
+      "markdown_path": "data/notebooklm_sources/1946324065_マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり.md"
+    },
+    {
+      "id": "1946324045",
+      "url": "https://zenn.dev/henteko/articles/ed8d1458246d7a",
+      "title": "マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった",
+      "excerpt": "こちらのCLIを使ってソフトウェアファクトリーを作った記事も書いたのでよければご覧ください。",
+      "summary": "【結論】形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。\n【NG】曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Zenn",
+      "core_rule": "形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。",
+      "anti_pattern": "曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。",
+      "specific_tags": [
+        "Lean 4",
+        "Go",
+        "マーダーミステリー",
+        "形式手法",
+        "差分テスト"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プログラミング・インフラ",
+        "セキュリティ・品質"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:36.409Z",
+      "markdown_path": "data/notebooklm_sources/1946324045_マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった.md"
     }
   ]
 }
