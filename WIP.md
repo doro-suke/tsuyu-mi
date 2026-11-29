@@ -272,3 +272,4 @@
 - 知見: Godot 向けバランス監査の KB 記事は無し。Web 公開系の一次知見も薄い → 必要なら記事追加を検討。
 - 戻し方: なし（記録のみ）。push・commit 未実施。次回課題: 相手セッションの質問/追加依頼への対応、実測結果が来たら KB 化の要否を判断。
 - 追記（2026-11-29 後半）: 相手は oba-dose/Organ Poker の演出手法を influencer_forge へ移植する計画（`.claude/plans/20261129-juice-port-influencer-forge.md`）を作成、実装は未着手（スナップショット後に generator へ委譲予定）。Web 実測・itch.io アップロード（オーナー許可要）は未実施、試遊サーバーはメモリ逼迫で停止中。こちらから演出の上限/ON-OFF・WCAG 2.3.1・ヒットストップ世代ID・CPUParticles2D・balance-auditor 確認を助言済み。実測結果待ち。
+- 環境メモ（2026-11-29）: PATH 上の `python`/`python3` は Microsoft Store の空ショートカット（実行不可）。実体は uv 管理の CPython 3.12.13（`C:\Users\Yusuke\.local\bin\python3.12.exe`、または `uv run python <script>`）。`py` ランチャーなし。環境設定は未変更。
