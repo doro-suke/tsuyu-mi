@@ -244,3 +244,31 @@
 - deny: `.claude/settings.json` の `lib/skill_approve.js` deny を一時解除し、実装後に復元済み。
 - 戻し方: `git revert <本コミット>`。旧案 `.claude/plans/skill-intake-phase4-auto.md`（自動承認）は不採用。
 - 使い方: `node scripts/skill_approve_batch.js <id1> <id2> ...`（自分の PowerShell で実行）。
+
+## 2026-11-29 ゲーム開発系スキル取り込み（外部スキル検品）
+- 単体URL6件（ink/jsfxr/ldtk/rapier/bevy/phaser）: スキル文書ではなくエンジン/ライブラリ本体。jsfxr のみ REVIEW（route A 候補）、他5件は BLOCK_RECOMMEND で見送り。
+- スキル探索（選択肢3）で5件を fetch/scan/report: gamedev-skills/awesome-gamedev-agent-skills、0x0funky/agent-sprite-forge、SpriteCook/skills、zeveck/audiogen、haxqer/godot-skill。全件 BLOCK_RECOMMEND（APIキー読み取り＋外部送信系、CIのsudo、eval、"inspector"誤検知）。承認CLIはBLOCKを承認不可。
+- 隔離先: data/quarantine/20261129-08*（gitignore済み・削除していない）。vault 登録は未実施、コード変更なし。
+- 次回課題: awesome-gamedev-agent-skills は多くが誤検知。サブディレクトリ単位のfetch（現行 skill_intake は未対応）が必要か、オーナー判断。
+
+### 2026-11-29 続き: awesome-gamedev-agent-skills サブスキル単位の取り込み
+- リポジトリ単位は BLOCK のため、tree URL で8件を個別 fetch。REVIEW 4件 / BLOCK 4件（godot-gdscript, unity-csharp-scripting, unity-scriptableobjects, create-game-assets は見送り。CLI は BLOCK を承認不可）。
+- 検品（haiku）結果と report 生成済み（ID は `20261129-0836xx-gamedev-skills-awesome-gamedev-agent-skills`）:
+  - 083644 game-feel: route A / high（推奨・価値あり）
+  - 083638 godot-signals-groups: route A / medium（依存スクリプト欠落あり・単体で概ね有用）
+  - 083646 audio-design: route C（助言のみ）/ medium
+  - 083636 godot-nodes-scenes: reject（check_godot_project.py が欠落）
+- 未承認（オーナーTTY操作）: `node scripts/skill_approve_batch.js 20261129-083644-gamedev-skills-awesome-gamedev-agent-skills 20261129-083638-gamedev-skills-awesome-gamedev-agent-skills`
+- jsfxr（081721）は route A で承認可だが README のみで価値は限定的。
+- コード変更なし。戻し方: 承認後は `skill_approve.js revoke <vault-id>`。
+- 承認完了（オーナーTTY, 2026-11-29）: game-feel(083644) / godot-signals-groups(083638) を vault 登録（2件）。取り消しは `skill_approve.js revoke <vault-id>`。
+- 次回開始手順: STATE.md → WIP.md 末尾 → `git status`（本日の WIP/STATE/vault 変更は未コミット）。続行するなら awesome-gamedev-agent-skills の他サブスキルを `skill_intake.js fetch <tree URL>` → scan → inspector → report で取り込み。audio-design(083646) は route C のまま未承認。
+
+## 2026-11-29 godot-mvp-boilerplate-fe セッションへの KB 案内（コード変更なし）
+- 経緯: 別セッション `godot-mvp-boilerplate-fe`（Godot_MVP_Boilerplate、Godot 4.7.2/GDScript、主力 chimera_meld、Web(HTML5)出荷前）にヒアリング→案内。ユーザーは離席・一任。
+- 案内した KB: 1791771761（Gua UIテスト）, 1860150689（Playwright自己検証）, 1730739239/1767394008/1767397038（Godot×Claude Code）, 2026112302（演出WF）, vault:csoda-game_ui_basics, vault:game-feel(20261129-083644)。司書が feedback 記録済み（1730739239, 1836568157, 1791771761, 1860150689, 1705373770, game-feel）。
+- KB に無かった論点（Web公開手順・CTA・15秒動画・日本語フォント軽量化・Tween・数値ポップアップ・SE/BGM・パステル可読性）は Web 調査（haiku）で補い返信済み。
+- 未確認として相手に実測を依頼: itch.io の wasm 圧縮（Godot docs と itch.io docs が食い違い）、unityroom の Thread 未対応・サイズ上限・Godot 投稿手順、日本語フォントの PCK サイズ、pyftsubset の効果。
+- 知見: Godot 向けバランス監査の KB 記事は無し。Web 公開系の一次知見も薄い → 必要なら記事追加を検討。
+- 戻し方: なし（記録のみ）。push・commit 未実施。次回課題: 相手セッションの質問/追加依頼への対応、実測結果が来たら KB 化の要否を判断。
+- 追記（2026-11-29 後半）: 相手は oba-dose/Organ Poker の演出手法を influencer_forge へ移植する計画（`.claude/plans/20261129-juice-port-influencer-forge.md`）を作成、実装は未着手（スナップショット後に generator へ委譲予定）。Web 実測・itch.io アップロード（オーナー許可要）は未実施、試遊サーバーはメモリ逼迫で停止中。こちらから演出の上限/ON-OFF・WCAG 2.3.1・ヒットストップ世代ID・CPUParticles2D・balance-auditor 確認を助言済み。実測結果待ち。
