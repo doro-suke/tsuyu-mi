@@ -1,5 +1,5 @@
 # Vesper - NotebookLM Master Source
-最終更新日: 2026/11/29 4:27:51
+最終更新日: 2026/11/30 4:57:41
 対象記事数: 50 件 (未読かつHigh優先度)
 
 ---
@@ -1770,7 +1770,42 @@ claude --remote-control --name worker1
 
 ---
 
-## 42. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
+## 42. [Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする](https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check)
+- **優先度**: High
+- **スコア**: 92
+- **解析日時**: 2026/11/30
+- **AI要約**:
+  【結論】AIエージェントの確認依頼には必ず「推奨案」を付与させ、後から結果で答え合わせを行うことで判断の偏りを修正し、承認疲れを防ぐべきである。
+  【NG】AIからの大量の確認に対して中身を見ずに全承認するか、あるいは具体的な推奨案なしで単に可否だけを問わせること。
+- **タグ**: #AI駆動開発, #AIエージェント, #プロンプト・コンテキスト, #ClaudeCode
+
+### 本文
+## 1. 解決する課題（Problem）
+- Claude CodeなどのAIエージェントを並行稼働させた際、確認依頼が過剰（承認疲れ）になり、人間側の処理が追いつかなくなるボトルネックを解決する。
+
+## 2. 実践ルール・判断基準（Actionable Rules）
+- **IF** AIエージェントに確認を行わせる場合 **THEN** 必ず「勧める案を1つ、理由を1つ、決めないと起きる事」の推奨を付けさせるルールを `CLAUDE.md` に記載する。
+- **IF** 手元で安全に戻せる操作やAI自身で確かめられる処理である場合 **THEN** 人への確認を行わずに「聞かずに進めて後で1行報告」させる。
+- **IF** 週間単位で運用データを振り返る場合 **THEN** 蓄積された確認・推奨・結果をサブエージェントに読み込ませ、「推奨どおりにしていたらどうなったか」で答え合わせを行い、AIの判断基準（ルール）をアップデートする。
+
+## 3. 避けるべきアンチパターン（Anti-Patterns）
+- 推奨案のない確認を受け付けること。
+- AIに「送る・聞く・急ぐ」側の過剰な判断をそのまま放置すること。
+- 迷った際に重い選択肢（人間への確認や処理のストップ）をデフォルトで選ばせること。
+
+## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
+```markdown
+# CLAUDE.md 設定例
+- AIが確認を行う時は、以下の形式の推奨を必ず1つ含めること：
+  1. 勧める案を1つ先に書く
+  2. 理由は短く1つ添える
+  3. 決めないと何がいつ起きるかを1行で書く
+- 迷ったら軽い方（AI自身でやる、送らない）を推すこと。
+```
+
+---
+
+## 43. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1814,7 +1849,7 @@ newt-design-system/
 
 ---
 
-## 43. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
+## 44. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1857,7 +1892,7 @@ some_command > "$TARGET_FILE.tmp" && mv "$TARGET_FILE.tmp" "$TARGET_FILE"
 
 ---
 
-## 44. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
+## 45. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1897,7 +1932,7 @@ def _is_ascii_digits(value: str) -> bool:
 
 ---
 
-## 45. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
+## 46. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1932,7 +1967,7 @@ const NODE_BUILTINS = new Set(['fs', 'child_process', 'os', 'net', 'http', 'http
 
 ---
 
-## 46. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
+## 47. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1972,7 +2007,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 47. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
+## 48. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2017,7 +2052,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 48. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
+## 49. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2055,7 +2090,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 49. [Claude Code の Skill を自作して、設計→実装→検証→調査のワークフローを丸ごと AI に任せた話 - Qiita](https://qiita.com/N-i-ke/items/b87d1d144ef6eef9d257)
+## 50. [Claude Code の Skill を自作して、設計→実装→検証→調査のワークフローを丸ごと AI に任せた話 - Qiita](https://qiita.com/N-i-ke/items/b87d1d144ef6eef9d257)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2099,43 +2134,6 @@ description: ソフトウェア機能の要件定義・基本設計・詳細設�
 **受け入れ基準**:
 - Given 未ログイン状態, When 正しい資格情報を送信, Then ホームへリダイレクトされる
 - Given 未ログイン状態, When 誤った資格情報を送信, Then エラーメッセージが表示される
-```
-
----
-
-## 50. [Claude Codeを使い倒すための設定術：CLAUDE.md・自動メモリ・コンテキスト管理の3本柱](https://zenn.dev/tamai_hideyuki/articles/claude-code-config-best-practices)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】CLAUDE.md（チーム共有の常識・コードに書けない背景/制約）、自動メモリ（個人固有の学習/指摘履歴）、コンテキスト管理（/compactと/clearの使い分け）の3層を分離・連携させて文脈を管理する。
-  【NG】CLAUDE.mdや自動メモリにコードを読めばわかる関数名やディレクトリ構造、陳腐化の早いスプリント情報を詰め込み、コンテキストウィンドウを圧迫・汚染すること。
-- **タグ**: #ClaudeCode, #AI駆動開発, #プロンプト・コンテキスト
-
-### 本文
-## 1. 解決する課題（Problem）
-- セッションを開くたびにプロジェクト構成や規約、禁止事項を再説明する準備コストが発生する
-- 長時間セッションや多数のファイル参照でコンテキスト上限に達し、序盤の指示が無視されたり回答に矛盾が生じる
-- 自動メモリに古い指摘や誤った学習が蓄積し、リファクタリング後に誤ったコード配置を参照してしまう
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```text
-# .claude/rules/ を使ってルールを分割するディレクトリ構成例
-.claude/
-  rules/
-    articles.md      # 記事の執筆ガイドライン
-    api.md           # API設計規約
-    testing.md       # テスト戦略
-
-# コンテキスト管理のコマンド使い分け
-/compact  # 大きなタスクの区切りで要約圧縮して継続したいとき
-/clear    # 全く新しいタスクに切り替えるとき
 ```
 
 ---
