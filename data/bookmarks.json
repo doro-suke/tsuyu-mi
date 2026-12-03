@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T12:52:10.553Z",
+  "updated_at": "2026-12-03T22:45:11.015Z",
   "articles": [
     {
       "id": "1702129693",
@@ -14084,6 +14084,127 @@
       "is_structured": true,
       "analyzed_at": "2026-12-01T12:52:10.553Z",
       "markdown_path": "data/notebooklm_sources/1951675831_将棋実況動画の作り方①全体的な流れ｜Agil.md"
+    },
+    {
+      "id": "1953816056",
+      "url": "https://zenn.dev/happy_elements/articles/ba33693ccc1228",
+      "title": "【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した",
+      "excerpt": "Claude Code が作業する様子を見ていると、目的のファイルにたどり着くまでに結構時間を使っているように感じました。",
+      "summary": "【結論】Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。\n【NG】設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。",
+      "score": 92,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。",
+      "anti_pattern": "設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。",
+      "specific_tags": [
+        "Claude Code",
+        "コンテキスト最適化",
+        "キーワードパスマップ",
+        "開発生産性"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "ナレッジ・情報整理"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:42:46.956Z",
+      "markdown_path": "data/notebooklm_sources/1953816056_【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した.md"
+    },
+    {
+      "id": "1953815987",
+      "url": "https://zenn.dev/motowo/articles/notebooklm-mcp-claude-code",
+      "title": "NotebookLM を Claude Code で使う：公式 MCP でメモを入れ、原本は Git に残す",
+      "excerpt": "",
+      "summary": "【結論】ナレッジ管理においてNotebookLMは検索・探索用の「写し」として活用し、原文の書式・コード・表を担保するために原本は必ずGitに保持すべきである。\n【NG】NotebookLMや生成AIストレージを原本の置き場として信頼し、後からMarkdownの書式やコードブロックが復元できなくなること。",
+      "score": 90,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "ナレッジ管理においてNotebookLMは検索・探索用の「写し」として活用し、原文の書式・コード・表を担保するために原本は必ずGitに保持すべきである。",
+      "anti_pattern": "NotebookLMや生成AIストレージを原本の置き場として信頼し、後からMarkdownの書式やコードブロックが復元できなくなること。",
+      "specific_tags": [
+        "NotebookLM",
+        "Claude Code",
+        "MCP",
+        "Git",
+        "ナレッジ管理"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AIエージェント",
+        "MCP・外部連携",
+        "マーケティング・SNS"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:43:07.949Z",
+      "markdown_path": "data/notebooklm_sources/1953815987_NotebookLM を Claude Code で使う：公式 MCP でメモを入れ、原本は Git に残す.md"
+    },
+    {
+      "id": "1953815962",
+      "url": "https://gamemakers.jp/article/2026_12_02_152567/",
+      "title": "オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】｜ゲームメーカーズ",
+      "excerpt": "インディーゲームの開発者向けカンファレンス「Indie Developers Conference 2026（IDC 2026）」が、2026年11月28日（土）に東京・銀座の「esports 銀座 studio」で開催されました。\r\n\r\nゲームクリエイターのαPop氏が登壇した「オリジナリティの高いゲーム企画の作り方」と題した講演では、インディーゲームならではの独自のアイデアを作品の魅力に、そして唯一無二の体験へと導いていく企画手法が解説されました。本稿ではその模様をレポートします。",
+      "summary": "【結論】オリジナリティとは100%の新規性ではなく、テーマと尖ったシステムを掛け合わせ、モックの検証で浮上する複数の不満点を少数の仕様で一括解決することによって生み出される代わりの効かない体験である。\n【NG】無理やりインパクトのある強いワードや奇抜な設定を組み合わせるだけの「出オチ」的アプローチで企画を尖らせようとすること。",
+      "score": 82,
+      "domain": "game-design",
+      "source": "ゲームメーカーズ",
+      "core_rule": "オリジナリティとは100%の新規性ではなく、テーマと尖ったシステムを掛け合わせ、モックの検証で浮上する複数の不満点を少数の仕様で一括解決することによって生み出される代わりの効かない体験である。",
+      "anti_pattern": "無理やりインパクトのある強いワードや奇抜な設定を組み合わせるだけの「出オチ」的アプローチで企画を尖らせようとすること。",
+      "specific_tags": [
+        "インディーゲーム",
+        "オリジナリティ",
+        "ゲーム企画",
+        "Million Depth",
+        "モック開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "マインドセット・戦略"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:43:29.196Z",
+      "markdown_path": "data/notebooklm_sources/1953815962_オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】｜ゲームメ.md"
+    },
+    {
+      "id": "1953815921",
+      "url": "https://zenn.dev/marvelousu/articles/skills-over-mcp-practice",
+      "title": "Skills over MCP で作業手順をスキル化し、共通の AGENTS.md を約1/3にした",
+      "excerpt": "Codex や Claude Code などで使う共通の AGENTS.md が長くなり、自宅でコードを直すときにもクラウド環境への同期手順まで読ませていました。作業ごとの手順をスキルに移して、必要なときに読む形にしました。使うエージェントが変わっても同じスキルを読めるように、MCP サーバーも作ってみました。",
+      "summary": "【結論】長大なAGENTS.mdをスリム化するため、作業手順をSKILL.mdとして切り出しMCPサーバー経由でオンデマンドに取得させるべきである。\n【NG】あらゆる作業手順やクラウド環境の同期ルールをすべて共通のAGENTS.mdに直接書き込んで肥大化させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "長大なAGENTS.mdをスリム化するため、作業手順をSKILL.mdとして切り出しMCPサーバー経由でオンデマンドに取得させるべきである。",
+      "anti_pattern": "あらゆる作業手順やクラウド環境の同期ルールをすべて共通のAGENTS.mdに直接書き込んで肥大化させること。",
+      "specific_tags": [
+        "MCP",
+        "FastMCP",
+        "SKILL.md",
+        "Claude Code",
+        "Python"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "MCP・外部連携",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:45:11.015Z",
+      "markdown_path": "data/notebooklm_sources/1953815921_Skills over MCP で作業手順をスキル化し、共通の AGENTS.md を約1_3にした.md"
     }
   ]
 }

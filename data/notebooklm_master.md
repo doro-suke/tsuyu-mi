@@ -1,5 +1,5 @@
 # Vesper - NotebookLM Master Source
-最終更新日: 2026/12/2 19:00:19
+最終更新日: 2026/12/3 22:45:26
 対象記事数: 50 件 (未読かつHigh優先度)
 
 ---
@@ -1805,7 +1805,44 @@ claude --remote-control --name worker1
 
 ---
 
-## 43. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
+## 43. [【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した](https://zenn.dev/happy_elements/articles/ba33693ccc1228)
+- **優先度**: High
+- **スコア**: 92
+- **解析日時**: 2026/12/3
+- **AI要約**:
+  【結論】Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。
+  【NG】設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。
+- **タグ**: #ClaudeCode, #AI駆動開発, #プロンプト・コンテキスト, #ナレッジ・情報整理
+
+### 本文
+## 1. 解決する課題（Problem）
+- Claude Codeが目的のファイルにたどり着くまでに何度も検索・ツール呼び出し（平均25秒以上）を繰り返し、時間とAPIトークンを浪費しているボトルネックを解決する。
+
+## 2. 実践ルール・判断基準（Actionable Rules）
+- **IF** プロジェクトの設計書に日本語の機能名とコードの英単語の乖離がある場合 **THEN** `.claude/rules/` 配下に機能単位のキーワードとファイルパスをまとめたMarkdownの表（キーワード→ファイルパスマップ）を配置する。
+- **IF** パスごとのルールを定義する場合 **THEN** `paths:` フロントマターを付けずに配置し、セッション開始時に強制読み込みさせる（約200行・約5,000トークンを目安とする）。
+- **IF** マップに新しい機能行を追加した場合 **THEN** Claude Codeに実際に検索させて正しいファイルがヒットするか人間の目で必ず検証する。
+
+## 3. 避けるべきアンチパターン（Anti-Patterns）
+- 命名規則から場所が自明なファイル群まですべてマップに網羅し、過剰なトークンを消費すること。
+- ファイルを移動・リファクタリングした後にマップのパスを更新せず、存在しないパスにエージェントを誘導すること。
+
+## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
+# Keyword → Path Map
+
+## 検索
+| Keyword | Key Paths |
+|---------|-----------|
+| search service / 検索 | `src/modules/search/search.service.ts`, `src/modules/search/` |
+| search route | `src/routes/search.route.ts` |
+
+## Naming Convention
+- Service: `src/modules/xxx/xxx.service.ts`
+- Route: `src/routes/xxx.route.ts`
+
+---
+
+## 44. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1849,7 +1886,7 @@ newt-design-system/
 
 ---
 
-## 44. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
+## 45. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1892,7 +1929,7 @@ some_command > "$TARGET_FILE.tmp" && mv "$TARGET_FILE.tmp" "$TARGET_FILE"
 
 ---
 
-## 45. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
+## 46. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1932,7 +1969,7 @@ def _is_ascii_digits(value: str) -> bool:
 
 ---
 
-## 46. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
+## 47. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1967,7 +2004,7 @@ const NODE_BUILTINS = new Set(['fs', 'child_process', 'os', 'net', 'http', 'http
 
 ---
 
-## 47. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
+## 48. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2007,7 +2044,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 48. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
+## 49. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2052,7 +2089,7 @@ For each finding, report: file path, line number, severity (high/medium/low), an
 
 ---
 
-## 49. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
+## 50. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2086,54 +2123,6 @@ For each finding, report: file path, line number, severity (high/medium/low), an
     }
   ]
 }
-```
-
----
-
-## 50. [Claude Code の Skill を自作して、設計→実装→検証→調査のワークフローを丸ごと AI に任せた話 - Qiita](https://qiita.com/N-i-ke/items/b87d1d144ef6eef9d257)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】AIに判断を委ね、テンプレート生成やテスト実行等の決定的処理は専用CLIにオフロードして、docs/ディレクトリのMarkdown成果物を介して設計・実装・検証・調査の各Skillに文脈を引き継ぐ。
-  【NG】AIに「テンプレ生成」「ファイル探索」「テスト実行」などの決定的処理までプロンプトで丸投げし、トークン浪費と処理のブレ・再発明を招くこと。
-- **タグ**: #AI駆動開発, #ClaudeCode, #自動化パイプライン
-
-### 本文
-## 1. 解決する課題（Problem）
-- 要件があいまいなまま実装に入り、後から作り直しが発生する
-- セッションを跨ぐと前回の意図や文脈が消えて引き継げない
-- テストやlintの実行を人間がその場で指示しないと走らない
-- 不具合調査と修正が混ざって何を直したか分からなくなる
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```markdown
----
-name: design
-description: ソフトウェア機能の要件定義・基本設計・詳細設計を体系的に作成する。
----
-
-# design — 要件定義・基本設計・詳細設計
-
-## このスキルの役割
-1. 要件定義 — 「何を作るか」「なぜ作るか」を確定する
-2. 基本設計 — システム全体の構造と振る舞いを設計する
-3. 詳細設計 — 実装に必要なクラス・関数・スキーマレベルの設計を行う
-
-/* 受け入れ基準フォーマット規約 */
-## 4. 機能要件
-### FR-01: ログイン
-**説明**: メールアドレスとパスワードでログインできる。
-
-**受け入れ基準**:
-- Given 未ログイン状態, When 正しい資格情報を送信, Then ホームへリダイレクトされる
-- Given 未ログイン状態, When 誤った資格情報を送信, Then エラーメッセージが表示される
 ```
 
 ---
