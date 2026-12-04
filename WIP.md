@@ -273,3 +273,73 @@
 - 戻し方: なし（記録のみ）。push・commit 未実施。次回課題: 相手セッションの質問/追加依頼への対応、実測結果が来たら KB 化の要否を判断。
 - 追記（2026-11-29 後半）: 相手は oba-dose/Organ Poker の演出手法を influencer_forge へ移植する計画（`.claude/plans/20261129-juice-port-influencer-forge.md`）を作成、実装は未着手（スナップショット後に generator へ委譲予定）。Web 実測・itch.io アップロード（オーナー許可要）は未実施、試遊サーバーはメモリ逼迫で停止中。こちらから演出の上限/ON-OFF・WCAG 2.3.1・ヒットストップ世代ID・CPUParticles2D・balance-auditor 確認を助言済み。実測結果待ち。
 - 環境メモ（2026-11-29）: PATH 上の `python`/`python3` は Microsoft Store の空ショートカット（実行不可）。実体は uv 管理の CPython 3.12.13（`C:\Users\Yusuke\.local\bin\python3.12.exe`、または `uv run python <script>`）。`py` ランチャーなし。環境設定は未変更。
+
+
+## 2026-12-02 ローカルメディア取り込み基盤構築と Photos-1-001 統合（Antigravity）
+- **目的**: `C:\Users\Yusuke\Downloads\Photos-1-001` 内の X スクリーンショット・画面録画を構造化知見化し、既存ストア（`bookmarks.json`・`index.html`・`search_kb.js`）へ統合（案B、`PXL_` 個人撮影・2.62GB動画は除外）。
+- **新規作成**:
+  - `prompts/summarize_media_prompt.txt`: 画像・画面録画向け構造化抽出、X URL 抽出、PII/カテゴリ判定プロンプト
+  - `scripts/ingest_local_media.js`: 除外フィルタ（`/^(?:original_.*)?PXL_/i` 等）・サイズ上限・SHA-256 重複排除・Gemini `inlineData`（画像）/ Files API（動画）・PII/機密情報隔離ゲート（`.gitignore` 下 `data/backups/` 退避）・`loc_<YYYYMMDD>_<hash10>` ID 生成・原子的更新
+  - `scripts/test_ingest_local_media.js`: オフライン自動テスト（子プロセスモック使用）
+- **改修**:
+  - `scripts/sync.js`: `redact`, `quoteCurlConfig`, `writeBookmarksAtomic` を export 追加
+  - `scripts/structured_md.js`: `inferSourceFromUrl()` で非 HTTP/HTTPS スキーム（`local://`）の誤判定を防止
+  - `scripts/generate_dashboard.js`: 非 HTTP URL 記事での壊れた `href="#"` /「記事を読む」ボタン廃止（単一「AI用ソース（ローカル解析）」ボタン化）、`generateNotebookMaster()` 対応
+  - `scripts/safe_prune.js`: `loc_...` ID 許可およびローカル記事での Raindrop API 呼び出しスキップ対応
+- **取り込み・検証結果**:
+  - `Photos-1-001`（全21件）から `PXL_20261111_105504126.mp4`（2501.41 MB）と `original_*_PXL_*.jpg` の2件を除外し、残り **19件（画像15・動画4）すべて登録成功**（エラー0件・総記事数 763 → **782件**）。
+  - 動画1件（`loc_20261130_e7dbf48968`）の省略URL（`.../status/...`）を検知し、`normalizeExtractedUrl()` 強化＋該当レコード修正＋ダッシュボード再生成を実施。
+  - `search_kb.js` 横断検索ヒット確認済み（例: `loc_20261023_90760655d0`, `loc_20261201_dcf59e460f`）。
+  - テスト全パス: `test_ingest_local_media.js` (**34 PASS / 0 FAIL**), `test_redteam_round2.js` (**39 PASS / 0 FAIL**), `test_redteam_fixes.js` (**41 PASS / 0 FAIL**)。
+- **未完了・次回引き継ぎ**:
+  - 変更はすべて未コミット・未 push。他セッション由来の未コミットファイルも作業ツリーに混在しているため、`git status` で確認し対象を明示指定（`git add <明示ファイル>`）してコミット、オーナー承認後に `git push` する。
+  - 次回セッション開始手順: `STATE.md` → `WIP.md` 末尾 → `git status` で変更範囲を確認。新規メディアを追加する場合は `node scripts/ingest_local_media.js --dir "<folder>" --dry-run` で事前確認後に実行。
+
+## 2026-12-04 hashout 記事15206 の査読と EL4CTEO/blender-skills 取り込み（Claude Code・コード変更なし）
+- 隔離取得（SHA 71f20f2）: 093347 core / 093349 export-pipelines / 093352 video-editing。判定は全て REVIEW。`.py` は未取得（未検品）。未承認。
+- 検品推奨: core=A(medium), export=B(low), video=A(medium)。Claude の推奨: core と export を route A で承認（export は検品 B だが統合先が未定。同主題の arjun988 版と重複あり）、video は保留（本体が未取得スクリプト依存）。他の過去 report にも「LLM層: 無効」が計10件中に含まれる（今回の3件は解消済み、原因が同じかは未確認）。
+- 不具合: 未コミットの skill-inspector.md が `keywords_ja`/`use_cases` を出力するが、`scripts/lib/intake_report.js` の validateInspector は未知キーを拒否し LLM 層が無効になる。今回は2キーを外したコピーで report を生成。恒久修正は未実施。
+- 環境: Blender 5.3 導入済み（PATH には無い）。
+- 戻し方: `data/quarantine/20261204-*`（gitignore 対象）を削除（削除はオーナー確認後）。承認した場合は `skill_approve.js revoke <vault-id>`。
+- 次回課題: オーナーの承認判断、validateInspector の修正、必要なら対象プロジェクトへの限定インストール（.py 検品が先）。
+- 承認完了（オーナーTTY, 2026-12-04）: core(093347) / export-pipelines(093349) を route A で vault 登録。video-editing(093352) は未承認。取り消しは `skill_approve.js revoke <vault-id>`。
+
+## 2026-12-04 検品レポートの不具合修正と追加取り込み（Claude Code）
+- 修正: `scripts/lib/intake_report.js` が任意キー `keywords_ja`（10個以内・各60字以内）/`use_cases`（160字以内）を許可し、report にも表示。他の未知キーは無効のまま。`test_skill_intake.js` 137/0（21b2・21b3 追加）。
+- 取り込み: asset-qa(20261204-094129) / game-optimization(20261204-094131)、SHA 71f20f2、判定 REVIEW、検品推奨 A（low / medium）。修正後は無加工の検品 JSON で report 生成成功。未承認（オーナー TTY 操作）。
+- 戻し方: `git checkout -- scripts/lib/intake_report.js scripts/test_skill_intake.js`（今回の変更のみ。作業前は両ファイルとも差分なし）。未コミット。
+- 承認完了（オーナーTTY, 2026-12-04）: asset-qa(094129) / game-optimization(094131) を vault 登録。EL4CTEO は計4件登録、video-editing のみ未承認。
+- コミット: 59dcec5（intake_report.js と test の2ファイルのみ、未push）。video-editing(093352) はオーナー判断で未承認のまま。
+
+## 2026-12-04 セッション終了（Claude Code）
+- テスト: `test_skill_intake.js` 137/0（他のテストは今回未実行）。
+- 戻し方（上の記述を更新）: コミット済みの修正は `git revert 59dcec5`。vault 4件は `skill_approve.js revoke <vault-id>`。
+- 未完了: 対象プロジェクトへの限定インストール（先に `.py` を検品、版は 71f20f2 固定、`npx` は使わない）。過去の「LLM層: 無効」10件は未調査・未再生成。
+- 判断待ち: push（未push 40コミット、他作業分を含む）。WIP/STATE ほか作業ツリーの未コミット分の扱い。
+- 次回開始手順: `STATE.md` → `WIP.md` 末尾 → `docs/lessons.md` → `git status`。
+
+## 2026-12-04 動画制作セッション(ai-f5)への助言（Claude Code・Vesper/動画リポともコード変更なし）
+対象は別リポ `../AI生成動画・画像マネタイズ案`。私は読み取りとフレーム抽出のみ（画像は一時フォルダ）。作業の正本は動画側の WIP.md と docs/briefs/20261204/。
+- 提案・発注の流れ: skills `order_brief`/`delivery_acceptance`（動画側 5213098）、下端ゲート `safe_zone_bottom_gate_order.md`(SZ1〜SZ9)、見出し切れ `title_overflow_fix_order.md`(TW1〜TW7)。
+- 確認済み: 公開 Ch3 3本は手元 mp4 の字幕が下端250px内。予約6件(各4フレーム)は下端に該当なし。ch1 8R8UeHI6pxw は見出し左右切れ。
+- 8R8UeHI6pxw の予約解除・非公開化は ai-f5 の報告（私は Studio 未確認）。台帳は「予約」のまま。
+- テスト: 今回このリポのテストは未実行。
+- 判断待ち(オーナー): ①日曜夜の青山龍星音声の差し替え（推奨: 差し替え） ②半額セール xVkhAHZkaug の扱い（推奨: 公開のまま既知の欠陥に記録）
+- 未完了: Antigravity へ TW 発注文を渡す → 元の順(C_r2 → B表示時間 → 下端ゲート → 停止検出器)。A_r1 の基準人物が脚に埋まる点は発注書未作成。P2 の直し(Q1〜Q5)は後回し。
+- 次回: 動画側 WIP.md と ai-f5 の報告を確認してから受入の突き合わせ。
+
+## 2026-12-04 六花PdM(claude-03)への知見提供（Claude Code vesper-42・コード/台帳の変更なし）
+- 完了: オーナー指示で現状共有を送信。claude-03 の依頼(Q1 カテゴリ要点 / Q2 事業向け知見 / Q3 注意点 / Q4 vault 承認10件)に回答。
+- 根拠の範囲: 件数集計・検索結果・一部記事の冒頭プレビューまで(全文精読なし)。
+- 受領側の報告: 記事ID25件・総数782・承認10件が一致。六花側 `docs/VESPER_KB_MAP_PDM_2026-12-04.md` に整理(こちらでは未確認)。追加依頼・返信は不要。
+- KB の薄い領域(今回の検索): Gumroad 0件、BOOTH 販売 3件、LP 集客 5件。収益系の検索は上位が LOW ティア中心。
+- テスト: 未実行(コード変更なし)。コミット・push なし。戻し方: この節と STATE.md の該当行を削除。
+- 次回: 上の節の判断待ち(push、未コミット分の扱い)は変わらず。
+
+## 2026-12-04 一任分の整理（Claude Code vesper-42）
+- コミット: d7d8cbb（vault/承認/検索＋検品定義）、910ca46（ローカルメディア取込＋sync redact）、84ad548（curator 安全境界）。scripts/ の未コミットは無し。コミット済み CLI が未コミット lib に依存する問題は解消。全差分の行単位レビューは未実施。
+- テスト: ingest 34/0、redteam_fixes 41/0（初回は bash fork 資源エラーと同時に 37/4、再実行で全通過）、redteam_round2 39/0、search_kb_baseline 12/0、search_kb_vault 16/0、skill_approve 20/0、skill_approve_batch 11/0、skill_intake 137/0、skill_vault 24/0。API を使う test_raindrop_api / test_revaluation / test_summarize は未実行。
+- 未実施: `git fetch` を含むコマンドが権限で拒否され、リモートとの差は未確認。
+- 残した未コミット: data/bookmarks.json・kb_feedback.json・notebooklm_master.md・index.html・未追跡 notebooklm_sources（Actions の同期と衝突し得るため fetch 後に）、.claude/settings.json（skill_approve 等の Edit deny が各2行重複。権限設定なので未変更）、settings.local.json。
+- 次回(オーナー): `! git fetch` → 差分確認 → 生成データのコミット → `! git push`。push すると loc_*（手元スクショ由来）も公開される（Private 化は未実施）。コードだけ先に push すると本番の自動同期が新コード＋旧データで動くので、まとめて push を推奨。
+- 戻し方: `git revert <hash>`。
