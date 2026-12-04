@@ -88,9 +88,12 @@ async function approve({
   intakeId,
   route = 'A',
   targetPath = null,
+  keywordsJa = undefined,
+  useCases = undefined,
   confirm,
   now = new Date(),
   simulateCopyFailure = false,
+  approver = 'tty',
 }) {
   if (route === 'C') {
     throw new ApproveError('route C is not implemented in phase 3 (use candidates to check eligibility)');
@@ -192,6 +195,8 @@ async function approve({
 
   // 6. vault へ原子的に登録
   const vaultId = route === 'B' ? `${intakeId}--b-${targetInfo.sha256.slice(0, 8)}` : intakeId;
+  const normKeywords = route === 'A' && keywordsJa !== undefined ? vault.normalizeKeywordsJa(keywordsJa) : [];
+  const normUseCases = route === 'A' && useCases !== undefined ? vault.normalizeUseCases(useCases) : '';
   const entry = {
     vault_id: vaultId,
     intake_id: intakeId,
@@ -208,6 +213,8 @@ async function approve({
     },
     status: 'active',
     title,
+    ...(normKeywords.length > 0 ? { keywords_ja: normKeywords } : {}),
+    ...(normUseCases ? { use_cases: normUseCases } : {}),
     ...(route === 'B'
       ? {
           target_path: targetInfo.displayPath,
@@ -222,6 +229,7 @@ async function approve({
     entry,
     files: recheck.fileBuffers,
     simulateCopyFailure,
+    approver,
   });
 
   return {

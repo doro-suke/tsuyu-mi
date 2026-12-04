@@ -429,26 +429,31 @@ function queryArticles(positionals, flags, { defaultTier = null, defaultLimit = 
       // 品質スコアの寄与（最大 +12.5 点）
       score += baseScore / 8;
 
-      // フィードバック調整（クエリ一致による文脈別減点 ＋ マイルドな全体補正）
+      // フィードバック調整（エコーチェンバー防止のため上限キャップ付き）
       const fb = feedback.articles[String(article.id)];
       if (fb && typeof fb === 'object') {
-        // 1. 全体補正（マイルド: useful=+3, miss=-4）
+        // 1. 全体補正（マイルド: useful=+3 最大+12, miss=-4）
         const generalUseful = Number(fb.useful) || 0;
         const generalMiss = Number(fb.miss) || 0;
-        score += generalUseful * 3 - generalMiss * 4;
+        let fbDelta = Math.min(generalUseful * 3, 12) - generalMiss * 4;
 
         // 2. クエリ文脈付きフィードバック（特定の検索語で miss と判定された場合のピンポイント減点）
         if (Array.isArray(fb.query_feedback)) {
+          let queryUsefulSum = 0;
           for (const qf of fb.query_feedback) {
             if (!qf || typeof qf !== 'object') continue;
             const qTokens = (typeof qf.query === 'string' ? qf.query : '').toLowerCase().split(/[\s\u3000]+/).filter(Boolean);
             const isQueryMatch = qTokens.length > 0 && qTokens.some((qt) => tokens.includes(qt));
             if (isQueryMatch) {
-              if (qf.type === 'miss') score -= 15;
-              if (qf.type === 'useful') score += 5;
+              if (qf.type === 'miss') fbDelta -= 15;
+              if (qf.type === 'useful') queryUsefulSum += 5;
             }
           }
+          fbDelta += Math.min(queryUsefulSum, 10);
         }
+
+        // 合計フィードバック補正を [-30, +15] に制限し、過去の人気記事の独走を防ぐ
+        score += Math.max(-30, Math.min(15, fbDelta));
       }
 
       scoredAll.push({
@@ -532,6 +537,10 @@ function queryVaultItems(positionals, flags) {
   const scored = [];
   for (const item of items) {
     const titleLower = String(item.title || '').toLowerCase();
+    const metaJaLower = [
+      ...(Array.isArray(item.keywords_ja) ? item.keywords_ja : []),
+      typeof item.use_cases === 'string' ? item.use_cases : '',
+    ].join(' ').toLowerCase();
     let combinedBody = '';
     let mainBody = '';
     const mainRel = pickMainVaultFile(item);
@@ -557,9 +566,11 @@ function queryVaultItems(positionals, flags) {
     let score = 0;
     for (const m of matchers) {
       const inTitle = m(titleLower);
+      const inMetaJa = metaJaLower ? m(metaJaLower) : false;
       const inBody = m(bodyLower);
-      if (inTitle || inBody) hitCount++;
+      if (inTitle || inMetaJa || inBody) hitCount++;
       if (inTitle) score += 20;
+      if (inMetaJa) score += 15;
       if (inBody) score += 5;
     }
     if (hitCount > 0) {
@@ -598,6 +609,12 @@ function printExternalSearchResults(extResult) {
     console.log(`ID: ${VAULT_PREFIX}${oneLine(it.vault_id, 60)}`);
     console.log(`出所: 外部スキル / 承認済み・内容未検証 / 承認日: ${oneLine(approvedDate, 30)} / 検品判定: ${oneLine(it.verdict_at_approval, 30)} / 出所URL: ${oneLine(sanitizeUntrustedMultiline(it.source), 200)}`);
     console.log(`Title: ${oneLine(sanitizeUntrustedMultiline(it.title), 200)}`);
+    if ((Array.isArray(it.keywords_ja) && it.keywords_ja.length > 0) || it.use_cases) {
+      const kwText = Array.isArray(it.keywords_ja) && it.keywords_ja.length > 0 ? it.keywords_ja.join(', ') : '';
+      const ucText = it.use_cases ? String(it.use_cases) : '';
+      const metaLine = [kwText ? `[${kwText}]` : '', ucText].filter(Boolean).join(' / ');
+      console.log(`Index(JA): ${oneLine(sanitizeUntrustedMultiline(metaLine), 260)}`);
+    }
     console.log(`Snippet: ${oneLine(sanitizeUntrustedMultiline(snippet), 300)}`);
     console.log(`View: node "${SCRIPT_FWD_PATH}" view ${VAULT_PREFIX}${it.vault_id}`);
     console.log(`Read: node "${SCRIPT_FWD_PATH}" read ${VAULT_PREFIX}${it.vault_id}`);

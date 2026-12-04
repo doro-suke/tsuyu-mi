@@ -2,8 +2,9 @@
 /**
  * 人間専用の外部スキル承認 CLI（TTY 必須）。
  *
- *   node scripts/skill_approve.js approve <intake-id> [--route A] [--quarantine-root <dir>] [--vault-root <dir>]
+ *   node scripts/skill_approve.js approve <intake-id> [--route A] [--keywords "<ja1,ja2>"] [--use-case "<text>"] [--quarantine-root <dir>] [--vault-root <dir>]
  *   node scripts/skill_approve.js approve <intake-id> --route B --target <path> [--quarantine-root <dir>] [--vault-root <dir>]
+ *   node scripts/skill_approve.js annotate <vault-id> [--keywords "<ja1,ja2>"] [--use-case "<text>"] [--vault-root <dir>]
  *   node scripts/skill_approve.js list [--vault-root <dir>]
  *   node scripts/skill_approve.js candidates [--vault-root <dir>] [--feedback-json <path>]
  *   node scripts/skill_approve.js revoke <vault-id> [--vault-root <dir>]
@@ -36,7 +37,9 @@ function parseArgs(argv) {
       a === '--vault-root' ||
       a === '--target' ||
       a === '--feedback-json' ||
-      a === '--now'
+      a === '--now' ||
+      a === '--keywords' ||
+      a === '--use-case'
     ) {
       if (i + 1 >= argv.length) throw new CliError(`${a} requires a value`);
       out.flags[a.slice(2)] = argv[++i];
@@ -86,6 +89,9 @@ async function run(argv, io = {}) {
   }
   if (cmd !== 'approve' && (args.flags.route !== undefined || args.flags.target !== undefined)) {
     throw new CliError('--route and --target are only supported for approve');
+  }
+  if (cmd !== 'approve' && cmd !== 'annotate' && (args.flags.keywords !== undefined || args.flags['use-case'] !== undefined)) {
+    throw new CliError('--keywords and --use-case are only supported for approve and annotate');
   }
   const vRoot = path.resolve(args.flags['vault-root'] || vault.DEFAULT_VAULT_ROOT);
   const qRoot = path.resolve(args.flags['quarantine-root'] || DEFAULT_QUARANTINE_ROOT);
@@ -160,6 +166,8 @@ async function run(argv, io = {}) {
         intakeId,
         route,
         targetPath,
+        keywordsJa: args.flags.keywords,
+        useCases: args.flags['use-case'],
         confirm: async (info) => {
           const prefix12 = info.contentHash.slice(0, 12);
           out('--- Approval Confirmation ---');
@@ -227,7 +235,24 @@ async function run(argv, io = {}) {
     }
   }
 
-  throw new CliError('usage: skill_approve.js <approve|list|candidates|revoke> ...');
+  if (cmd === 'annotate') {
+    const vaultId = args._[1];
+    if (!vaultId || (args.flags.keywords === undefined && args.flags['use-case'] === undefined)) {
+      throw new CliError('usage: skill_approve.js annotate <vault-id> [--keywords "<ja1,ja2>"] [--use-case "<text>"]');
+    }
+    const updated = vault.annotateVaultEntry({
+      vaultRoot: vRoot,
+      vaultId,
+      keywordsJa: args.flags.keywords,
+      useCases: args.flags['use-case'],
+    });
+    const kwCount = Array.isArray(updated.keywords_ja) ? updated.keywords_ja.length : 0;
+    const hasUc = Boolean(updated.use_cases);
+    out(`annotated: ${updated.vault_id} (keywords_ja=${kwCount}, use_cases=${hasUc})`);
+    return 0;
+  }
+
+  throw new CliError('usage: skill_approve.js <approve|annotate|list|candidates|revoke> ...');
 }
 
 if (require.main === module) {

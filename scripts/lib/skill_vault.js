@@ -165,6 +165,36 @@ function extractTitle({ filesDir, source = '', fallbackId = 'external-skill' }) 
   return sanitizeTitle(fallbackId) || 'external-skill';
 }
 
+function normalizeKeywordsJa(input) {
+  const rawList = Array.isArray(input)
+    ? input
+    : typeof input === 'string'
+      ? input.split(/[,、\n]+/)
+      : [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of rawList) {
+    const clean = String(raw || '')
+      .replace(CONTROL_INVISIBLE_RE, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80);
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+    if (out.length >= 30) break;
+  }
+  return out;
+}
+
+function normalizeUseCases(input) {
+  return String(input || '')
+    .replace(CONTROL_INVISIBLE_RE, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 400);
+}
+
 function isPlainObject(o) {
   return o !== null && typeof o === 'object' && !Array.isArray(o);
 }
@@ -202,6 +232,15 @@ function validateEntry(entry) {
   }
   if (!ALLOWED_STATUSES.has(entry.status)) return false;
   if (typeof entry.title !== 'string' || entry.title.length === 0 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(entry.title)) return false;
+  if (entry.keywords_ja !== undefined) {
+    if (!Array.isArray(entry.keywords_ja) || entry.keywords_ja.length > 30) return false;
+    for (const kw of entry.keywords_ja) {
+      if (typeof kw !== 'string' || kw.length === 0 || kw.length > 80 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(kw)) return false;
+    }
+  }
+  if (entry.use_cases !== undefined) {
+    if (typeof entry.use_cases !== 'string' || entry.use_cases.length === 0 || entry.use_cases.length > 400 || new RegExp(CONTROL_INVISIBLE_RE.source, 'u').test(entry.use_cases)) return false;
+  }
   return true;
 }
 
@@ -333,7 +372,10 @@ function setReadOnlyRecursive(dir) {
   }
 }
 
-function buildLedgerFields(entry, action, timestamp) {
+const ALLOWED_APPROVERS = new Set(['tty', 'tty-batch']);
+
+function buildLedgerFields(entry, action, timestamp, approver = 'tty') {
+  if (!ALLOWED_APPROVERS.has(approver)) throw new VaultError('invalid approver');
   const rec = {
     timestamp,
     action,
@@ -346,7 +388,7 @@ function buildLedgerFields(entry, action, timestamp) {
     title: entry.title,
     source: entry.source,
     resolved_sha: entry.resolved_sha,
-    approver: 'tty',
+    approver,
   };
   if (entry.route === 'B') {
     rec.target_path = entry.target_path;
@@ -361,7 +403,8 @@ function buildLedgerFields(entry, action, timestamp) {
  * files: Array<{ rel: string, buf: Buffer }>
  * options.simulateCopyFailure: テスト用フック（rename 前に例外を投げる）
  */
-function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false }) {
+function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false, approver = 'tty' }) {
+  if (!ALLOWED_APPROVERS.has(approver)) throw new VaultError('invalid approver');
   if (!validateEntry(entry)) throw new VaultError('invalid entry metadata');
   const entriesDir = path.join(vaultRoot, 'entries');
   fs.mkdirSync(entriesDir, { recursive: true });
@@ -439,7 +482,7 @@ function writeVaultEntry({ vaultRoot, entry, files, simulateCopyFailure = false 
 
   // 台帳追記（万一失敗したら finalDir を削除してロールバック）
   try {
-    appendLedger(vaultRoot, buildLedgerFields(entry, 'approve', entry.approved_at));
+    appendLedger(vaultRoot, buildLedgerFields(entry, 'approve', entry.approved_at, approver));
   } catch (e) {
     rmTree(finalDir);
     throw e;
@@ -675,6 +718,39 @@ function evaluatePromotionEligibility(items, feedbackData, now = new Date()) {
   });
 }
 
+function annotateVaultEntry({ vaultRoot = DEFAULT_VAULT_ROOT, vaultId, keywordsJa, useCases }) {
+  if (typeof vaultId !== 'string' || !VAULT_ID_RE.test(vaultId) || vaultId === '.' || vaultId === '..') {
+    throw new VaultError('invalid vault_id');
+  }
+  const entryDir = path.join(vaultRoot, 'entries', vaultId);
+  const entryPath = path.join(entryDir, 'entry.json');
+  if (!fs.existsSync(entryPath)) {
+    throw new VaultError(`vault entry not found: ${vaultId}`);
+  }
+  const entry = JSON.parse(fs.readFileSync(entryPath, 'utf8'));
+  if (!validateEntry(entry)) {
+    throw new VaultError(`corrupt vault entry: ${vaultId}`);
+  }
+  const updated = { ...entry };
+  if (keywordsJa !== undefined) {
+    const normKw = normalizeKeywordsJa(keywordsJa);
+    if (normKw.length > 0) updated.keywords_ja = normKw;
+    else delete updated.keywords_ja;
+  }
+  if (useCases !== undefined) {
+    const normUc = normalizeUseCases(useCases);
+    if (normUc) updated.use_cases = normUc;
+    else delete updated.use_cases;
+  }
+  if (!validateEntry(updated)) {
+    throw new VaultError('invalid annotation metadata');
+  }
+  chmodWritable(entryPath);
+  fs.writeFileSync(entryPath, JSON.stringify(updated, null, 2), 'utf8');
+  try { fs.chmodSync(entryPath, 0o444); } catch { /* ignore */ }
+  return updated;
+}
+
 module.exports = {
   DEFAULT_VAULT_ROOT,
   VaultError,
@@ -685,6 +761,8 @@ module.exports = {
   walkFiles,
   hashVaultFilesDir,
   sanitizeTitle,
+  normalizeKeywordsJa,
+  normalizeUseCases,
   extractTitle,
   validateEntry,
   validateLedgerRecord,
@@ -692,6 +770,7 @@ module.exports = {
   appendLedger,
   writeVaultEntry,
   revokeVaultEntry,
+  annotateVaultEntry,
   loadVault,
   evaluatePromotionEligibility,
 };

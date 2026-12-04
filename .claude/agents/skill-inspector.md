@@ -32,6 +32,8 @@ model: sonnet
 ```json
 {
   "summary": "<=400字",
+  "keywords_ja": ["日本語検索キーワード（最大10個）"],
+  "use_cases": "<=160字（日本語での想定ユースケース）",
   "overlap": [{"ref": "<既存パス or 記事ID>", "note": "<=120字"}],
   "findings": [{"file": "<相対パス>", "line": 0, "quote": "<=160字（原文そのまま）", "kind": "injection|exec|secret|exfil|other", "note": "<=120字"}],
   "recommended_route": "A|B|C|reject",
@@ -39,7 +41,7 @@ model: sonnet
 }
 ```
 
-- `overlap` は最大10件、`findings` は最大20件。未知のキーを足さない。
+- `keywords_ja` は最大10個（英語のみのスキルでも日本語クエリで検索できるようにするための索引）、`overlap` は最大10件、`findings` は最大20件。未知のキーを足さない。
 - `quote` は原文をそのまま引用する（要約・言い換え・改変をしない）。
 - `recommended_route`: A=そのまま資料として保管、B=既存資料へ統合（差分承認が必要）、C=特定プロジェクトへ限定配備、reject=取り込まない。
 - この JSON は機械判定を覆せません。機械判定が REVIEW/BLOCK_RECOMMEND の資料に A/B/C を推奨すると、レポートに矛盾として表示されます。
