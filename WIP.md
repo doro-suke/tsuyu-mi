@@ -343,3 +343,8 @@
 - 残した未コミット: data/bookmarks.json・kb_feedback.json・notebooklm_master.md・index.html・未追跡 notebooklm_sources（Actions の同期と衝突し得るため fetch 後に）、.claude/settings.json（skill_approve 等の Edit deny が各2行重複。権限設定なので未変更）、settings.local.json。
 - 次回(オーナー): `! git fetch` → 差分確認 → 生成データのコミット → `! git push`。push すると loc_*（手元スクショ由来）も公開される（Private 化は未実施）。コードだけ先に push すると本番の自動同期が新コード＋旧データで動くので、まとめて push を推奨。
 - 戻し方: `git revert <hash>`。
+
+## 2026-12-04 リモート同期の統合（Claude Code vesper-42）
+- origin/main の自動同期18コミットを merge（rebase せず）。手元29件＋リモート24件を統合し計806件、重複0・本文欠落0。index/master は generate_dashboard.js で再生成してコミット。
+- 控え: `git stash list` の `vesper-42 generated data before merge`（不要なら後でオーナー判断で削除）。
+- 残り: push はオーナー操作（loc_* も公開される）。settings.json / settings.local.json は未コミットのまま。
