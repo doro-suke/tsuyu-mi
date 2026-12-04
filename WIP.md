@@ -348,3 +348,5 @@
 - origin/main の自動同期18コミットを merge（rebase せず）。手元29件＋リモート24件を統合し計806件、重複0・本文欠落0。index/master は generate_dashboard.js で再生成してコミット。
 - 控え: `git stash list` の `vesper-42 generated data before merge`（不要なら後でオーナー判断で削除）。
 - 残り: push はオーナー操作（loc_* も公開される）。settings.json / settings.local.json は未コミットのまま。
+
+- 追記: オーナーが push 実施（13689bb..f59c745）。これより上の「未push」「push 判断待ち」は解消。本番ページの表示は未確認。
