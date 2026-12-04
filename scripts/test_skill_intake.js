@@ -464,6 +464,8 @@ function sectionReport() {
   }
   check('21a. スキーマ不一致 JSON（14種）→ 「無効」表示、中身は載せない', ok21, bad21.join(','));
   check('21b. 正常な JSON は検証を通る', reportLib.validateInspector(validInspector()).ok === true);
+  check('21b2. 任意キー keywords_ja / use_cases を許可', reportLib.validateInspector(validInspector({ keywords_ja: ['動画'], use_cases: '用途' })).ok === true);
+  check('21b3. 任意キーの型・上限違反は無効', [{ keywords_ja: 'x' }, { keywords_ja: Array(11).fill('a') }, { keywords_ja: ['a'.repeat(61)] }, { keywords_ja: [1] }, { use_cases: 'a'.repeat(161) }, { use_cases: ['a'] }].every((o) => reportLib.validateInspector(validInspector(o)).ok === false));
   const unparsable = reportLib.buildReport({ manifest: mf, scan: mkScan([F_HIGH]), inspector: { __unparsable: true } }).text;
   check('21c. JSON として読めない入力も無効表示', unparsable.includes('LLM層: 無効（スキーマ不一致）'));
   check('21d. __proto__ キー注入は無効', reportLib.validateInspector(JSON.parse('{"__proto__":{"x":1},"summary":"a","overlap":[],"findings":[],"recommended_route":"A","confidence":"low"}')).ok === false);

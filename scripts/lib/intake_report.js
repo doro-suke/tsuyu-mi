@@ -9,6 +9,8 @@
 const { worseVerdict, verdictOf } = require('./intake_scan.js');
 
 const INSPECTOR_KEYS = ['summary', 'overlap', 'findings', 'recommended_route', 'confidence'];
+// 検索索引用の任意キー（skill-inspector.md の出力形式）。これ以外の未知キーは無効のまま。
+const OPTIONAL_INSPECTOR_KEYS = ['keywords_ja', 'use_cases'];
 const OVERLAP_KEYS = ['ref', 'note'];
 const FINDING_KEYS = ['file', 'line', 'quote', 'kind', 'note'];
 const KINDS = ['injection', 'exec', 'secret', 'exfil', 'other'];
@@ -25,10 +27,15 @@ function str(v, max) { return typeof v === 'string' && v.length <= max; }
 
 /**
  * 検品役 JSON の厳格検証。{ ok: true, value } か { ok: false }
- * TODO(QUESTIONS.md #1): 計画 §5 は「未知キーは破棄」、§6 テスト21 は「未知キー → 無効表示」。受け入れ基準を優先して未知キーは無効にしている。
+ * TODO(QUESTIONS.md #1): 計画 §5 は「未知キーは破棄」、§6 テスト21 は「未知キー → 無効表示」。受け入れ基準を優先して未知キーは無効にしている（例外は OPTIONAL_INSPECTOR_KEYS の2つ）。
  */
 function validateInspector(obj) {
-  if (!isPlainObject(obj) || !sameKeys(obj, INSPECTOR_KEYS)) return { ok: false };
+  if (!isPlainObject(obj)) return { ok: false };
+  const keys = Object.keys(obj);
+  if (!INSPECTOR_KEYS.every((k) => keys.includes(k))) return { ok: false };
+  if (!keys.every((k) => INSPECTOR_KEYS.includes(k) || OPTIONAL_INSPECTOR_KEYS.includes(k))) return { ok: false };
+  if (keys.includes('keywords_ja') && !(Array.isArray(obj.keywords_ja) && obj.keywords_ja.length <= 10 && obj.keywords_ja.every((k) => str(k, 60)))) return { ok: false };
+  if (keys.includes('use_cases') && !str(obj.use_cases, 160)) return { ok: false };
   if (!str(obj.summary, 400)) return { ok: false };
   if (!Array.isArray(obj.overlap) || obj.overlap.length > 10) return { ok: false };
   for (const o of obj.overlap) {
@@ -135,6 +142,8 @@ function buildReport({ manifest, scan, inspector }) {
       L.push('>');
       L.push(`> - 推奨ルート: ${validated.recommended_route} / 確信度: ${validated.confidence}`);
       L.push(`> - 要約: ${mdEscape(validated.summary, 400)}`);
+      if (validated.keywords_ja) L.push(`> - 日本語キーワード: ${validated.keywords_ja.map((k) => mdEscape(k, 60)).join(', ')}`);
+      if (validated.use_cases) L.push(`> - 想定用途: ${mdEscape(validated.use_cases, 160)}`);
       L.push(`> - 既存資料との重複: ${validated.overlap.length} 件`);
       validated.overlap.forEach((o) => L.push(`>   - ${mdEscape(o.ref, 200)} — ${mdEscape(o.note, 120)}`));
       L.push(`> - 所見: ${validated.findings.length} 件`);
