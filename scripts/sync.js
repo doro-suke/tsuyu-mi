@@ -246,6 +246,15 @@ async function extractContent(url) {
     if (!html) throw new Error(`HTML content is empty`);
     
     const doc = new JSDOM(html, { url });
+    // 不可視・非コンテンツ要素を Readability 解析前に除去（インジェクション・ノイズ低減）
+    const hiddenNodes = doc.window.document.querySelectorAll('script, style, noscript, template, [hidden], [aria-hidden="true"]');
+    for (const node of hiddenNodes) node.remove();
+    for (const el of doc.window.document.querySelectorAll('[style]')) {
+      const s = (el.getAttribute('style') || '').toLowerCase().replace(/\s+/g, '');
+      if (s.includes('display:none') || s.includes('visibility:hidden') || /font-size:0(?:px|em|rem|%)?(?:;|$)/.test(s) || s.includes('opacity:0;') || s.endsWith('opacity:0')) {
+        el.remove();
+      }
+    }
     const reader = new Readability(doc.window.document);
     const article = reader.parse();
     
@@ -570,6 +579,9 @@ if (require.main === module) {
 module.exports = {
   CONFIG,
   sleep,
+  redact,
+  quoteCurlConfig,
+  writeBookmarksAtomic,
   curl,
   extractContent,
   getSummary,

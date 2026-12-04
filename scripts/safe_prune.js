@@ -7,11 +7,6 @@ require(path.resolve(process.cwd(), 'node_modules/dotenv')).config();
 
 const RAINDROP_API_KEY = process.env.RAINDROP_API_KEY;
 
-if (!RAINDROP_API_KEY) {
-  console.error('【エラー】RAINDROP_API_KEY が設定されていません。');
-  process.exit(1);
-}
-
 const CONFIG = {
   DATA_DIR: path.join(__dirname, '..', 'data'),
   BACKUP_DIR: path.join(__dirname, '..', 'data', 'backups'),
@@ -19,6 +14,16 @@ const CONFIG = {
   NOTEBOOK_DIR: path.join(__dirname, '..', 'data', 'notebooklm_sources'),
   GENERATE_SCRIPT: path.join(__dirname, 'generate_dashboard.js')
 };
+
+function isValidPruneId(id) {
+  return /^(?:\d+|loc_[A-Za-z0-9_-]{1,36})$/.test(String(id || ''));
+}
+
+function isLocalOnlyItem(id, localArticle) {
+  if (/^loc_/i.test(String(id || ''))) return true;
+  const url = String(localArticle?.url || '').trim();
+  return url.startsWith('local://');
+}
 
 /**
  * 古いチェックアウトでの実行を防止する（origin/main より遅れていたら中断）
@@ -65,8 +70,8 @@ async function main() {
   const targetIds = [...new Set(rawIds)];
 
   for (const id of targetIds) {
-    if (!/^\d+$/.test(id)) {
-      console.error(`【無効なID形式】数字以外のIDが検出されました: "${id}"`);
+    if (!isValidPruneId(id)) {
+      console.error(`【無効なID形式】許可されないIDが検出されました: "${id}"`);
       process.exit(1);
     }
   }
@@ -86,6 +91,12 @@ async function main() {
   const bookmarksMap = new Map(bookmarksData.articles.map(a => [String(a.id), a]));
   const targetIdSet = new Set(targetIds);
 
+  const needsRaindrop = targetIds.some(id => !isLocalOnlyItem(id, bookmarksMap.get(id)));
+  if (needsRaindrop && !RAINDROP_API_KEY) {
+    console.error('【エラー】Raindrop対象IDを含むため RAINDROP_API_KEY が必要です。');
+    process.exit(1);
+  }
+
   // 2. 事前状態スキャン
   console.log('[Phase 1] 削除対象のメタデータ調査と整合性確認...');
   const targetsInfo = [];
@@ -95,18 +106,24 @@ async function main() {
     let rdItem = null;
     let rdStatus = 'Not found';
 
-    try {
-      const cmd = `curl -s -H "Authorization: Bearer ${RAINDROP_API_KEY}" "https://api.raindrop.io/rest/v1/raindrop/${id}"`;
-      const res = JSON.parse(execSync(cmd, { encoding: 'utf8' }));
-      // ゴミ箱(-99)内のアイテムへの DELETE は完全削除になるため、削除対象から除外する
-      if (res.result && res.item && res.item.collection?.$id !== -99) {
-        rdItem = res.item;
-        rdStatus = 'Active';
-      } else if (res.result && res.item) {
-        rdStatus = 'In trash';
+    if (isLocalOnlyItem(id, localArticle)) {
+      rdStatus = 'Local only (Raindrop skip)';
+    } else {
+      try {
+        const cmd = `curl -s -H "Authorization: Bearer ${RAINDROP_API_KEY}" "https://api.raindrop.io/rest/v1/raindrop/${id}"`;
+        const res = JSON.parse(execSync(cmd, { encoding: 'utf8' }));
+        // ゴミ箱(-99)内のアイテムへの DELETE は完全削除になるため、削除対象から除外する
+        if (res.result && res.item && res.item.collection?.$id !== -99) {
+          rdItem = res.item;
+          rdStatus = 'Active';
+        } else if (res.result && res.item) {
+          rdStatus = 'In trash';
+        }
+      } catch (e) {
+        rdStatus = 'Error/Not found';
       }
-    } catch (e) {
-      rdStatus = 'Error/Not found';
+
+      await sleep(150); // レート制限対策
     }
 
     targetsInfo.push({
@@ -115,10 +132,9 @@ async function main() {
       url: (rdItem && rdItem.link) || (localArticle && localArticle.url) || '',
       inRaindrop: !!rdItem,
       inBookmarks: !!localArticle,
+      rdStatus,
       markdownPath: localArticle ? localArticle.markdown_path : null
     });
-
-    await sleep(150); // レート制限対策
   }
 
   const rdActiveCount = targetsInfo.filter(t => t.inRaindrop).length;
@@ -239,7 +255,14 @@ async function main() {
   console.log('   （push しないと次回の GitHub Actions 同期で削除分が復活する恐れがあります）');
 }
 
-main().catch(err => {
-  console.error(`致命的エラー: ${err.message}`);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error(`致命的エラー: ${err.message}`);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  isValidPruneId,
+  isLocalOnlyItem,
+};

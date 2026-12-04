@@ -42,7 +42,11 @@ function inferSourceFromUrl(url, fallbackSource = '') {
   }
 
   try {
-    const hostname = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return cleaned || 'ローカルメディア';
+    }
+    const hostname = parsed.hostname.toLowerCase().replace(/^www\./, '');
     if (hostname === 'note.com' || hostname.endsWith('.note.com')) return 'note';
     if (hostname === 'zenn.dev' || hostname.endsWith('.zenn.dev')) return 'Zenn';
     if (hostname === 'qiita.com' || hostname.endsWith('.qiita.com')) return 'Qiita';

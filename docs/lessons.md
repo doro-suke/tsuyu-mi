@@ -14,6 +14,15 @@ AIはタスク開始前に必ずこの内容を確認してください。
 - **今後のルール**: （今後、同様のケースで守るべき具体的なアクションや制約）
 ```
 
+### [2026-12-02] Windows日本語パス環境での curl ファイル送信・Files API 411・同期 execFileSync テストデッドロックと省略URL混入の解消
+- **発生した事象**:
+  1. ローカルメディア取込テストで同一 Node.js プロセス内モックサーバに対し `execFileSync('curl', ...)` が90秒タイムアウトした。
+  2. Gemini Files API の resumable start（空ボディ POST）で実機が `HTTP 411 (Length Required)` を返した。
+  3. 画面録画 OCR で抽出した X URL に省略記号入り（`https://x.com/.../status/...`）が混入し、`new URL()` を通過して404リンクになった。
+- **根本原因**: `execFileSync` がイベントループを塞ぎ同プロセス内 HTTP サーバの応答を止めること、Files API start にも JSON ボディ（`Content-Length`）が必須なこと、`new URL()` だけでは画面上の省略表記を弾けないこと。
+- **解決策・パターン**: `os.tmpdir()` 配下の ASCII 作業ディレクトリで `curl -K -` ＋ `@file` 送信を行い（日本語パス回避）、Files API start は `{ file: { display_name } }` JSON を添付、`execFileSync` 系テストのモックサーバは `spawn` で別プロセス起動とした。また `normalizeExtractedUrl()` で `...` / `…` や ID 欠落 `/status/` を空文字へフォールバックさせた。
+- **今後のルール**: 同期 `execFileSync` をテストする際のモックサーバは必ず別プロセス（`spawn`）で立てること。OCR/LLM 抽出 URL は `new URL()` だけでなく省略記号・ID 形式の妥当性まで検証すること。
+
 ### [2026-11-14] 高密度構造化Markdownパイプライン統合時のJSON破壊・APIハング・domain誤分類の解消
 - **発生した事象**: 
   1. `scripts/sync.js` の `curl` 呼び出しにタイムアウトがなく、Gemini API（`gemini-flash-latest` / `gemini-3.8-flash` 等）が503高負荷・応答停止した際にバッチ処理が8分以上無期限ハングした。また `gemini-2.5-flash` は 404（新規利用終了）を返した。
