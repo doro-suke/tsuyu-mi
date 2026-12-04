@@ -1,5 +1,5 @@
 # Vesper - NotebookLM Master Source
-最終更新日: 2026/12/3 22:45:26
+最終更新日: 2026/12/4 11:07:06
 対象記事数: 50 件 (未読かつHigh優先度)
 
 ---
@@ -43,7 +43,396 @@ tools: Read, Write, Bash, Grep, Glob
 
 ---
 
-## 2. [n8nで「三権分立AIエージェント」を構築したら、寝ている間にバグのないコードが勝手に完成した話 #LLM - Qiita](https://qiita.com/YushiYamamoto/items/9a53b6f957f809089881)
+## 2. AI エージェントがデスクトップアプリを操作する CLI「agent-desktop」実践解説
+- **優先度**: High
+- **スコア**: 93
+- **解析日時**: 2026/11/23
+- **AI要約**:
+  【結論】デスクトップアプリの自動操作・動作確認では画像ベースのComputer Useではなく、OSアクセシビリティツリーと要素refを使うagent-desktop CLIで低トークン・高速・高精度に操作するべきである。
+  【NG】ネイティブUIのテストで毎ステップ画面スクショから座標推定させ、高遅延・高トークン消費を招くこと。
+- **タグ**: #AIエージェント, #ClaudeCode, #自動化パイプライン, #プログラミング・インフラ
+
+### 本文
+## 1. 実践ルール・判断基準（Actionable Rules）
+- デスクトップアプリの自動操作・動作確認では画像ベースのComputer Useではなく、OSアクセシビリティツリーと要素refを使うagent-desktop CLIで低トークン・高速・高精度に操作するべきである。
+
+## 2. 避けるべきアンチパターン（Anti-Patterns）
+- ネイティブUIのテストで毎ステップ画面スクショから座標推定させ、高遅延・高トークン消費を招くこと。
+
+## 3. 原文・収録リソース（Source Content）
+AI エージェントに Web フロントエンドを実装させるとき、[agent-browser](https://github.com/vercel-labs/agent-browser) や [Playwright MCP](https://github.com/microsoft/playwright-mcp) を渡しておけば、エージェントは自分でブラウザを開いて動作を確認できます。一方で、SwiftUI や WinUI で作ったネイティブアプリはブラウザのようにエージェントが直接操作できる API がなく、動作確認の手段が限られます。
+
+デスクトップアプリを操作する手段として、Claude の [Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) のように、スクリーンショットを撮ってモデルにクリックする座標を推定させる方式があります。この方式は画面に表示されるものなら何でも扱える反面、操作のたびに画像をモデルに渡し、モデルが画像からボタンの位置を読み取って座標を決める必要があるため、動作に時間がかかり、トークンを多く消費するという課題があります。
+
+[agent-desktop](https://github.com/vercel-labs/agent-desktop) は、画像の代わりに OS のアクセシビリティツリーを使う CLI です。ボタンやテキストフィールドを役割と名前を持つ構造化データとして読み取り、エージェントは要素に割り当てられた ref を指定して操作します。Playwright MCP や agent-browser がアクセシビリティツリーのスナップショットと ref でブラウザを操作するのと同じ考え方を、デスクトップアプリに持ち込んだものです。
+
+この記事では agent-desktop の基本的な使い方を確認したうえで、SwiftUI で作った架空の経費アプリの動作確認を Claude Code に任せ、エージェントがバグを見つけて修正するまでを紹介します。
+
+:::info
+この記事の内容は 2026 年 11 月 3 日時点で、macOS 26.6.2 と agent-desktop 1.0.2 を使って確認しています。
+:::
+
+## agent-desktop とは
+
+agent-desktop は、macOS、Windows、Linux のデスクトップアプリを AI エージェントが読み取り、操作するための CLI と C ライブラリです。Rust で書かれており、各 OS 向けのネイティブバイナリとして配布されています。各 OS のアクセシビリティ API からアプリの UI を取得します。
+
+| OS | 使用する API |
+| --- | --- |
+| macOS | Accessibility API（AX） |
+| Windows | UI Automation（UIA） |
+| Linux | AT-SPI |
+
+アクセシビリティ API は、本来はスクリーンリーダーなどの支援技術がアプリの UI を読み取るための仕組みです。ボタンであれば「ボタン」という役割（role）と「追加」のような名前（name）、無効かどうかなどの状態（state）が取得できます。agent-desktop はこれを JSON に変換し、操作できる要素ごとに ref を割り当てます。
+
+:::info
+agent-desktop はもともと lahfir 氏の個人リポジトリとして公開されていました。[Show HN の投稿](https://news.ycombinator.com/item?id=47982708)では、Codex や Claude Code などのエージェントが行う Computer Use の多くがスクリーンショットとピクセル座標の推定に頼っていることを問題として挙げています。作者はこの方式を、遅くてトークンを多く消費し、UI のわずかな変化で壊れると説明しています。着想元は agent-browser とされており、2026 年 10 月 28 日の 1.0.0 で Linux に対応したあと、10 月 30 日に vercel-labs の organization に移管されました。
+:::
+
+## インストールと権限の設定
+
+agent-desktop は npm パッケージとして配布されています。各 OS 向けのネイティブバイナリが同梱されており、Node.js のランチャーを経由して起動されます。
+
+```bash
+npm install -g agent-desktop
+agent-desktop version
+```
+
+```json
+{"command":"version","data":{"os":"macos","target":"aarch64","version":"1.0.2"},"ok":true,"version":"2.5"}
+```
+
+すべてのコマンドは、このように 1 つの JSON を出力します。`ok` が `true` なら `data` に結果が入り、`false` なら `error` に失敗の理由が入ります。最後の `version` は JSON の形式のバージョンです。
+
+:::note
+npm の設定でインストールスクリプトが無効になっている場合、ネイティブバイナリへのリンクが作られず、Node.js のランチャーを経由して起動されます。このとき 1 回の呼び出しごとに約 125ms の遅延が加わる旨の通知が標準エラーに表示されます。
+:::
+
+macOS では、agent-desktop を起動するアプリにアクセシビリティの権限が必要です。`permissions --guide` を実行すると、システム設定の該当する画面と、どのアプリを一覧に追加すればよいかを示すガイドが表示されます。
+
+```bash
+agent-desktop permissions --guide
+```
+
+![](https://images.ctfassets.net/in6v9lxmm5c8/21qFRJxutanlWsifdTBn39/c636a41df48c8598cb7b0c3303a2d03a/agent-desktop-computer-use-cli-4.png)
+
+権限を与える対象は agent-desktop を起動するアプリです。ターミナルから実行する場合はターミナル.app や iTerm2 に権限を与えます。
+
+`agent-desktop status` で権限が `granted` になっていることを確認できます。
+
+```bash
+agent-desktop status
+```
+
+## 計算機アプリで基本的なループを試す
+
+agent-desktop の基本的な使い方は、スナップショットで UI を観察し、ref を指定して操作し、もう一度スナップショットを取って結果を確認するループです。macOS の計算機アプリで `7 + 3 =` を計算してみましょう。
+
+`snapshot` コマンドでアプリのアクセシビリティツリーを取得します。`-i` は操作できる要素だけに絞り込むオプションです。
+
+```bash
+agent-desktop launch Calculator
+agent-desktop snapshot --app 計算機 -i
+```
+
+:::note
+`launch` はアプリの英語名やバンドル ID（`com.apple.calculator`）を受け付けますが、`--app` にはシステムの言語設定に応じた表示名を指定します。日本語環境では計算機アプリの表示名が「計算機」になるため、`launch` と `--app` で異なる名前を使っています。
+:::
+
+出力の一部を抜き出すと、次のようになります。
+
+```json
+{
+  "command": "snapshot",
+  "ok": true,
+  "version": "2.5",
+  "data": {
+    "app": "計算機",
+    "window": { "id": "w-170347", "title": "計算機" },
+    "snapshot_id": "s2rvnrswp147na",
+    "ref_count": 26,
+    "complete": true,
+    "tree": {
+      "role": "window",
+      "name": "計算機",
+      "children": [
+        { "role": "button", "name": "7", "ref_id": "@s2rvnrswp147na:e6", "native_id": { "kind": "ax_identifier", "value": "Seven" }, "available_actions": ["Click", "SetFocus"] },
+        { "role": "button", "name": "加算", "ref_id": "@s2rvnrswp147na:e17", "native_id": { "kind": "ax_identifier", "value": "Add" }, "available_actions": ["Click", "SetFocus"] },
+        { "role": "button", "name": "計算実行", "ref_id": "@s2rvnrswp147na:e21", "native_id": { "kind": "ax_identifier", "value": "Equals" }, "available_actions": ["Click", "SetFocus"] }
+      ]
+    }
+  }
+}
+```
+
+各ボタンが `role` と `name` を持ち、`ref_id` が割り当てられています。`@s2rvnrswp147na:e6` の `s2rvnrswp147na` の部分はスナップショットの ID で、`e6` がそのスナップショット内での要素の番号です。`available_actions` には、その要素に対してアクセシビリティ API で実行できる操作が並びます。
+
+ref はそのスナップショットにだけ属します。UI が変わって ref の指す要素が見つからなくなると、操作は `STALE_REF` で拒否されます。条件に一致する要素が複数ある場合も `AMBIGUOUS_TARGET` で拒否されるため、別の要素が誤って操作されることを防げます。その場合は新しいスナップショットを取り、その ref を使います。
+
+ref を指定して `click` を実行します。
+
+```bash
+agent-desktop click @s2rvnrswp147na:e6   # 7
+agent-desktop click @s2rvnrswp147na:e17  # 加算
+agent-desktop click @s2rvnrswp147na:e16  # 3
+agent-desktop click @s2rvnrswp147na:e21  # 計算実行
+```
+
+それぞれ次の結果が返ります。
+
+```json
+{"command":"click","data":{"disposition":{"delivery":"delivered_unverified","retry":"unsafe"}, ...},"ok":true,"version":"2.5"}
+```
+
+`disposition` は、操作がアプリに届いたかどうかと、同じ操作をやり直してよいかを表します。`delivered_unverified` はクリックは送ったものの効果までは確かめていないという意味で、`retry` が `unsafe` なので、同じクリックをもう一度送ると二重に押す可能性があります。やり直してよいのは、`delivery` が何も送っていないことを示す `not_delivered` で、`retry` が `safe` のときだけです。結果を確かめるには、もう一度スナップショットを取ります。
+
+```bash
+agent-desktop snapshot --app 計算機
+```
+
+表示部分は次のように変わっていました。
+
+```json
+{ "role": "statictext", "name": "\u200e7\u200e+\u200e3", "value": "\u200e7\u200e+\u200e3" },
+{ "role": "statictext", "name": "\u200e10", "value": "\u200e10" }
+```
+
+`7+3` の結果として `10` が表示されていることがわかります（`\u200e` は文字の向きを示す不可視の制御文字です）。
+
+ここまでの操作は、すべて headless で実行されています。headless とは、物理的な入力を使わずにアクセシビリティ API の操作だけで UI を動かすことを指します。`click` はボタンが公開している押下のアクションを呼び出すため、マウスカーソルは動かず、計算機のウィンドウがフォーカスを奪うこともありません。エージェントが操作している間も、人は別のアプリで作業を続けられます。
+
+ダブルクリックやドラッグ、ホバーのようにカーソルの移動が必要な操作は、アクセシビリティ API では代替できません。グローバルオプションの `--headed` を付けたときだけ許可されます。`--headed` を付けると、`click` や `type` も対象のウィンドウにフォーカスを移したうえで、実際のクリックやキー入力として送られます。headless で失敗した操作を `--headed` で再実行すると、意図しないウィンドウの切り替えや入力が起こる可能性があるため、同梱のドキュメントでもエージェントが自分の判断で headed に切り替えないよう指示されています。
+
+## 動作確認の対象にする Keihi アプリ
+
+それでは実際にエージェントに `agent-desktop` を使わせて、アプリの動作確認をさせてみましょう。架空の経費メモアプリ「Keihi」を SwiftUI で作り、その動作確認を Claude Code に任せます。
+
+<details>
+<summary>Keihi のコード</summary>
+
+```swift:Package.swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "Keihi",
+    platforms: [.macOS(.v15)],
+    targets: [
+        .executableTarget(name: "Keihi")
+    ]
+)
+```
+
+```swift:Sources/Keihi/KeihiApp.swift
+import AppKit
+import SwiftUI
+
+struct Expense: Identifiable {
+    let id = UUID()
+    let name: String
+    let amount: Int
+}
+
+@main
+struct KeihiApp: App {
+    init() {
+        // swift build で作った実行ファイルを通常のアプリとして Dock とウィンドウに表示する
+        NSApplication.shared.setActivationPolicy(.regular)
+    }
+
+    var body: some Scene {
+        WindowGroup("Keihi") {
+            ContentView()
+        }
+        .windowResizability(.contentSize)
+    }
+}
+
+struct ContentView: View {
+    @State private var name = ""
+    @State private var amountText = ""
+    @State private var expenses: [Expense] = []
+    @State private var total = 0
+
+    private var amount: Int? {
+        Int(amountText)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                TextField("項目名", text: $name)
+                TextField("金額", text: $amountText)
+                    .frame(width: 100)
+                Button("追加") {
+                    guard let amount else { return }
+                    expenses.append(Expense(name: name, amount: amount))
+                    total += amount
+                    name = ""
+                    amountText = ""
+                }
+                .disabled(name.isEmpty || amount == nil)
+            }
+
+            List {
+                ForEach(expenses) { expense in
+                    HStack {
+                        Text(expense.name)
+                        Spacer()
+                        Text("¥\(expense.amount)")
+                        Button("削除") {
+                            expenses.removeAll { $0.id == expense.id }
+                        }
+                        .accessibilityLabel("\(expense.name)を削除")
+                    }
+                }
+            }
+            .frame(height: 200)
+
+            Text("合計: ¥\(total)")
+                .font(.headline)
+        }
+        .padding()
+        .frame(width: 420)
+    }
+}
+```
+
+</details>
+
+各行の削除ボタンには `accessibilityLabel` で「交通費を削除」のような名前を付けています。見た目のラベルはどの行も「削除」なので、名前を付けないとアクセシビリティツリー上ではどの行のボタンか区別できません。スクリーンリーダーの利用者にとってわかりやすい UI は、エージェントにとっても操作しやすい UI になります。
+
+仕様は `SPEC.md` に書いておきます。
+
+````markdown:SPEC.md
+# Keihi の仕様
+
+Keihi は経費をメモする macOS アプリです。
+
+- 「項目名」と「金額」を入力して「追加」を押すと、一覧に経費が追加される
+- 項目名が空、または金額が整数として解釈できない場合、「追加」ボタンは無効になる
+- 追加すると入力欄は空に戻る
+- 一覧の各行の「削除」ボタンを押すと、その経費が一覧から消える
+- 「合計」には、一覧に表示されている経費の金額の和を表示する
+
+## ビルドと起動
+
+```bash
+swift build
+./.build/debug/Keihi &
+```
+````
+
+ビルドして起動すると、次のウィンドウが表示されます。項目名と金額が空なので、「追加」ボタンは無効になっています。
+
+![起動直後の Keihi。項目名と金額の入力欄、無効な「追加」ボタン、空の一覧、「合計: ¥0」が表示されている](https://images.ctfassets.net/in6v9lxmm5c8/16D55WEveSjePkqyEycNgh/8543303cece967a1eba394d2bdba20cc/agent-desktop-computer-use-cli-1.png)
+
+このアプリには、仕様と異なる不具合を 1 つ仕込んでいます。Claude Code がそれを見つけられるかを確かめましょう。
+
+## Claude Code に動作確認を任せる
+
+Claude Code に agent-desktop の使い方を教えるため、プロジェクトの `CLAUDE.md` に次の内容を書きます。この 2 行は、agent-desktop の README の [For AI agents](https://github.com/vercel-labs/agent-desktop#for-ai-agents) の節で「`AGENTS.md` に追加する内容」として紹介されているものをそのまま使っています。
+
+```markdown:CLAUDE.md
+Use `agent-desktop` to see and operate desktop apps. Before the first use, run
+`agent-desktop skills get desktop` and `agent-desktop skills get platform`, and follow them.
+```
+
+`agent-desktop skills get` は、バイナリに同梱されたエージェント向けのドキュメントを出力するコマンドです。`desktop` は観察・操作・確認のループや ref の扱いを、`platform` は実行中の OS 固有の注意点を説明しています。ドキュメントはバイナリと同じバージョンで配布されるため、古いドキュメントを読んだエージェントが存在しないオプションを使うことを防げます。[skills.sh](https://skills.sh/vercel-labs/agent-desktop/agent-desktop) から `npx skills add https://github.com/vercel-labs/agent-desktop --skill agent-desktop` でエージェントスキルとしてインストールする方法も用意されています。
+
+Keihi のディレクトリで、Claude Code を実行します。`--allowedTools` で、agent-desktop と Swift のビルド、アプリの起動、ファイルの読み書きだけを許可しています。
+
+```bash
+claude -p 'Keihi は SwiftUI 製の macOS アプリです。SPEC.md の仕様どおりに動くか、アプリをビルドして起動し、agent-desktop で実際に UI を操作して確かめてください。仕様と異なる挙動があれば原因を修正し、再ビルドして同じ操作で再確認してください。最後に、確認した操作と結果を報告してください。' \
+  --allowedTools "Bash(agent-desktop *)" "Bash(swift build*)" "Bash(./.build/debug/Keihi*)" \
+    "Bash(pkill *)" "Bash(sleep *)" "Read" "Edit" "Glob" "Grep"
+```
+
+Claude Code は 30 ターン、約 130 秒で、バグの再現から修正後の再確認までを終えました。Claude Code が実行した agent-desktop のコマンドを、実行記録から抜き出すと次のようになります。
+
+```bash
+# スキルを読む
+agent-desktop skills get desktop
+agent-desktop skills get platform
+
+# 初期状態を観察する
+agent-desktop snapshot --app Keihi -i
+
+# 金額が整数でないとき「追加」が無効になることを確認する
+agent-desktop focus @s1qowr2754q6t:e1 && agent-desktop type @s1qowr2754q6t:e1 "ランチ"
+agent-desktop focus @s1qowr2754q6t:e2 && agent-desktop type @s1qowr2754q6t:e2 "abc"
+agent-desktop snapshot --app Keihi -i --compact
+
+# 金額を直して追加する
+agent-desktop clear @s1dwnai59dp9id:e2
+agent-desktop type @s1dwnai59dp9id:e2 "500"
+# （中略: 再スナップショット）
+agent-desktop click @s1l0qg3md6vyuz:e3
+# （中略: 再スナップショットとコーヒー ¥300 の追加）
+
+# 名前で削除ボタンを探して押し、合計を確認する
+agent-desktop find --app Keihi --role button --name ランチを削除 --exact
+agent-desktop click @sgi8v10b74mhf:e1
+agent-desktop snapshot --app Keihi
+
+# 修正後、アプリを終了して再ビルドする
+agent-desktop close-app Keihi
+swift build
+```
+
+`find` は、役割や名前を条件に要素を探すコマンドです。スナップショット全体から目的のボタンを探す代わりに、`--name ランチを削除 --exact` で一致する要素とその ref だけを受け取っています。
+
+「ランチ ¥500」と「コーヒー ¥300」を追加して合計が `¥800` になったあと、「ランチを削除」を押すと、一覧にはコーヒーの行だけが残るのに合計は `¥800` のままでした。
+
+![「ランチを削除」を押したあとの Keihi。一覧はコーヒー ¥300 の 1 行だけなのに「合計: ¥800」のまま](https://images.ctfassets.net/in6v9lxmm5c8/1Yc3YZgjMT76FJGV7qoJes/4aaa213e978e0677f4abcab768df0271/agent-desktop-computer-use-cli-3.png)
+
+Claude Code は原因を「`total` を別の `@State` で持っていて、追加時にしか加算していないこと」と判断し、`total` を `expenses` から計算する computed property に変更しました。
+
+```diff:Sources/Keihi/KeihiApp.swift
+     @State private var expenses: [Expense] = []
+-    @State private var total = 0
++
++    private var total: Int {
++        expenses.reduce(0) { $0 + $1.amount }
++    }
+
+     private var amount: Int? {
+         Int(amountText)
+     }
+```
+
+```diff:Sources/Keihi/KeihiApp.swift
+                 Button("追加") {
+                     guard let amount else { return }
+                     expenses.append(Expense(name: name, amount: amount))
+-                    total += amount
+                     name = ""
+                     amountText = ""
+                 }
+```
+
+そのあと `close-app` でアプリを終了し、再ビルドして起動し直し、同じ操作を繰り返しています。合計は `¥800` から「ランチを削除」で `¥300`、「コーヒーを削除」で `¥0` に変わりました。
+
+実際に Claude Code が操作している様子は、次の動画で確認できます。
+
+!v(https://videos.ctfassets.net/in6v9lxmm5c8/6KRY72dAmNLg10HzqkN4w6/cae312b6ebf1a3eebc8e53d2a829d469/agent-desktop-computer-use-cli-5.mp4 880x672)
+
+## まとめ
+
+- agent-desktop は、OS のアクセシビリティ API からデスクトップアプリの UI を JSON で取得し、ref を指定して操作する AI エージェント向けの CLI である
+- ref は `@<スナップショット ID>:e<番号>` の形式で、UI が変わって要素が見つからない場合は `STALE_REF` を返す
+- ref による操作はデフォルトで headless に実行される。物理的な入力には `--headed` が必要
+- Claude Code は、SwiftUI アプリの動作確認からバグの修正、修正後の再確認までを agent-desktop で実行できた
+
+## 参考
+
+- [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
+- [agent-desktop | Desktop Automation for AI](https://agent-browser.dev/desktop)
+- [Show HN: Agent-desktop – Native desktop automation CLI for AI agents](https://news.ycombinator.com/item?id=47982708)
+- [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
+
+---
+
+## 3. [n8nで「三権分立AIエージェント」を構築したら、寝ている間にバグのないコードが勝手に完成した話 #LLM - Qiita](https://qiita.com/YushiYamamoto/items/9a53b6f957f809089881)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -93,7 +482,7 @@ return [{
 
 ---
 
-## 3. [Claude Code を Level 5 まで育てたら、開発が「指示と確認だけ」になった — 実ファイル構成で解説 #個人開発 - Qiita](https://qiita.com/teppei19980914/items/8da88b33ffa8cf88dfa2)
+## 4. [Claude Code を Level 5 まで育てたら、開発が「指示と確認だけ」になった — 実ファイル構成で解説 #個人開発 - Qiita](https://qiita.com/teppei19980914/items/8da88b33ffa8cf88dfa2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -144,7 +533,7 @@ return [{
 
 ---
 
-## 4. [Claude Codeの「サブエージェント」完全ガイド——AIに仕事を分担させる公式テクニック｜小畑タカユキ│3ヶ月でAIエージェントを実装する人](https://note.com/no_ai_no_life/n/ndccab63ad022)
+## 5. [Claude Codeの「サブエージェント」完全ガイド——AIに仕事を分担させる公式テクニック｜小畑タカユキ│3ヶ月でAIエージェントを実装する人](https://note.com/no_ai_no_life/n/ndccab63ad022)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -181,7 +570,7 @@ tools: Read, Grep, Glob
 
 ---
 
-## 5. [Anthropic公式「skill-creator」完全活用ガイド — SKILL.md設計・eval最適化・チーム運用・トラブルシューティングまで全部入り #Anthropic - Qiita](https://qiita.com/TaichiEndoh/items/8b8ed06bb76a80bb34c2)
+## 6. [Anthropic公式「skill-creator」完全活用ガイド — SKILL.md設計・eval最適化・チーム運用・トラブルシューティングまで全部入り #Anthropic - Qiita](https://qiita.com/TaichiEndoh/items/8b8ed06bb76a80bb34c2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -232,7 +621,7 @@ python scripts/run_loop.py \
 
 ---
 
-## 6. [【完全版】Claude Code運用40選｜KAWAI](https://note.com/kawaidesign/n/nce2f82c62f1f)
+## 7. [【完全版】Claude Code運用40選｜KAWAI](https://note.com/kawaidesign/n/nce2f82c62f1f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -267,7 +656,7 @@ claude -p "対象のログを解析して異常箇所を抽出してください
 
 ---
 
-## 7. [DESIGN.mdは「どんなサイトもスキャンして再構築できる」のか — advanced-design-mdによる既存3手段の検証と再設計](https://zenn.dev/marycache/articles/03011f881e36f7)
+## 8. [DESIGN.mdは「どんなサイトもスキャンして再構築できる」のか — advanced-design-mdによる既存3手段の検証と再設計](https://zenn.dev/marycache/articles/03011f881e36f7)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -302,7 +691,7 @@ claude -p "対象のログを解析して異常箇所を抽出してください
 
 ---
 
-## 8. [Opus4.7の登場により、Claude Codeの開発者と公式が「これはもうやめろ」と言い始めた6つのこと - Qiita](https://qiita.com/ot12/items/06420caf41a34a910c53)
+## 9. [Opus4.7の登場により、Claude Codeの開発者と公式が「これはもうやめろ」と言い始めた6つのこと - Qiita](https://qiita.com/ot12/items/06420caf41a34a910c53)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -350,7 +739,7 @@ Acceptance criteria: <完了の判定基準>
 
 ---
 
-## 9. [Claude Code でスマホアプリ個人開発を加速する実践ガイド【React Native / Expo】 #Firebase - Qiita](https://qiita.com/similarmetal/items/9847e0b0b85024a29179)
+## 10. [Claude Code でスマホアプリ個人開発を加速する実践ガイド【React Native / Expo】 #Firebase - Qiita](https://qiita.com/similarmetal/items/9847e0b0b85024a29179)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -393,7 +782,7 @@ legacy-peer-deps=true
 
 ---
 
-## 10. [Claude Codeのトークン消費を半減させる5フェーズ運用術](https://zenn.dev/yamato_snow/articles/8eff833984b842)
+## 11. [Claude Codeのトークン消費を半減させる5フェーズ運用術](https://zenn.dev/yamato_snow/articles/8eff833984b842)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -429,7 +818,7 @@ legacy-peer-deps=true
 
 ---
 
-## 11. [Antigravityを事故らせない運用設計｜hirokaji](https://note.com/tasty_dunlin998/n/n0dd53c5c4406)
+## 12. [Antigravityを事故らせない運用設計｜hirokaji](https://note.com/tasty_dunlin998/n/n0dd53c5c4406)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -469,7 +858,7 @@ harness:
 
 ---
 
-## 12. [Claude Codeのコスト爆発を3つのhookで防ぐ——月$200を超えないための安全装置 - Qiita](https://qiita.com/yurukusa/items/b79edb07bebc794a4a17)
+## 13. [Claude Codeのコスト爆発を3つのhookで防ぐ——月$200を超えないための安全装置 - Qiita](https://qiita.com/yurukusa/items/b79edb07bebc794a4a17)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -506,7 +895,7 @@ awk -v cutoff="$CUTOFF" '$1 >= cutoff' "$RATE_FILE" > "${RATE_FILE}.tmp" && mv "
 
 ---
 
-## 13. [Claude Codeのコンテキスト枯渇に立ち向かう──大規模リファクタリングのセッション設計](https://zenn.dev/miyan/articles/claude-code-context-exhaustion-strategy)
+## 14. [Claude Codeのコンテキスト枯渇に立ち向かう──大規模リファクタリングのセッション設計](https://zenn.dev/miyan/articles/claude-code-context-exhaustion-strategy)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -543,7 +932,7 @@ awk -v cutoff="$CUTOFF" '$1 >= cutoff' "$RATE_FILE" > "${RATE_FILE}.tmp" && mv "
 
 ---
 
-## 14. [Claude Code「Dynamic Workflows」完全ガイド：6つのパターンと14ステップ](https://zenn.dev/aria3/articles/claude-code-dynamic-workflows-6-patterns)
+## 15. [Claude Code「Dynamic Workflows」完全ガイド：6つのパターンと14ステップ](https://zenn.dev/aria3/articles/claude-code-dynamic-workflows-6-patterns)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -582,7 +971,7 @@ ${JSON.stringify(reviews)}`, { model: "opus" });
 
 ---
 
-## 15. [Claude Code Hooks×Routines×Workflowで開発自動化パイプラインを構築する](https://zenn.dev/0h_n0/articles/3a4fdda1d5c743)
+## 16. [Claude Code Hooks×Routines×Workflowで開発自動化パイプラインを構築する](https://zenn.dev/0h_n0/articles/3a4fdda1d5c743)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -625,7 +1014,7 @@ ${JSON.stringify(reviews)}`, { model: "opus" });
 
 ---
 
-## 16. [AIに『3人の専門家会議』をさせる ― マルチエージェントAI鏡『トリアージュ』を支える4つの実装](https://zenn.dev/kenya0126/articles/triage-multiagent-mirror)
+## 17. [AIに『3人の専門家会議』をさせる ― マルチエージェントAI鏡『トリアージュ』を支える4つの実装](https://zenn.dev/kenya0126/articles/triage-multiagent-mirror)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -661,7 +1050,7 @@ if (!cacheMissWarned && evt.result.cacheRead === 0 && evt.result.cacheCreation =
 
 ---
 
-## 17. [差分リスクでレビュー方式を自動振り分け：Claude Codeで作る3層コードレビュー・オーケストレーター【6体AI＋テンプレ全公開】 - Qiita](https://qiita.com/4q_sano/items/1bed8709843fe6811f32)
+## 18. [差分リスクでレビュー方式を自動振り分け：Claude Codeで作る3層コードレビュー・オーケストレーター【6体AI＋テンプレ全公開】 - Qiita](https://qiita.com/4q_sano/items/1bed8709843fe6811f32)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -697,7 +1086,7 @@ range="${base}..<branch>"
 
 ---
 
-## 18. [Eccaceb](https://qiita.com/hrk-m/items/855132ecc5ace8164b95)
+## 19. [Eccaceb](https://qiita.com/hrk-m/items/855132ecc5ace8164b95)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -750,7 +1139,7 @@ jobs:
 
 ---
 
-## 19. [小さいトークン枠でAIエージェントを回すための委任アーキテクチャ設計【Claude Code】](https://zenn.dev/cutlet_of_pork/articles/llm-token-saving-delegation-design)
+## 20. [小さいトークン枠でAIエージェントを回すための委任アーキテクチャ設計【Claude Code】](https://zenn.dev/cutlet_of_pork/articles/llm-token-saving-delegation-design)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -797,7 +1186,7 @@ jobs:
 
 ---
 
-## 20. [Claude Code のセッション引き継ぎは「現在地スナップショット」で回す — HANDOFF / QUESTIONS / 採番の型](https://zenn.dev/crandim_r_and_d/articles/260822_a10_handoff_questions_workflow)
+## 21. [Claude Code のセッション引き継ぎは「現在地スナップショット」で回す — HANDOFF / QUESTIONS / 採番の型](https://zenn.dev/crandim_r_and_d/articles/260822_a10_handoff_questions_workflow)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -843,7 +1232,7 @@ jobs:
 
 ---
 
-## 21. [Claude Code に「同じ指摘を二度させない」仕組みを hook で作った](https://zenn.dev/nozomi720/articles/claude_code_hooks_feedback)
+## 22. [Claude Code に「同じ指摘を二度させない」仕組みを hook で作った](https://zenn.dev/nozomi720/articles/claude_code_hooks_feedback)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -907,7 +1296,7 @@ enforce:
 
 ---
 
-## 22. [Claudeのキャッシュを使い倒す - Qiita](https://qiita.com/cvusk/items/7f149b4ef5e1e71dd039)
+## 23. [Claudeのキャッシュを使い倒す - Qiita](https://qiita.com/cvusk/items/7f149b4ef5e1e71dd039)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -956,7 +1345,7 @@ client.messages.create(
 
 ---
 
-## 23. [「1人開発スタジオ」の作り方：Gemini×Clineで回す自律型マルチエージェント開発パイプライン](https://zenn.dev/momoch/articles/88a825d0c374ea)
+## 24. [「1人開発スタジオ」の作り方：Gemini×Clineで回す自律型マルチエージェント開発パイプライン](https://zenn.dev/momoch/articles/88a825d0c374ea)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -999,7 +1388,7 @@ client.messages.create(
 
 ---
 
-## 24. [Claude Codeを"優秀な新卒部下"として使い倒す：個人開発爆速化の全ワークフロー](https://zenn.dev/yoshiaki0217/articles/9dd7a3666d475f)
+## 25. [Claude Codeを"優秀な新卒部下"として使い倒す：個人開発爆速化の全ワークフロー](https://zenn.dev/yoshiaki0217/articles/9dd7a3666d475f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1042,7 +1431,7 @@ client.messages.create(
 
 ---
 
-## 25. [俺のAIプログラミング手法(2026/10/05)](https://zenn.dev/mizchi/articles/ai-coding-loop-formal)
+## 26. [俺のAIプログラミング手法(2026/10/05)](https://zenn.dev/mizchi/articles/ai-coding-loop-formal)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1076,7 +1465,7 @@ done
 
 ---
 
-## 26. [Opus 5.5の登場で、Anthropic公式が「やめて・変えて」と言い始めた8つのこと - Qiita](https://qiita.com/ot12/items/383bad5be9ed6667058a)
+## 27. [Opus 5.5の登場で、Anthropic公式が「やめて・変えて」と言い始めた8つのこと - Qiita](https://qiita.com/ot12/items/383bad5be9ed6667058a)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1125,7 +1514,7 @@ for b in resp.content:
 
 ---
 
-## 27. [Opus5が思考が浅いように感じる問題への対策](https://zenn.dev/u1/articles/claude5-rules-collapse-and-fix)
+## 28. [Opus5が思考が浅いように感じる問題への対策](https://zenn.dev/u1/articles/claude5-rules-collapse-and-fix)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1178,7 +1567,7 @@ for b in resp.content:
 
 ---
 
-## 28. [CLAUDE.mdがバズってるので、AI部下7人が毎晩読んでるガチのやつを見せる](https://zenn.dev/shio_shoppaize/articles/shogun-claudemd-gachi)
+## 29. [CLAUDE.mdがバズってるので、AI部下7人が毎晩読んでるガチのやつを見せる](https://zenn.dev/shio_shoppaize/articles/shogun-claudemd-gachi)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1245,7 +1634,7 @@ Rules: 1. Never skip batch1 QC gate. 2. Batch size limit: 30 items/session.
 
 ---
 
-## 29. [プロンプト集は配らない。安全設定とSkillを配る — Claude Codeをチームの仕組みにする9ステップ【全48記事】 - Qiita](https://qiita.com/TakanobuSano/items/73ae018dbdaa423d1899)
+## 30. [プロンプト集は配らない。安全設定とSkillを配る — Claude Codeをチームの仕組みにする9ステップ【全48記事】 - Qiita](https://qiita.com/TakanobuSano/items/73ae018dbdaa423d1899)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1284,7 +1673,7 @@ Rules: 1. Never skip batch1 QC gate. 2. Batch size limit: 30 items/session.
 
 ---
 
-## 30. [Claude Codeのハーネス設定を「インデックス化」してコンテキスト消費を77%削減した話](https://zenn.dev/japannomu/articles/20260329_claude-code-harness-indexing)
+## 31. [Claude Codeのハーネス設定を「インデックス化」してコンテキスト消費を77%削減した話](https://zenn.dev/japannomu/articles/20260329_claude-code-harness-indexing)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1333,7 +1722,7 @@ comm -23 /tmp/before.txt /tmp/after.txt
 
 ---
 
-## 31. [ClaudeCode無限ループ(ralph-loop)による完全自律開発ワークフローで開発者のウェルビーイングを取り戻す！｜Jun Ito](https://note.com/jujunjun110/n/n0903bad8b2f2)
+## 32. [ClaudeCode無限ループ(ralph-loop)による完全自律開発ワークフローで開発者のウェルビーイングを取り戻す！｜Jun Ito](https://note.com/jujunjun110/n/n0903bad8b2f2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1385,7 +1774,7 @@ for milestone in milestones.where(done == false):
 
 ---
 
-## 32. [Claude Code エージェント管理を全自動化するパイプラインを作った - Qiita](https://qiita.com/noujiru/items/eb346d22aef782ee8619)
+## 33. [Claude Code エージェント管理を全自動化するパイプラインを作った - Qiita](https://qiita.com/noujiru/items/eb346d22aef782ee8619)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1421,7 +1810,7 @@ isolation: worktree
 
 ---
 
-## 33. [Loop Engineering入門：AIコーディングエージェントを動かすシステムを設計する](https://zenn.dev/suwash/articles/loop-engineering_20260610)
+## 34. [Loop Engineering入門：AIコーディングエージェントを動かすシステムを設計する](https://zenn.dev/suwash/articles/loop-engineering_20260610)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1463,7 +1852,7 @@ Report APPROVE or REJECT with reasons.
 
 ---
 
-## 34. [【Claude Code×SDD】requirements→design→tasks→dev-report→QAの開発ワークフロー全公開](https://zenn.dev/emuni/articles/claude-code-sdd-workflow-guide)
+## 35. [【Claude Code×SDD】requirements→design→tasks→dev-report→QAの開発ワークフロー全公開](https://zenn.dev/emuni/articles/claude-code-sdd-workflow-guide)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1505,7 +1894,7 @@ Report APPROVE or REJECT with reasons.
 
 ---
 
-## 35. [Loop EngineeringをClaudeを使って実践してみた。 | DevelopersIO](https://dev.classmethod.jp/articles/claude-loop-engineering-practice/)
+## 36. [Loop EngineeringをClaudeを使って実践してみた。 | DevelopersIO](https://dev.classmethod.jp/articles/claude-loop-engineering-practice/)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/12
@@ -1548,7 +1937,7 @@ from claude_agent_sdk import AgentDefinition
 
 ---
 
-## 36. [Claude Code・Codex用に、超爆速で超安全なサンドボックスを作る方法 - Qiita](https://qiita.com/Koukyosyumei/items/3bd4696237ea64c38971)
+## 37. [Claude Code・Codex用に、超爆速で超安全なサンドボックスを作る方法 - Qiita](https://qiita.com/Koukyosyumei/items/3bd4696237ea64c38971)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/15
@@ -1589,7 +1978,7 @@ from claude_agent_sdk import AgentDefinition
 
 ---
 
-## 37. [ComfyUI × 動画生成AI × Codex で、ゲーム用スプライトアニメを量産するパイプラインを作った話 - Qiita](https://qiita.com/archeleeds/items/2efad73069b54288deb4)
+## 38. [ComfyUI × 動画生成AI × Codex で、ゲーム用スプライトアニメを量産するパイプラインを作った話 - Qiita](https://qiita.com/archeleeds/items/2efad73069b54288deb4)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/15
@@ -1634,7 +2023,7 @@ proc = subprocess.run(
 
 ---
 
-## 38. [Claude Codeで最近使っているTips【2026/11】](https://zenn.dev/oikon/articles/claude-code-recipe)
+## 39. [Claude Codeで最近使っているTips【2026/11】](https://zenn.dev/oikon/articles/claude-code-recipe)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/16
@@ -1672,7 +2061,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 39. [実際に試したClaude便利術20選 まとめ - Qiita](https://qiita.com/N-Kyo/items/bf4a3a2185db2d28eee5)
+## 40. [実際に試したClaude便利術20選 まとめ - Qiita](https://qiita.com/N-Kyo/items/bf4a3a2185db2d28eee5)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/16
@@ -1714,7 +2103,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 40. [AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜うちた](https://note.com/uchita_success/n/n753d9df5c28f)
+## 41. [AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜うちた](https://note.com/uchita_success/n/n753d9df5c28f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/23
@@ -1744,7 +2133,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 41. [Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ](https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops)
+## 42. [Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ](https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/29
@@ -1770,7 +2159,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 42. [Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする](https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check)
+## 43. [Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする](https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/30
@@ -1805,10 +2194,10 @@ claude --remote-control --name worker1
 
 ---
 
-## 43. [【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した](https://zenn.dev/happy_elements/articles/ba33693ccc1228)
+## 44. [【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した](https://zenn.dev/happy_elements/articles/ba33693ccc1228)
 - **優先度**: High
 - **スコア**: 92
-- **解析日時**: 2026/12/3
+- **解析日時**: 2026/12/4
 - **AI要約**:
   【結論】Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。
   【NG】設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。
@@ -1842,7 +2231,162 @@ claude --remote-control --name worker1
 
 ---
 
-## 44. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
+## 45. Claude Code プラグイン完全ガイド：9,000件から厳選した36選
+- **優先度**: High
+- **スコア**: 91
+- **解析日時**: 2026/11/23
+- **AI要約**:
+  【結論】Claude Codeの拡張ではSkillsやMCPだけでなく、配布・導入をパッケージ化したプラグインを用途別に厳選して導入することで開発生産性を大幅に高められる。
+  【NG】プラグインを無計画に大量導入してコンテキストやツール定義を肥大化させ、エージェントの判断精度を落とすこと。
+- **タグ**: #ClaudeCode, #MCP・外部連携, #AI駆動開発, #ナレッジ・情報整理
+
+### 本文
+## 1. 実践ルール・判断基準（Actionable Rules）
+- Claude Codeの拡張ではSkillsやMCPだけでなく、配布・導入をパッケージ化したプラグインを用途別に厳選して導入することで開発生産性を大幅に高められる。
+
+## 2. 避けるべきアンチパターン（Anti-Patterns）
+- プラグインを無計画に大量導入してコンテキストやツール定義を肥大化させ、エージェントの判断精度を落とすこと。
+
+## 3. 原文・収録リソース（Source Content）
+こちらの記事を読んでみて。率直な意見が欲しい。
+
+最近、Skills、MCPまでは理解している人が増えてきた一方で、実はClaude Codeの進化を一気に加速させる本命が「プラグイン」です。
+皆さん、正直普段ClaudeCode使っててこんな悩みありませんか？
+・プラグインって何？
+・𝗖𝗹𝗮𝘂𝗱𝗲 𝗖𝗼𝗱𝗲のプラグイン、数が多すぎて何を入れればいいかわからない
+・とりあえず入れてみたけど、本当に使えてるのか微妙
+・公式マーケットプレイスを見ても、どれが定番かわからない
+・他の開発者が実際に何を使ってるのか知りたい
+ @zodchiii が、公式𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰マーケットプレイス、トップコミュニティコレクション、開発者が実際に話題にしているプラグインを全部チェックして、用途別に𝟯𝟲個に厳選した記事が海外で大バズしてた
+今回はその内容をわかりやすく噛み砕いて解説します
+元ポストはこちら：https://x.com/zodchiii/status/2042529018260656555
+■ そもそもプラグインとは何か
+プラグインとは、スキル、コマンド、フック、MCPサーバーがまとめられたパッケージです。𝟭つのコマンドでインストールできて、設定ファイルを自分で書く必要はありません。𝗖𝗹𝗮𝘂𝗱𝗲 𝗖𝗼𝗱𝗲でできることを拡張してくれるもの、と思えばOKです。
+■ インストール方法（全プラグイン共通）
+𝟭. ターミナルで𝗖𝗹𝗮𝘂𝗱𝗲 𝗖𝗼𝗱𝗲を開く
+𝟮. /plugin と入力
+𝟯. 𝗗𝗶𝘀𝗰𝗼𝘃𝗲𝗿タブに移動
+𝟰. 名前でプラグインを探す
+𝟱. 選んでインストール範囲（ユーザー or プロジェクト）を選択
+これだけ。事前にclaude.com/pluginsで全カタログを確認することもできます。
+公式マーケットプレイスにないコミュニティ製プラグインは、まずマーケットプレイスを追加：
+/plugin marketplace add owner/repo
+するとそのリポジトリのプラグインが𝗗𝗶𝘀𝗰𝗼𝘃𝗲𝗿タブに表示されるようになります。
+■ 公式𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰プラグイン（𝟬𝟭〜𝟬𝟴）
+公式マーケットプレイスにあるもの。𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰が作ったか検証済み。
+𝟬𝟭 — 𝗙𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝗗𝗲𝘀𝗶𝗴𝗻
+AIっぽくない、ちゃんとしたUIコードを生成。リアルなデザインシステム、太字のタイポグラフィ。𝟰𝟬万+インストールで最も人気のプラグイン。
+claude.com/plugins/frontend-design
+𝟬𝟮 — 𝗦𝘂𝗽𝗲𝗿𝗽𝗼𝘄𝗲𝗿𝘀
+𝟮𝟬以上のスキルが入ったスイスアーミーナイフ。TDD、デバッグ、プラン→コード変換、ブレスト、スキル作成。𝟮𝟵万+インストール。
+claude.com/plugins/superpowers
+𝟬𝟯 — 𝗖𝗼𝗻𝘁𝗲𝘅𝘁𝟳
+リアルタイムのドキュメント検索。ソースリポから最新のAPIと使用例を引っ張ってくる。Claudeが古いライブラリコードをハルシネーションするのを防ぐ。
+claude.com/plugins/context7
+𝟬𝟰 — 𝗖𝗼𝗱𝗲 𝗥𝗲𝘃𝗶𝗲𝘄
+構造化されたコードレビュー。バグ、セキュリティ、パフォーマンス、スタイル。レビュアーエージェント内蔵。
+claude.com/plugins/code-review
+𝟬𝟱 — 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗚𝘂𝗶𝗱𝗮𝗻𝗰𝗲
+𝗢𝗪𝗔𝗦𝗣 𝗧𝗼𝗽 𝟭𝟬、認証の欠陥、インジェクション脆弱性、ハードコードされたシークレットをスキャン。
+claude.com/plugins/security-guidance
+𝟬𝟲 — 𝗖𝗼𝗺𝗺𝗶𝘁 𝗖𝗼𝗺𝗺𝗮𝗻𝗱𝘀
+Gitワークフローの自動化。スマートコミット、PR作成、チェンジログ生成。
+claude.com/plugins/commit-commands
+𝟬𝟳 — 𝗙𝗲𝗮𝘁𝘂𝗿𝗲 𝗗𝗲𝘃
+機能実装のエンドツーエンドワークフロー。仕様→計画→実装→テスト→PR。構造化された手順。
+claude.com/plugins/feature-dev
+𝟬𝟴 — 𝗣𝗹𝘂𝗴𝗶𝗻 𝗧𝗼𝗼𝗹𝗸𝗶𝘁
+自分でプラグインを作るための𝟳つのエキスパートスキル。フック、MCP、コマンド、エージェント、バリデーション。
+claude.com/plugins/plugin-toolkit
+■ コード品質 & 言語サーバー（𝟬𝟵〜𝟭𝟮）
+𝗩𝗦 𝗖𝗼𝗱𝗲と同じコードインテリジェンスをClaudeに与えるプラグイン群。定義ジャンプ、参照検索、型エラーの確認ができるようになる。
+𝟬𝟵 — 𝗧𝘆𝗽𝗲𝗦𝗰𝗿𝗶𝗽𝘁 𝗟𝗦𝗣 ── 型チェックとナビゲーション（公式）
+𝟭𝟬 — 𝗣𝘆𝘁𝗵𝗼𝗻 𝗟𝗦𝗣 ── Pythonの言語サーバー（公式）
+𝟭𝟭 — 𝗥𝘂𝘀𝘁 𝗟𝗦𝗣 ── rust-analyzer連携（公式）
+𝟭𝟮 — 𝗥𝘂𝗯𝘆 𝗟𝗦𝗣 ── Rubyのコードインテリジェンス（公式）
+■ 自律コーディング（𝟭𝟯〜𝟭𝟱）
+𝟭𝟯 — 𝗥𝗮𝗹𝗽𝗵 𝗟𝗼𝗼𝗽
+自律コーディングセッション。Claudeがタスクを𝟭つずつ処理してgitにコミットし、そのまま次に進む。放っておけば、きれいなgit履歴とともに完成したコードが待っている。
+claude.com/plugins/ralph-wiggum
+𝟭𝟰 — 𝗖𝗵𝗿𝗼𝗺𝗲 𝗗𝗲𝘃𝗧𝗼𝗼𝗹𝘀
+既存のChromeセッションを使ってネットワークリクエスト、コンソールエラー、ライブページのデバッグができる。フロントエンドデバッグで過小評価されているプラグイン。
+𝟭𝟱 — 𝗣𝗹𝗮𝘆𝘄𝗿𝗶𝗴𝗵𝘁
+Claudeが実際のブラウザを操作する。クリック、フォーム入力、スクリーンショット、UIテスト。テストスクリプトは不要。
+claude.com/plugins/playwright
+■ 検索 & データ（𝟭𝟲〜𝟮𝟬）
+𝟭𝟲 — 𝗙𝗶𝗿𝗲𝗰𝗿𝗮𝘄𝗹
+任意のURLをスクレイプ、サイトクロール、自律リサーチエージェント。Webデータを𝗖𝗹𝗮𝘂𝗱𝗲 𝗖𝗼𝗱𝗲に入れるための定番。
+claude.com/plugins/firecrawl
+𝟭𝟳 — 𝗦𝗼𝘂𝗿𝗰𝗲𝗴𝗿𝗮𝗽𝗵
+コードベース横断検索。参照のトレース、リファクタリング影響分析、セキュリティスキャン。
+claude.com/plugins/sourcegraph
+𝟭𝟴 — 𝗦𝗤𝗟 𝗔𝗻𝗮𝗹𝘆𝘁𝗶𝗰𝘀 ── SQLでデータ分析・ビジュアライゼーション（パートナー製）
+𝟭𝟵 — 𝗗𝗮𝘁𝗮 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴 ── ウェアハウス探索、パイプライン作成、𝗔𝗶𝗿𝗳𝗹𝗼𝘄連携（パートナー製）
+𝟮𝟬 — 𝗔𝗺𝗽𝗹𝗶𝘁𝘂𝗱𝗲 ── トラッキングプラン作成、アナリティクスコード生成
+claude.com/plugins/amplitude
+■ 𝗗𝗲𝘃𝗢𝗽𝘀 & インフラ（𝟮𝟭〜𝟮𝟰）
+𝟮𝟭 — 𝗩𝗲𝗿𝗰𝗲𝗹 ── デプロイ、ビルド、ログ、ドメイン管理
+claude.com/plugins/vercel
+𝟮𝟮 — 𝗔𝗪𝗦 𝗗𝗲𝗽𝗹𝗼𝘆 ── AWSデプロイ、アーキテクチャ推奨、コスト見積もり
+𝟮𝟯 — 𝗣𝗮𝗴𝗲𝗿𝗗𝘂𝘁𝘆 𝗥𝗶𝘀𝗸 𝗦𝗰𝗼𝗿𝗲 ── コミット前にデプロイリスクをスコア化
+claude.com/plugins/pagerduty
+𝟮𝟰 — 𝗠𝗶𝗻𝘁𝗹𝗶𝗳𝘆 ── コードからドキュメント自動生成
+claude.com/plugins/mintlify
+■ インテグレーション（𝟮𝟱〜𝟯𝟬）
+𝟮𝟱 — 𝗚𝗶𝘁𝗛𝘂𝗯 ── PR、Issue、コード検索、CI/CD（定番中の定番）
+claude.com/plugins/github
+𝟮𝟲 — 𝗦𝗹𝗮𝗰𝗸 ── ワークフロー、メッセージ下書き、チャンネル分析
+claude.com/plugins/slack
+𝟮𝟳 — 𝗦𝗲𝗻𝘁𝗿𝘆 ── 本番エラーモニタリング、スタックトレース、修正提案
+claude.com/plugins/sentry
+𝟮𝟴 — 𝗟𝗶𝗻𝗲𝗮𝗿 ── Issue管理、スプリント管理
+claude.com/plugins/linear
+𝟮𝟵 — 𝗦𝘂𝗽𝗮𝗯𝗮𝘀𝗲 ── DB管理、認証、ストレージ
+claude.com/plugins/supabase
+𝟯𝟬 — 𝗦𝘁𝗿𝗶𝗽𝗲 ── 決済、サブスク、請求書、顧客データ
+claude.com/plugins/stripe
+■ ビジネス & ナレッジワーク（𝟯𝟭〜𝟯𝟲）
+𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰の𝗸𝗻𝗼𝘄𝗹𝗲𝗱𝗴𝗲-𝘄𝗼𝗿𝗸-𝗽𝗹𝘂𝗴𝗶𝗻𝘀マーケットプレイスから。まず追加：
+/plugin marketplace add anthropics/knowledge-work-plugins
+𝟯𝟭 — 𝗕𝗿𝗮𝗻𝗱 𝗩𝗼𝗶𝗰𝗲 ── ブランドトーンを全コンテンツで統一
+𝟯𝟮 — 𝗠𝗮𝗿𝗸𝗲𝘁𝗶𝗻𝗴 ── SEO監査、コンテンツ戦略、競合分析
+𝟯𝟯 — 𝗦𝗮𝗹𝗲𝘀 ── 見込み客リサーチ、メールシーケンス、反論対応
+𝟯𝟰 — 𝗟𝗲𝗴𝗮𝗹 ── 契約レビュー、コンプライアンス（初回スクリーニング用。法的アドバイスではない）
+𝟯𝟱 — 𝗙𝗶𝗻𝗮𝗻𝗰𝗲 ── 財務分析、予算計画、予測モデル
+𝟯𝟲 — 𝗣𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝘃𝗶𝘁𝘆 ── 会議要約、タスク管理、メール下書き
+■ 用途別おすすめの組み合わせ
+全部入れる必要はない。自分のやっていることに応じて𝟯〜𝟱個が最適。
+全開発者向け：
+𝗙𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝗗𝗲𝘀𝗶𝗴𝗻 + 𝗖𝗼𝗱𝗲 𝗥𝗲𝘃𝗶𝗲𝘄 + 𝗖𝗼𝗺𝗺𝗶𝘁 𝗖𝗼𝗺𝗺𝗮𝗻𝗱𝘀 + 自分の言語のLSP
+フルスタック：
+𝗦𝘂𝗽𝗲𝗿𝗽𝗼𝘄𝗲𝗿𝘀 + 𝗖𝗼𝗻𝘁𝗲𝘅𝘁𝟳 + 𝗚𝗶𝘁𝗛𝘂𝗯 + 𝗦𝘂𝗽𝗮𝗯𝗮𝘀𝗲
+フロントエンド：
+𝗙𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝗗𝗲𝘀𝗶𝗴𝗻 + 𝗖𝗵𝗿𝗼𝗺𝗲 𝗗𝗲𝘃𝗧𝗼𝗼𝗹𝘀 + 𝗣𝗹𝗮𝘆𝘄𝗿𝗶𝗴𝗵𝘁 + 𝗩𝗲𝗿𝗰𝗲𝗹
+𝗗𝗲𝘃𝗢𝗽𝘀：
+𝗔𝗪𝗦 𝗗𝗲𝗽𝗹𝗼𝘆 + 𝗦𝗲𝗻𝘁𝗿𝘆 + 𝗣𝗮𝗴𝗲𝗿𝗗𝘂𝘁𝘆 + 𝗚𝗶𝘁𝗛𝘂𝗯
+ビジネス/マーケティング：
+𝗕𝗿𝗮𝗻𝗱 𝗩𝗼𝗶𝗰𝗲 + 𝗠𝗮𝗿𝗸𝗲𝘁𝗶𝗻𝗴 + 𝗦𝗮𝗹𝗲𝘀 + 𝗣𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝘃𝗶𝘁𝘆
+データ：
+𝗦𝗤𝗟 𝗔𝗻𝗮𝗹𝘆𝘁𝗶𝗰𝘀 + 𝗗𝗮𝘁𝗮 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴 + 𝗙𝗶𝗿𝗲𝗰𝗿𝗮𝘄𝗹
+■ 運用上の注意点
+各プラグインはコンテキストトークンを消費する。多いほどオーバーヘッドが増える。𝟯〜𝟱個が最適。
+使っていないプラグインは無効化：
+/plugin disable plugin-name
+参考リンク：
+・全カタログ：claude.com/plugins
+・公式リポジトリ：github.com/anthropics/claude-plugins-official
+・プラグインドキュメント：code.claude.com/docs/en/discover-plugins
+■ まとめ
+・𝟵,𝟬𝟬𝟬以上のプラグインから𝟯𝟲個に厳選
+・公式𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰製𝟴個 + コード品質𝟰個 + 自律コーディング𝟯個 + 検索&データ𝟱個 + 𝗗𝗲𝘃𝗢𝗽𝘀𝟰個 + インテグレーション𝟲個 + ビジネス𝟲個
+・最も人気は𝗙𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝗗𝗲𝘀𝗶𝗴𝗻（𝟰𝟬万+）と𝗦𝘂𝗽𝗲𝗿𝗽𝗼𝘄𝗲𝗿𝘀（𝟮𝟵万+）
+・全部入れる必要はない。用途に応じて𝟯〜𝟱個
+・使ってないプラグインは無効化してトークン節約
+・コミュニティ製は /plugin marketplace add で追加可能
+
+---
+
+## 46. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1886,7 +2430,7 @@ newt-design-system/
 
 ---
 
-## 45. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
+## 47. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1929,7 +2473,7 @@ some_command > "$TARGET_FILE.tmp" && mv "$TARGET_FILE.tmp" "$TARGET_FILE"
 
 ---
 
-## 46. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
+## 48. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -1969,7 +2513,7 @@ def _is_ascii_digits(value: str) -> bool:
 
 ---
 
-## 47. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
+## 49. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2004,7 +2548,7 @@ const NODE_BUILTINS = new Set(['fs', 'child_process', 'os', 'net', 'http', 'http
 
 ---
 
-## 48. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
+## 50. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2040,89 +2584,6 @@ Run a workflow to audit all API endpoints in src/api/ for:
 2. Unsanitized input parameters
 3. Exposed sensitive data in responses
 For each finding, report: file path, line number, severity (high/medium/low), and recommended fix. Do not modify any files.
-```
-
----
-
-## 49. [Claude Code「ralph-loop」解説｜hirokaji](https://note.com/tasty_dunlin998/n/n411f62ec3c26)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】ralph-loopでは、Claude CodeのStop hookによる自律反復を安全に回すため、必ずコスト安全弁として `--max-iterations` を小さく（5〜10回程度）設定し、完了判定の `--completion-promise` には『用途+日付+乱数』を組み合わせたユニークな長文トークンを指定して『成功条件を満たした最終行のみに出力する』ルールを厳格に指示する。
-  【NG】completion-promiseに『DONE』『完了』などの短い一般的な語句を使うこと（ログや途中出力への混入で誤停止、または一致せず無限ループ）、max-iterationsを設定しない／過大にすること、『いい感じにして』といった主観的で収束しない曖昧なタスクをループさせること、Windowsネイティブ環境でbash前提スクリプトを動かすこと。
-- **タグ**: #ClaudeCode, #AI駆動開発, #AIエージェント, #プログラミング・インフラ
-
-### 本文
-## 1. 解決する課題（Problem）
-- Claude Codeは通常1回の指示・実行で終了してしまい、lintエラーゼロやテスト合格まで自律的に収束させることが難しい
-- Stop hookを用いたループで完了判定（completion-promise）の設計が甘いと、途中ログ混入による誤停止や一致失敗による無限ループ（コスト爆発）が起きる
-- Windowsでの/bin/bash不在やmacOS zshのパースエラー、Stop hook常時発火によるレスポンス低下など環境起因のトラブルが発生する
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```bash
-/ralph-loop "
-あなたのタスク:
-- 対象: src/utils 以下
-- 目的: ESLint エラーを 0 にする（挙動変更なし）
-
-手順:
-- npm run lint を実行してエラーを確認
-- エラーを修正
-- 再度 npm run lint を実行して確認
-
-成功条件:
-- npm run lint がエラー0
-- 変更差分を要約
-
-出力ルール:
-- 最終行にだけ <promise>RALPH_DONE__LINT__20260123__X9Q</promise> を出力
-- それ以外（途中経過・引用・コード・ログ）にはこの文字列を絶対に含めない
-" --max-iterations 8 --completion-promise "RALPH_DONE__LINT__20260123__X9Q"
-```
-
----
-
-## 50. [Claude Codeのスキルが毎日勝手に改善されていく仕組みを作った](https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】Claude Codeのスキル（SKILL.md）改善を自律化するには、開発セッションのjsonl会話ログから『やり直し・不満シグナル』を別サブエージェントで抽出してGitHub Issue化し、Web版Routinesで無人triageスキルを回して3段ゲート（意図検証verify-diff、構文・構造検証skill-review、情報漏洩検証publicity-review）による外側最大3回ループで収束させてDraft PRを作成する。
-  【NG】対話用開発スキル自身に自己修正を行わせること（無人運転不能）、サブスキルの出力を長文テキストにしてエージェントが応答完了と誤認して停止すること、.claude/配下に作業用ファイルを置いて非対話ダイアログで停止させること、Web環境のデフォルトStop hook（未コミット検知）を考慮せず中間状態で誤発火させること。
-- **タグ**: #ClaudeCode, #AI駆動開発, #AIエージェント, #自動化パイプライン
-
-### 本文
-## 1. 解決する課題（Problem）
-- 開発スキルの不備や改善点を人間が手動で毎回修正するのが手間で、同じ指示のやり直しが反復発生する
-- セッション内の巨大なjsonl会話ログをそのままメインコンテキストに載せると容量が急速に圧迫される
-- Routines等の無人運転において、サブスキルの長文応答完了誤認、許可ダイアログ、WebデフォルトStop hook（未コミット検知）等で停止してしまう
-- SKILL.mdを自動修正する際、改悪や内部パス・認証情報の公開リポジトリへの情報漏洩（leak）が発生するリスクがある
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```json
-// サブスキルの出力末尾フォーマット（エージェントの完了誤認を防ぎ次ステップへ促す）
-{
-  "status": "completed",
-  "suggested_edits": [
-    {
-      "file": "SKILL.md",
-      "intent": "Fix recursive loop in review step"
-    }
-  ]
-}
 ```
 
 ---

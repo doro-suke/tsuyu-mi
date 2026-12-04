@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-16T10:56:23.559Z",
+  "updated_at": "2026-12-02T09:17:12.975Z",
   "articles": {
     "1702129665": {
       "useful": 2,
@@ -20,8 +20,21 @@
         }
       ]
     },
-    "1702135231": {
+    "1702134481": {
       "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-02T09:17:12.790Z"
+        }
+      ]
+    },
+    "1702135231": {
+      "useful": 2,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -30,6 +43,12 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:22:36.060Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "広報ルール・Hook/Skill整理・執筆ループ設計に反映",
+          "at": "2026-11-23T01:52:00.075Z"
         }
       ]
     },
@@ -65,6 +84,50 @@
         }
       ]
     },
+    "1702135438": {
+      "useful": 3,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-25T10:39:57.995Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-28T09:29:11.698Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "DESIGN.md準拠UI・VANILLA/INTERPRETED視覚分離設計の参考採用",
+          "at": "2026-11-28T10:33:01.074Z"
+        }
+      ]
+    },
+    "1702135443": {
+      "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "広報ルール・Hook/Skill整理・執筆ループ設計に反映",
+          "at": "2026-11-23T01:52:00.022Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-28T09:29:11.756Z"
+        }
+      ]
+    },
     "1702135445": {
       "useful": 2,
       "miss": 0,
@@ -84,6 +147,19 @@
         }
       ]
     },
+    "1702135447": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-25T10:39:57.904Z"
+        }
+      ]
+    },
     "1702135449": {
       "useful": 1,
       "miss": 0,
@@ -97,8 +173,40 @@
         }
       ]
     },
-    "1730739239": {
+    "1705373770": {
       "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-27T22:55:46.167Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:44:13.486Z"
+        }
+      ]
+    },
+    "1705380755": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-28T09:29:11.637Z"
+        }
+      ]
+    },
+    "1730739239": {
+      "useful": 3,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -113,6 +221,12 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-16T10:36:08.014Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:43:53.900Z"
         }
       ]
     },
@@ -145,6 +259,38 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:22:03.726Z"
+        }
+      ]
+    },
+    "1751517208": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "広報ルール・Hook/Skill整理・執筆ループ設計に反映",
+          "at": "2026-11-23T01:51:59.915Z"
+        }
+      ]
+    },
+    "1756841385": {
+      "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-11-24T07:41:11.506Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-02T09:17:12.855Z"
         }
       ]
     },
@@ -203,13 +349,25 @@
     "1791771761": {
       "useful": 1,
       "miss": 0,
-      "query_feedback": [],
+      "query_feedback": [
+        {
+          "type": "useful",
+          "query": "Godot UIテスト",
+          "at": "2026-11-28T23:44:00.685Z"
+        }
+      ],
       "notes": [
         {
           "type": "useful",
           "query": null,
           "note": "司書レファレンス採用(Godot_MVP_Boilerplate)",
           "at": "2026-11-16T06:30:13.349Z"
+        },
+        {
+          "type": "useful",
+          "query": "Godot UIテスト",
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:44:00.686Z"
         }
       ]
     },
@@ -249,6 +407,25 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:20:50.959Z"
+        }
+      ]
+    },
+    "1812877246": {
+      "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-27T22:55:46.221Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-28T09:33:34.813Z"
         }
       ]
     },
@@ -317,8 +494,21 @@
         }
       ]
     },
+    "1836568064": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "広報ルール・Hook/Skill整理・執筆ループ設計に反映",
+          "at": "2026-11-23T01:51:59.969Z"
+        }
+      ]
+    },
     "1836568157": {
-      "useful": 2,
+      "useful": 3,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -333,6 +523,12 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:22:35.806Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:43:53.992Z"
         }
       ]
     },
@@ -346,6 +542,19 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:07:18.617Z"
+        }
+      ]
+    },
+    "1847655438": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-28T09:33:34.754Z"
         }
       ]
     },
@@ -398,6 +607,25 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-16T10:36:07.937Z"
+        }
+      ]
+    },
+    "1860150689": {
+      "useful": 0,
+      "miss": 0,
+      "query_feedback": [
+        {
+          "type": "useful",
+          "query": "Playwright 自己検証 コンソールエラー",
+          "at": "2026-11-28T23:44:00.601Z"
+        }
+      ],
+      "notes": [
+        {
+          "type": "useful",
+          "query": "Playwright 自己検証 コンソールエラー",
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:44:00.602Z"
         }
       ]
     },
@@ -463,6 +691,122 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:20:51.061Z"
+        }
+      ]
+    },
+    "2026112303": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-11-24T07:41:11.448Z"
+        }
+      ]
+    },
+    "2026112309": {
+      "useful": 0,
+      "miss": 0,
+      "query_feedback": [
+        {
+          "type": "useful",
+          "query": "effekseer-vfx-skill",
+          "at": "2026-11-23T02:02:23.171Z"
+        }
+      ],
+      "notes": [
+        {
+          "type": "useful",
+          "query": "effekseer-vfx-skill",
+          "note": "無料note記事（書くAIと採点AI分離）で比較事例として参照採用",
+          "at": "2026-11-23T02:02:23.172Z"
+        }
+      ]
+    },
+    "vault:20261123-174101-csoda-game_ui_basics": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-27T22:55:45.738Z"
+        }
+      ]
+    },
+    "vault:20261123-103943-LottieFiles-motion-design-skill": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-27T22:55:45.921Z"
+        }
+      ]
+    },
+    "vault:20261123-181049-arjun988-blender-skills": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-11-27T22:55:46.109Z"
+        }
+      ]
+    },
+    "vault:20261129-083644-gamedev-skills-awesome-gamedev-agent-skills": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-11-28T23:44:13.373Z"
+        }
+      ]
+    },
+    "loc_20261023_9d938dcffd": {
+      "useful": 2,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-02T06:13:32.309Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-02T09:17:12.919Z"
+        }
+      ]
+    },
+    "loc_20261119_60c1fbda5f": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-02T09:17:12.974Z"
         }
       ]
     }
