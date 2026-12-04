@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-15T03:41:59.904Z",
+  "updated_at": "2026-12-03T22:45:11.015Z",
   "articles": [
     {
       "id": "1702129693",
@@ -13474,6 +13474,737 @@
       "is_structured": true,
       "analyzed_at": "2026-11-15T03:41:59.904Z",
       "markdown_path": "data/notebooklm_sources/1791771750_ComfyUI × 動画生成AI × Codex で、ゲーム用スプライトアニメを量産するパイプラインを作った話 - Qiita.md"
+    },
+    {
+      "id": "1930091875",
+      "url": "https://zenn.dev/sae_eng/articles/0e9ed7205ebc41",
+      "title": "Claude Code に忘れさせたら、トークン使用量が4割減った",
+      "excerpt": "こんにちは、Saeです。\n「さえたエンジニア」へなるために、日々鍛錬に勤しんでます。",
+      "summary": "【結論】Claude Codeの自動コンパクト機能（autoCompactWindow）を97万トークンから50万トークンへ引き下げ、離席時のキャッシュ切れ対策と併用することで、トークン消費量とAPIコストを約4割削減すべきである。\n【NG】会話が1Mコンテキストの限界に達するまでコンパクトを避け、長大化したセッションや離席後のキャッシュ切れ（1時間経過）で毎回全会話をフルコストで再書き込みさせること。",
+      "score": 90,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Claude Codeの自動コンパクト機能（autoCompactWindow）を97万トークンから50万トークンへ引き下げ、離席時のキャッシュ切れ対策と併用することで、トークン消費量とAPIコストを約4割削減すべきである。",
+      "anti_pattern": "会話が1Mコンテキストの限界に達するまでコンパクトを避け、長大化したセッションや離席後のキャッシュ切れ（1時間経過）で毎回全会話をフルコストで再書き込みさせること。",
+      "specific_tags": [
+        "Claude Code",
+        "トークン節約",
+        "autoCompactWindow",
+        "プロンプトキャッシュ",
+        "離席対策"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AI駆動開発",
+        "プロンプト・コンテキスト"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:03:53.069Z",
+      "markdown_path": "data/notebooklm_sources/1930091875_Claude Code に忘れさせたら、トークン使用量が4割減った.md"
+    },
+    {
+      "id": "1930091857",
+      "url": "https://zenn.dev/oikon/articles/claude-code-recipe",
+      "title": "Claude Codeで最近使っているTips【2026/11】",
+      "excerpt": "Oikonです。",
+      "summary": "【結論】Claude Codeのセッション管理において、/btwコマンドによる非破壊的質問、HTMLレポートによる情報集約、サブエージェントやRemote Controlを活用したマルチエージェントオーケストレーションを組み合わせるべきである。\n【NG】長時間のセッションでメインコンテキストにすべての調査結果や生ログを蓄積させ、コンテキストを圧迫・劣化させること。",
+      "score": 92,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Claude Codeのセッション管理において、/btwコマンドによる非破壊的質問、HTMLレポートによる情報集約、サブエージェントやRemote Controlを活用したマルチエージェントオーケストレーションを組み合わせるべきである。",
+      "anti_pattern": "長時間のセッションでメインコンテキストにすべての調査結果や生ログを蓄積させ、コンテキストを圧迫・劣化させること。",
+      "specific_tags": [
+        "Claude Code",
+        "マルチエージェント",
+        "Remote Control",
+        "Claude Mods",
+        "プロンプトキャッシュ"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:04:11.514Z",
+      "markdown_path": "data/notebooklm_sources/1930091857_Claude Codeで最近使っているTips【2026_11】.md"
+    },
+    {
+      "id": "1930091435",
+      "url": "https://qiita.com/N-Kyo/items/bf4a3a2185db2d28eee5",
+      "title": "実際に試したClaude便利術20選 まとめ - Qiita",
+      "excerpt": "実際に試したClaude便利術20選 まとめ",
+      "summary": "【結論】CLAUDE.mdは前提のお願いに留め、危険な操作や厳格なルールはpermissionsやPreToolUse Hookで二重に強制すべきである。\n【NG】terraform applyやdestroyなどの破壊的コマンドのブロックを、強制力のないCLAUDE.mdの指示だけに頼ること。",
+      "score": 92,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "CLAUDE.mdは前提のお願いに留め、危険な操作や厳格なルールはpermissionsやPreToolUse Hookで二重に強制すべきである。",
+      "anti_pattern": "terraform applyやdestroyなどの破壊的コマンドのブロックを、強制力のないCLAUDE.mdの指示だけに頼ること。",
+      "specific_tags": [
+        "Claude Code",
+        "CLAUDE.md",
+        "permissions",
+        "Hooks",
+        "Terraform"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "セキュリティ・品質",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:04:31.276Z",
+      "markdown_path": "data/notebooklm_sources/1930091435_実際に試したClaude便利術20選 まとめ - Qiita.md"
+    },
+    {
+      "id": "1930091412",
+      "url": "https://qiita.com/saitoko/items/cfe7201e8cc0676180bb",
+      "title": "コードが読めなくても、Claude Code の出力が正しいか確かめられる——動かす・開く・分ける・基準を持つ、4つの確認方法 - Qiita",
+      "excerpt": "コードが読めなくても、Claude Code の出力が正しいか確かめられる——動かす・開く・分ける・基準を持つ、4つの確認方法",
+      "summary": "【結論】コードが読めなくても、「動かす」「実物を開く」「役を分ける」「人が基準を持つ」の4つの確認手順を組み込むことで、AI出力の正確性を担保できる。\n【NG】AIの「できました」という返答や自己評価をそのまま信用し、実物の確認や別コンテキストでの検証を行わないこと。",
+      "score": 82,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "コードが読めなくても、「動かす」「実物を開く」「役を分ける」「人が基準を持つ」の4つの確認手順を組み込むことで、AI出力の正確性を担保できる。",
+      "anti_pattern": "AIの「できました」という返答や自己評価をそのまま信用し、実物の確認や別コンテキストでの検証を行わないこと。",
+      "specific_tags": [
+        "Claude Code",
+        "AIチーム",
+        "非エンジニア",
+        "品質管理",
+        "検証手法"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "ナレッジ・情報整理",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:04:49.186Z",
+      "markdown_path": "data/notebooklm_sources/1930091412_コードが読めなくても、Claude Code の出力が正しいか確かめられる——動かす・開く・分ける・基準を持つ、4つの確認方法 - Qiita.md"
+    },
+    {
+      "id": "1930091393",
+      "url": "https://qiita.com/oosawak@github/items/a93703112834983bc1f1",
+      "title": "AIが書いたコードは使って確かめる ― 舞台アプリ開発のレビュー記録 - Qiita",
+      "excerpt": "AIが書いたコードは使って確かめる ― 舞台アプリ開発のレビュー記録",
+      "summary": "【結論】AI生成コードのレビューはコードの行単位の検査ではなく、実物を用いた「体験の確認」と「方法論の妥当性評価」を中心に行うべきである。\n【NG】「動いた」という表面上の報告だけを信じ、どの経路や仕組みで動作したかの確認を怠ること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "AI生成コードのレビューはコードの行単位の検査ではなく、実物を用いた「体験の確認」と「方法論の妥当性評価」を中心に行うべきである。",
+      "anti_pattern": "「動いた」という表面上の報告だけを信じ、どの経路や仕組みで動作したかの確認を怠ること。",
+      "specific_tags": [
+        "Claude Code",
+        "AIレビュー",
+        "個人開発",
+        "アプリ開発",
+        "UX検証"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "個人開発・マネタイズ",
+        "マインドセット・戦略",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:06:03.841Z",
+      "markdown_path": "data/notebooklm_sources/1930091393_AIが書いたコードは使って確かめる ― 舞台アプリ開発のレビュー記録 - Qiita.md"
+    },
+    {
+      "id": "1930091370",
+      "url": "https://qiita.com/BaspisKawaE/items/933b883e4585ebd59299",
+      "title": "あなたのAIはまだ、「ものの調べ方」を知らない。──調査スキル「imozuru」を作ってバズった話 - Qiita",
+      "excerpt": "あなたのAIはまだ、「ものの調べ方」を知らない。──調査スキル「imozuru」を作ってバズった話",
+      "summary": "【結論】AIの調査結果が物足りないときはデフォルトの検索手順を疑い、情報探索モデル（Batesのberrypicking等）を組み込んだカスタムスキルと機械的な原文照合を導入すべきである。\n【NG】「AIだからこんなもの」と諦めたり、AIに要約文だけで回答させたりして、一次情報の検証や探索プロセスの見直しを行わないこと。",
+      "score": 90,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "AIの調査結果が物足りないときはデフォルトの検索手順を疑い、情報探索モデル（Batesのberrypicking等）を組み込んだカスタムスキルと機械的な原文照合を導入すべきである。",
+      "anti_pattern": "「AIだからこんなもの」と諦めたり、AIに要約文だけで回答させたりして、一次情報の検証や探索プロセスの見直しを行わないこと。",
+      "specific_tags": [
+        "Claude Code",
+        "情報探索",
+        "スキル設計",
+        "Python",
+        "なぜなぜ分析"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "MCP・外部連携",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:06:22.275Z",
+      "markdown_path": "data/notebooklm_sources/1930091370_あなたのAIはまだ、「ものの調べ方」を知らない。──調査スキル「imozuru」を作ってバズった話 - Qiita.md"
+    },
+    {
+      "id": "1930091320",
+      "url": "https://qiita.com/inoyu-qiita/items/4fc91ba7f67d6763960e",
+      "title": "Xで話題の、原文を芋づる式にたどるスキル「imozuru」でドメイン知識を仕入れて、普通のAI検索と比べてみた - Qiita",
+      "excerpt": "Xで話題の、原文を芋づる式にたどるスキル「imozuru」でドメイン知識を仕入れて、普通のAI検索と比べてみた",
+      "summary": "【結論】知らない分野の調査時はAIに直接要約させず、専門用語・中心人物・原文（論文や公式資料）を芋づる式に収集してローカルに証跡（map.md/sources等）として残すべきである。\n【NG】検索上位の要約だけを鵜呑みにし、専門家の判断基準や一次情報の根拠を確認せずに資料作成や実装を進めること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "知らない分野の調査時はAIに直接要約させず、専門用語・中心人物・原文（論文や公式資料）を芋づる式に収集してローカルに証跡（map.md/sources等）として残すべきである。",
+      "anti_pattern": "検索上位の要約だけを鵜呑みにし、専門家の判断基準や一次情報の根拠を確認せずに資料作成や実装を進めること。",
+      "specific_tags": [
+        "imozuru",
+        "Claude Code",
+        "ドメイン知識",
+        "情報収集",
+        "Agent Skills"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AIエージェント",
+        "自動化パイプライン",
+        "ナレッジ・情報整理"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:06:40.364Z",
+      "markdown_path": "data/notebooklm_sources/1930091320_Xで話題の、原文を芋づる式にたどるスキル「imozuru」でドメイン知識を仕入れて、普通のAI検索と比べてみた - Qiita.md"
+    },
+    {
+      "id": "1930091015",
+      "url": "https://qiita.com/7mpy/items/5710fef43ba0e59204c6",
+      "title": "Fable 5.2でGTA 6 Osaka Cityを作ってみた - Qiita",
+      "excerpt": "Fable 5.2でGTA 6 Osaka Cityを作ってみた",
+      "summary": "【結論】AIを活用して大規模なゲームを開発する際は、全体を一度に生成するのではなく、地図データ変換・衝突判定・AI制御などの機能単位に分割し、段階的に実装と検証を進めるべきである。\n【NG】初回の指示だけで全機能（都市生成・物理・AI・ミッション）を一括してAIにコードを書かせ、動作確認を怠るアプローチ。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Qiita",
+      "core_rule": "AIを活用して大規模なゲームを開発する際は、全体を一度に生成するのではなく、地図データ変換・衝突判定・AI制御などの機能単位に分割し、段階的に実装と検証を進めるべきである。",
+      "anti_pattern": "初回の指示だけで全機能（都市生成・物理・AI・ミッション）を一括してAIにコードを書かせ、動作確認を怠るアプローチ。",
+      "specific_tags": [
+        "TypeScript",
+        "Three.js",
+        "OpenStreetMap",
+        "空間ハッシュ",
+        "AIエージェント"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "プログラミング・インフラ",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-16T05:06:58.602Z",
+      "markdown_path": "data/notebooklm_sources/1930091015_Fable 5.2でGTA 6 Osaka Cityを作ってみた - Qiita.md"
+    },
+    {
+      "id": "1819891141",
+      "url": "https://note.com/genel/n/n9cdf77d1d3db?magazine_key=m03efbb766a9a",
+      "title": "AI動画を「それっぽい映像」から「CM」へ。3つの演出作り方解説｜GENEL ｜ AIを用いた動画制作解説",
+      "excerpt": "こんにちは！GENELです。  最近のAIの進化で、結構誰でもAIでCM作ったり、アニメ作ったりできる時代になってきましたよね👀  例えばこんなAICM↓   話題の「AIを使ったCM」の年表と作り方  リポビタンDが年始から話題でしたよね👀 簡単に話題になったCMをまとめました （無数にあるので抜粋です💡）  2023年 ・伊藤園「お〜いお茶 カテキン緑茶」 ・サテライトオフィス「企業のAI活用支援」  2024年 ・カネボウ「KATE ポッピングシルエットシャドウ」… pic.twitter.com/wXFItF6K7Q — GENEL | AI動画制作の今を知るなら (@gene",
+      "summary": "【結論】AI動画制作で「それっぽい映像」から「CM品質」に引き上げるためには、同一構図の画像生成（アニメと実写など）を用意し、Vidu Q3等のキーフレーム機能で開始・回転・光のエフェクト・変身のタイミングまでテキストで詳細に指示すべきである。\n【NG】アニメから実写への変身指示を「アニメから実写に変わって」のように抽象的に記述し、AIの自動解釈に任せて意図しない変身結果を招くこと。",
+      "score": 82,
+      "domain": "video-pipeline",
+      "source": "note",
+      "core_rule": "AI動画制作で「それっぽい映像」から「CM品質」に引き上げるためには、同一構図の画像生成（アニメと実写など）を用意し、Vidu Q3等のキーフレーム機能で開始・回転・光のエフェクト・変身のタイミングまでテキストで詳細に指示すべきである。",
+      "anti_pattern": "アニメから実写への変身指示を「アニメから実写に変わって」のように抽象的に記述し、AIの自動解釈に任せて意図しない変身結果を招くこと。",
+      "specific_tags": [
+        "Vidu Q3",
+        "Nano Banana Pro",
+        "キーフレーム",
+        "動画制作",
+        "CM演出"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "動画生成AI",
+        "ショート動画・YouTube"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-21T04:41:57.091Z",
+      "markdown_path": "data/notebooklm_sources/1819891141_AI動画を「それっぽい映像」から「CM」へ。3つの演出作り方解説｜GENEL ｜ AIを用いた動画制作解説.md"
+    },
+    {
+      "id": "1939698809",
+      "url": "https://note.com/uchita_success/n/n753d9df5c28f",
+      "title": "AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜うちた",
+      "excerpt": "「いい感じに」「映画のような」と頼むと、AIの答えは安定しない。そもそも理想も浮かんでこない。そこで、明確に伝えるための624の見本集と、選ぶのを助ける「名前の相棒」プロンプトを作りました。   例えばカメラワークでも、名前はこれだけある  「映画みたいに撮って」と頼むと、カメラはとりあえず動きます。でも、どう動くかはAI次第です。名前で頼むと、狙った動きに近づきます。「ドリーイン」ならカメラごと近づき、「オービット」なら被写体の周りを回ります。    カメラワークだけの話ではありません。資料のグラフにも、アプリの動きにも、写真の光にも、名前があります。   AIの答えの質を上げるのは",
+      "summary": "【結論】AIに対して「いい感じに」等の曖昧な表現を使わず、プロが言語化した固有の名称（カメラワークやUI部品名など）を共通言語としてプロンプトに指定することで出力品質を最大化するべきである。\n【NG】「映画のように」「エモい写真にして」など、AIの解釈に依存する曖昧な修飾語だけで指示を出してガチャ感覚で生成を繰り返すこと。",
+      "score": 92,
+      "domain": "other",
+      "source": "note",
+      "core_rule": "AIに対して「いい感じに」等の曖昧な表現を使わず、プロが言語化した固有の名称（カメラワークやUI部品名など）を共通言語としてプロンプトに指定することで出力品質を最大化するべきである。",
+      "anti_pattern": "「映画のように」「エモい写真にして」など、AIの解釈に依存する曖昧な修飾語だけで指示を出してガチャ感覚で生成を繰り返すこと。",
+      "specific_tags": [
+        "共通言語",
+        "プロンプト設計",
+        "メタプロンプティング",
+        "用語集"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "プロンプト・コンテキスト",
+        "生成AI・LLM",
+        "ナレッジ・情報整理"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-23T04:35:29.094Z",
+      "markdown_path": "data/notebooklm_sources/1939698809_AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜.md"
+    },
+    {
+      "id": "1942811813",
+      "url": "https://qiita.com/shuichi-takatsu/items/9aa2e5e14a3acd926d93",
+      "title": "AIでリバースエンジニアリング？「REA（Reverse Engineer Anything）」を調べてみた - Qiita",
+      "excerpt": "AIでリバースエンジニアリング？「REA（Reverse Engineer Anything）」を調べてみた",
+      "summary": "【結論】ソースコードのないアプリケーションの調査には、AIエージェントから解析機能を利用できるツール（REAなど）を活用し、結果の正確性は必ず動作と照合すべきである。\n【NG】AIが説明したリバースエンジニアリングの解析結果を裏付けなしに絶対的なものとして鵜呑みにすること。",
+      "score": 45,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "ソースコードのないアプリケーションの調査には、AIエージェントから解析機能を利用できるツール（REAなど）を活用し、結果の正確性は必ず動作と照合すべきである。",
+      "anti_pattern": "AIが説明したリバースエンジニアリングの解析結果を裏付けなしに絶対的なものとして鵜呑みにすること。",
+      "specific_tags": [
+        "REA",
+        "リバースエンジニアリング",
+        "MCPサーバー",
+        "AIコーディングエージェント"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "MCP・外部連携",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-26T05:50:52.590Z",
+      "markdown_path": "data/notebooklm_sources/1942811813_AIでリバースエンジニアリング？「REA（Reverse Engineer Anything）」を調べてみた - Qiita.md"
+    },
+    {
+      "id": "1942811804",
+      "url": "https://zenn.dev/flinters_blog/articles/3b377ce568d676",
+      "title": "AI にリバースエンジニアリングさせる REA を触って、持ち帰ったのは「証拠付きで進める」考え方でした",
+      "excerpt": "こんにちは。FLINTERSの河内です。",
+      "summary": "【結論】AIエージェントに調査や実装を行わせる際は、推測によるハルシネーションを防ぐため、観測された事実（証拠）と限界をセットで報告させる設計にすべきである。\n【NG】エージェントにソースコードのない不明な対象を質問し、推測やWebの一般情報で尤もらしい嘘（ハルシネーション）を埋めさせること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIエージェントに調査や実装を行わせる際は、推測によるハルシネーションを防ぐため、観測された事実（証拠）と限界をセットで報告させる設計にすべきである。",
+      "anti_pattern": "エージェントにソースコードのない不明な対象を質問し、推測やWebの一般情報で尤もらしい嘘（ハルシネーション）を埋めさせること。",
+      "specific_tags": [
+        "REA",
+        "リバースエンジニアリング",
+        "エージェント設計",
+        "コンテキスト管理",
+        "証拠ベース"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "MCP・外部連携",
+        "ナレッジ・情報整理",
+        "プロンプト・コンテキスト"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-26T05:51:13.249Z",
+      "markdown_path": "data/notebooklm_sources/1942811804_AI にリバースエンジニアリングさせる REA を触って、持ち帰ったのは「証拠付きで進める」考え方でした.md"
+    },
+    {
+      "id": "1946324184",
+      "url": "https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops",
+      "title": "Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ",
+      "excerpt": "Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで",
+      "summary": "【結論】マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。\n【NG】検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。",
+      "score": 92,
+      "domain": "other",
+      "source": "Google Cloud blog",
+      "core_rule": "マルチステップのエージェントシステムでは、独立した検証ゲートと最大1回の再試行ループ、およびAGENTS.mdとSKILL.mdによるコンテキスト分離を実装して成功率を維持すべきである。",
+      "anti_pattern": "検証機構のないフラットなシーケンシャルチェーンでエージェントを動作させ、無限ループや精度の指数関数的低下を招くこと。",
+      "specific_tags": [
+        "Google Antigravity",
+        "エージェントループ",
+        "検証ゲート",
+        "AGENTS.md",
+        "SKILL.md"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "自動化パイプライン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:01.207Z",
+      "markdown_path": "data/notebooklm_sources/1946324184_Google Antigravity で耐久性の高いエージェント システムを構築する方法_ 指示からループまで _ Google Cloud 公式ブログ.md"
+    },
+    {
+      "id": "1946324065",
+      "url": "https://zenn.dev/tm35/articles/ead959b46bfebb",
+      "title": "マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり",
+      "excerpt": "取りたい資格や学びたいことがあれば、あんまり世の中に有用な学習資料がなくっても AI でいい感じに自分専用学習アプリをつくれるのでマジでいい時代。",
+      "summary": "【結論】市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。\n【NG】紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "市販の教材が少ないマイナー領域の学習は、過去問をAIでテキスト化しCloudflare Workers等で自分専用の過去問演習Webアプリを自作することで効率化できる。",
+      "anti_pattern": "紙の過去問を持ち歩き、薄い解説のままスキマ時間を活かせない学習環境に固執すること。",
+      "specific_tags": [
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "PWA",
+        "Claude Code",
+        "個人開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "個人開発・マネタイズ",
+        "AI駆動開発",
+        "生成AI・LLM",
+        "プログラミング・インフラ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:18.929Z",
+      "markdown_path": "data/notebooklm_sources/1946324065_マイナー試験の学習教材がなければ、自分専用学習アプリをつくるのがあり.md"
+    },
+    {
+      "id": "1946324045",
+      "url": "https://zenn.dev/henteko/articles/ed8d1458246d7a",
+      "title": "マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった",
+      "excerpt": "こちらのCLIを使ってソフトウェアファクトリーを作った記事も書いたのでよければご覧ください。",
+      "summary": "【結論】形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。\n【NG】曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Zenn",
+      "core_rule": "形式手法（Lean 4）による証明と差分テストを組み合わせることでコアロジックの正確性を保証しつつ、表示加工などの周辺機能はユニットテストで分離すべきである。",
+      "anti_pattern": "曖昧な条件や未定義の目標が残ったまま、シナリオや仕様のモデル化を強行して検証ツールを破綻させること。",
+      "specific_tags": [
+        "Lean 4",
+        "Go",
+        "マーダーミステリー",
+        "形式手法",
+        "差分テスト"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プログラミング・インフラ",
+        "セキュリティ・品質"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-29T04:27:36.409Z",
+      "markdown_path": "data/notebooklm_sources/1946324045_マーダーミステリーのシナリオを形式手法で検証しようとしたら、バグと曖昧さが見つかった.md"
+    },
+    {
+      "id": "1947478614",
+      "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+      "title": "Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする",
+      "excerpt": "AI に仕事を任せると、確認が増える。「この文を送っていいですか」「この変更を取り込んでいいですか」。1 つずつは正しい確認でも、数が増えると全部を読むのがつらくなる。私の手元では、ある 3 作業日 (私が仕事をした日で 3 日) に AI からの確認が 180 回あり、答えられたのは 97 回だった。",
+      "summary": "【結論】AIエージェントの確認依頼には必ず「推奨案」を付与させ、後から結果で答え合わせを行うことで判断の偏りを修正し、承認疲れを防ぐべきである。\n【NG】AIからの大量の確認に対して中身を見ずに全承認するか、あるいは具体的な推奨案なしで単に可否だけを問わせること。",
+      "score": 92,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIエージェントの確認依頼には必ず「推奨案」を付与させ、後から結果で答え合わせを行うことで判断の偏りを修正し、承認疲れを防ぐべきである。",
+      "anti_pattern": "AIからの大量の確認に対して中身を見ずに全承認するか、あるいは具体的な推奨案なしで単に可否だけを問わせること。",
+      "specific_tags": [
+        "Claude Code",
+        "承認疲れ",
+        "プロンプト設計",
+        "サブエージェント",
+        "自動化"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "プロンプト・コンテキスト",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-11-30T04:57:25.720Z",
+      "markdown_path": "data/notebooklm_sources/1947478614_Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする.md"
+    },
+    {
+      "id": "1951725331",
+      "url": "https://zenn.dev/chot/articles/agui-between-agent-and-ui",
+      "title": "エージェントと画面の間に AG-UI を推す理由",
+      "excerpt": "AI エージェントを画面につなぐと、エージェントを動かす実行基盤（ランタイム）と画面の間で「何を、どの形で送るか」を決めることになります。回答の本文、ツールの呼び出し、承認待ち、実行の終了といった情報です。この通信の形式を定めた公開仕様が AG-UI です。",
+      "summary": "【結論】AIエージェントと画面間の通信仕様には特定のライブラリ依存の形式ではなく、オープンな共通規格であるAG-UIを採用し、イベント形式の差異はランタイム側で吸収すべきである。\n【NG】複数の異なるランタイムやフレームワークのイベント形式に合わせて、ブラウザ（画面）側で個別のメッセージ変換・パーサ処理を実装すること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIエージェントと画面間の通信仕様には特定のライブラリ依存の形式ではなく、オープンな共通規格であるAG-UIを採用し、イベント形式の差異はランタイム側で吸収すべきである。",
+      "anti_pattern": "複数の異なるランタイムやフレームワークのイベント形式に合わせて、ブラウザ（画面）側で個別のメッセージ変換・パーサ処理を実装すること。",
+      "specific_tags": [
+        "AG-UI",
+        "TanStack AI",
+        "CopilotKit",
+        "AgentCore",
+        "ストリーム通信"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "MCP・外部連携",
+        "プログラミング・インフラ",
+        "UI・デザイン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-01T12:51:17.119Z",
+      "markdown_path": "data/notebooklm_sources/1951725331_エージェントと画面の間に AG-UI を推す理由.md"
+    },
+    {
+      "id": "1951675881",
+      "url": "https://qiita.com/sunfish-shogi/items/964e139ef3bfd8f738d4",
+      "title": "将棋の棋譜や局面のフォーマット - Qiita",
+      "excerpt": "将棋の棋譜や局面のフォーマット",
+      "summary": "【結論】将棋ソフト開発において、棋譜や局面のフォーマット（KIF、CSA、SFENなど）を選択する際は、人間への読みやすさか、機械学習・検索などの処理効率（バイナリ化）かを目的別に見極めるべきである。\n【NG】仕様が十分にドキュメント化されていない各種棋譜フォーマットの厳密な全仕様を前提にしてパーサーを自作し、フォーマットの方言や文字コードの差異で破綻すること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "将棋ソフト開発において、棋譜や局面のフォーマット（KIF、CSA、SFENなど）を選択する際は、人間への読みやすさか、機械学習・検索などの処理効率（バイナリ化）かを目的別に見極めるべきである。",
+      "anti_pattern": "仕様が十分にドキュメント化されていない各種棋譜フォーマットの厳密な全仕様を前提にしてパーサーを自作し、フォーマットの方言や文字コードの差異で破綻すること。",
+      "specific_tags": [
+        "将棋",
+        "KIF",
+        "CSA",
+        "SFEN",
+        "データフォーマット"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "プログラミング・インフラ",
+        "ナレッジ・情報整理",
+        "個人開発・マネタイズ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-01T12:51:35.397Z",
+      "markdown_path": "data/notebooklm_sources/1951675881_将棋の棋譜や局面のフォーマット - Qiita.md"
+    },
+    {
+      "id": "1951675849",
+      "url": "https://note.com/felicidadhrym/n/n985dc62094cc",
+      "title": "【将棋】棋譜解説動画を自動作成するツールをつくってみた話｜フェリシダ平山",
+      "excerpt": "注意書き  まず本記事は将棋エンジンを作成したわけではなく、局面の評価自体には「水匠」を使用させていただいています。  はじめに  こんにちは。みなさんいかがお過ごしでしょうか。 今回は、棋譜解説動画を自動作成するツールをつくってみた話について書こうと思います。 何で作ろうと思ったかですが、大昔に通っていた将棋道場の先生に「対局した後は検討を行うことはとても大切」と教えていただきました。そして自分的にもそれで強くなってきたので大切だと思っております。 がしかし、将棋ウォーズで対局した後は気になる局面があった対局以外は面倒くさい気持ちが勝ってしまい、全く検討していませんでした。 なので勝",
+      "summary": "【結論】KIF形式の棋譜ファイルをPythonで読み込み、USIプロトコルと将棋エンジン、ローカルLLM、VOICEVOXを連携させて解説動画をフル自動生成するパイプラインを構築すべきである。\n【NG】すべての対局検討を手動で行おうとして面倒くさがり、結局復習を怠ってしまうこと。",
+      "score": 65,
+      "domain": "video-pipeline",
+      "source": "note",
+      "core_rule": "KIF形式の棋譜ファイルをPythonで読み込み、USIプロトコルと将棋エンジン、ローカルLLM、VOICEVOXを連携させて解説動画をフル自動生成するパイプラインを構築すべきである。",
+      "anti_pattern": "すべての対局検討を手動で行おうとして面倒くさがり、結局復習を怠ってしまうこと。",
+      "specific_tags": [
+        "Python",
+        "Ollama",
+        "VOICEVOX",
+        "moviepy",
+        "cshogi"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "自動化パイプライン",
+        "生成AI・LLM",
+        "個人開発・マネタイズ",
+        "プログラミング・インフラ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-01T12:51:53.059Z",
+      "markdown_path": "data/notebooklm_sources/1951675849_【将棋】棋譜解説動画を自動作成するツールをつくってみた話｜フェリシダ平山.md"
+    },
+    {
+      "id": "1951675831",
+      "url": "https://note.com/agility40/n/nf0f40ceecda3",
+      "title": "将棋実況動画の作り方①全体的な流れ｜Agil",
+      "excerpt": "こんにちは。 今回は動画制作のお話です。  私の将棋実況動画の作成方法を紹介していきたいと思います。 どなたかの役に立てば幸いです。  将棋ウォーズや将棋倶楽部24などの対局を実況する動画はニコニコ動画やYoutubeに多々投稿されていますが、色々なパターンがあります。  例えば、 ・対局中の画面をそのまま録画 or 対局済みの棋譜再生画面を録画 ・カット編集有り or 無し ・実況音声が生声 or 合成音声 or 無し ・字幕有り or 無し ・淫夢要素有り or 無し  私の作ってる動画はこんな感じで、上の分類でいうと、 棋譜再生、カット編集無し、合成音声の実況、字幕有りとなります",
+      "summary": "【結論】将棋実況動画を作成する際は、ShogiGUIでの局後検討、棋譜読みちゃんによる再生録画、ゆっくりムービーメーカーでの音声・字幕付与、AVIUtlでの演出追加という一連のツールチェーンに沿って段階的に制作すべきである。\n【NG】動画の全体像やどの局面で継ぎ盤を使った解説を入れるかの構想を練らずに、いきなり録画や編集を始めること。",
+      "score": 45,
+      "domain": "youtube-script",
+      "source": "note",
+      "core_rule": "将棋実況動画を作成する際は、ShogiGUIでの局後検討、棋譜読みちゃんによる再生録画、ゆっくりムービーメーカーでの音声・字幕付与、AVIUtlでの演出追加という一連のツールチェーンに沿って段階的に制作すべきである。",
+      "anti_pattern": "動画の全体像やどの局面で継ぎ盤を使った解説を入れるかの構想を練らずに、いきなり録画や編集を始めること。",
+      "specific_tags": [
+        "将棋実況",
+        "動画編集",
+        "ShogiGUI",
+        "ゆっくりムービーメーカー",
+        "AVIUtl"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ショート動画・YouTube",
+        "ナレッジ・情報整理",
+        "動画生成AI",
+        "UI・デザイン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-01T12:52:10.553Z",
+      "markdown_path": "data/notebooklm_sources/1951675831_将棋実況動画の作り方①全体的な流れ｜Agil.md"
+    },
+    {
+      "id": "1953816056",
+      "url": "https://zenn.dev/happy_elements/articles/ba33693ccc1228",
+      "title": "【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した",
+      "excerpt": "Claude Code が作業する様子を見ていると、目的のファイルにたどり着くまでに結構時間を使っているように感じました。",
+      "summary": "【結論】Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。\n【NG】設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。",
+      "score": 92,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Claude Codeの検索時間とAPIコストを削減するため、日本語の機能名とファイルパスを紐付けた「キーワード→ファイルパスマップ」を.claude/rules/に配置すべきである。",
+      "anti_pattern": "設計書で使われる日本語の機能名とコードの英単語が一致しない機能に対して、誤ったファイルパスのマップを登録し放置すること。",
+      "specific_tags": [
+        "Claude Code",
+        "コンテキスト最適化",
+        "キーワードパスマップ",
+        "開発生産性"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "ナレッジ・情報整理"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:42:46.956Z",
+      "markdown_path": "data/notebooklm_sources/1953816056_【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した.md"
+    },
+    {
+      "id": "1953815987",
+      "url": "https://zenn.dev/motowo/articles/notebooklm-mcp-claude-code",
+      "title": "NotebookLM を Claude Code で使う：公式 MCP でメモを入れ、原本は Git に残す",
+      "excerpt": "",
+      "summary": "【結論】ナレッジ管理においてNotebookLMは検索・探索用の「写し」として活用し、原文の書式・コード・表を担保するために原本は必ずGitに保持すべきである。\n【NG】NotebookLMや生成AIストレージを原本の置き場として信頼し、後からMarkdownの書式やコードブロックが復元できなくなること。",
+      "score": 90,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "ナレッジ管理においてNotebookLMは検索・探索用の「写し」として活用し、原文の書式・コード・表を担保するために原本は必ずGitに保持すべきである。",
+      "anti_pattern": "NotebookLMや生成AIストレージを原本の置き場として信頼し、後からMarkdownの書式やコードブロックが復元できなくなること。",
+      "specific_tags": [
+        "NotebookLM",
+        "Claude Code",
+        "MCP",
+        "Git",
+        "ナレッジ管理"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ClaudeCode",
+        "AIエージェント",
+        "MCP・外部連携",
+        "マーケティング・SNS"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:43:07.949Z",
+      "markdown_path": "data/notebooklm_sources/1953815987_NotebookLM を Claude Code で使う：公式 MCP でメモを入れ、原本は Git に残す.md"
+    },
+    {
+      "id": "1953815962",
+      "url": "https://gamemakers.jp/article/2026_12_02_152567/",
+      "title": "オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】｜ゲームメーカーズ",
+      "excerpt": "インディーゲームの開発者向けカンファレンス「Indie Developers Conference 2026（IDC 2026）」が、2026年11月28日（土）に東京・銀座の「esports 銀座 studio」で開催されました。\r\n\r\nゲームクリエイターのαPop氏が登壇した「オリジナリティの高いゲーム企画の作り方」と題した講演では、インディーゲームならではの独自のアイデアを作品の魅力に、そして唯一無二の体験へと導いていく企画手法が解説されました。本稿ではその模様をレポートします。",
+      "summary": "【結論】オリジナリティとは100%の新規性ではなく、テーマと尖ったシステムを掛け合わせ、モックの検証で浮上する複数の不満点を少数の仕様で一括解決することによって生み出される代わりの効かない体験である。\n【NG】無理やりインパクトのある強いワードや奇抜な設定を組み合わせるだけの「出オチ」的アプローチで企画を尖らせようとすること。",
+      "score": 82,
+      "domain": "game-design",
+      "source": "ゲームメーカーズ",
+      "core_rule": "オリジナリティとは100%の新規性ではなく、テーマと尖ったシステムを掛け合わせ、モックの検証で浮上する複数の不満点を少数の仕様で一括解決することによって生み出される代わりの効かない体験である。",
+      "anti_pattern": "無理やりインパクトのある強いワードや奇抜な設定を組み合わせるだけの「出オチ」的アプローチで企画を尖らせようとすること。",
+      "specific_tags": [
+        "インディーゲーム",
+        "オリジナリティ",
+        "ゲーム企画",
+        "Million Depth",
+        "モック開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "マインドセット・戦略"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:43:29.196Z",
+      "markdown_path": "data/notebooklm_sources/1953815962_オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】｜ゲームメ.md"
+    },
+    {
+      "id": "1953815921",
+      "url": "https://zenn.dev/marvelousu/articles/skills-over-mcp-practice",
+      "title": "Skills over MCP で作業手順をスキル化し、共通の AGENTS.md を約1/3にした",
+      "excerpt": "Codex や Claude Code などで使う共通の AGENTS.md が長くなり、自宅でコードを直すときにもクラウド環境への同期手順まで読ませていました。作業ごとの手順をスキルに移して、必要なときに読む形にしました。使うエージェントが変わっても同じスキルを読めるように、MCP サーバーも作ってみました。",
+      "summary": "【結論】長大なAGENTS.mdをスリム化するため、作業手順をSKILL.mdとして切り出しMCPサーバー経由でオンデマンドに取得させるべきである。\n【NG】あらゆる作業手順やクラウド環境の同期ルールをすべて共通のAGENTS.mdに直接書き込んで肥大化させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "長大なAGENTS.mdをスリム化するため、作業手順をSKILL.mdとして切り出しMCPサーバー経由でオンデマンドに取得させるべきである。",
+      "anti_pattern": "あらゆる作業手順やクラウド環境の同期ルールをすべて共通のAGENTS.mdに直接書き込んで肥大化させること。",
+      "specific_tags": [
+        "MCP",
+        "FastMCP",
+        "SKILL.md",
+        "Claude Code",
+        "Python"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "MCP・外部連携",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-03T22:45:11.015Z",
+      "markdown_path": "data/notebooklm_sources/1953815921_Skills over MCP で作業手順をスキル化し、共通の AGENTS.md を約1_3にした.md"
     }
   ]
 }
