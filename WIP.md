@@ -350,3 +350,10 @@
 - 残り: push はオーナー操作（loc_* も公開される）。settings.json / settings.local.json は未コミットのまま。
 
 - 追記: オーナーが push 実施（13689bb..f59c745）。これより上の「未push」「push 判断待ち」は解消。本番ページの表示は未確認。
+
+## 2026-12-05 ゲーム開発ツール20選の KB 登録（Claude Code）
+- 変更: 記事 2026120501 を追加（bookmarks.json・notebooklm_sources・ダッシュボード再生成、計807件）。score 85 は手動設定。隔離 20261205-194821-local-pasted（NO_FLAGS）。vault 承認・MCP 導入はしていない。
+- 確認: search_kb で主要名がヒット、test_search_kb_baseline 12/0。紹介内容は未検証。
+- 戻し方: コミット前なら該当 md と bookmarks.json の該当要素を削除し generate_dashboard.js を再実行。
+- 追記: オーナー指示でコミット。戻し方は `git revert <hash>`。
+- 次回: push はオーナー指示後。push 前に fetch して自動同期分を merge（12-04 と同じ手順）。作業用の data/backups/register_20261205.js と paste_gamedev_20261205.md は gitignore 配下に残置。

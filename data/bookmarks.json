@@ -1,6 +1,52 @@
 {
-  "updated_at": "2026-12-03T22:45:11.015Z",
+  "updated_at": "2026-12-05T10:48:42.997Z",
   "articles": [
+    {
+      "id": "2026120501",
+      "url": "local://quarantine/20261205-194821-local-pasted",
+      "title": "ゲーム開発向けツール・リポジトリ 20選（用途別の使い分け）",
+      "excerpt": "ゲーム開発向けツール・リポジトリ 20選（用途別の使い分け）",
+      "summary": "【結論】ゲーム制作では工程（企画・エンジン・MCP連携・3D/VFX/音楽素材・自動プレイテスト）ごとに候補ツールを選び、外部スキルは隔離検品を通してから使う。\n【NG】紹介文のスター数や検証済みという主張を確認せずに信じ、外部スキルやMCPを直接インストールすること。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Local Stock",
+      "core_rule": "ゲーム制作では工程（企画・エンジン・MCP連携・3D/VFX/音楽素材・自動プレイテスト）ごとに候補ツールを選び、外部スキルは隔離検品を通してから使う。",
+      "anti_pattern": "紹介文のスター数や検証済みという主張を確認せずに信じ、外部スキルやMCPを直接インストールすること。",
+      "specific_tags": [
+        "Claude-Code-Game-Studios",
+        "awesome-gamedev-agent-skills",
+        "Godogen",
+        "OhMyGame",
+        "threejs-game-skills",
+        "dsh-game-studio",
+        "MCP for Blender",
+        "Unity MCP",
+        "Godot AI",
+        "Unreal Engine Skills",
+        "Godot",
+        "Three.js",
+        "Phaser",
+        "Rapier",
+        "TRELLIS.2",
+        "blender-skills",
+        "pixelfx",
+        "ACE-Step",
+        "Playwright",
+        "Universal Modder"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "ClaudeCode",
+        "AIエージェント",
+        "MCP・外部連携"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-05T10:48:42.996Z",
+      "markdown_path": "data/notebooklm_sources/2026120501_ゲーム開発向けツール・リポジトリ 20選（用途別の使い分け）.md"
+    },
     {
       "id": "1702129693",
       "url": "https://zenn.dev/linkedge/articles/27c38cdd9bedc6",

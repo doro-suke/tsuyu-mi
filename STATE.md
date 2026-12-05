@@ -1,13 +1,13 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
-
-最終更新: 2026-12-04 / 更新者: Claude Code
+最終更新: 2026-12-05 / 更新者: Claude Code
 
 ## 概要
-- Raindrop.io ブックマーク＋ローカルメディア（計 **806件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
+- Raindrop.io ブックマーク＋ローカルメディア（計 **807件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
 - 他プロジェクト横断ナレッジ基盤 **`vesper-kb`**（`scripts/search_kb.js`）と専属司書 **`vesper-librarian`** が稼働中。
-- 構造化Markdown移行: Web記事 47件 + ローカルメディア 19件（計 **66 / 806件**、原本は `data/backups/notebooklm_sources_raw/`）。
+- 構造化Markdown移行: Web記事 47件 + ローカルメディア 19件（計 **67 / 807件**、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近の主な変更
+- 2026-12-05: ゲーム開発ツール20選を KB 記事 2026120501 として登録（コミット済み・未push。詳細は WIP.md 末尾）
 - 2026-12-02: ローカルメディア取り込みパイプライン（`ingest_local_media.js`）追加＋`Photos-1-001` 19件取り込み（コードは 910ca46、データも反映済み・push 済み）
 - 2026-11-29: ゲーム開発系スキル取り込み。game-feel と godot-signals-groups を vault 承認（コードは d7d8cbb）
 - 2026-11-24: 一括承認CLI `skill_approve_batch.js` 追加、reanimate を vault 承認
