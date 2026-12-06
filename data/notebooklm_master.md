@@ -1,5 +1,5 @@
 # Vesper - NotebookLM Master Source
-最終更新日: 2026/12/5 5:03:04
+最終更新日: 2026/12/6 4:44:42
 対象記事数: 50 件 (未読かつHigh優先度)
 
 ---
@@ -43,7 +43,46 @@ tools: Read, Write, Bash, Grep, Glob
 
 ---
 
-## 2. AI エージェントがデスクトップアプリを操作する CLI「agent-desktop」実践解説
+## 2. [Claude Code × Remotion で動画字幕を自動化する【環境構築から書き出しまで】](https://zenn.dev/sarap422/articles/f7859f65f2939d)
+- **優先度**: High
+- **スコア**: 95
+- **解析日時**: 2026/12/6
+- **AI要約**:
+  【結論】RemotionとClaude Codeを連携し、content.tsでテキストとタイムスタンプを一元管理してProRes 4444で透過字幕動画を書き出すことで、動画字幕制作フローを完全に自動化できる。
+  【NG】動画ファイルのパス指定時にstaticFile()を使わず、http://localhost:3000/... のようなハードコードを使用すること。
+- **タグ**: #動画生成AI, #自動化パイプライン, #AI駆動開発, #ClaudeCode
+
+### 本文
+## 1. 解決する課題（Problem）
+- 動画への字幕付けやテロップの配置・位置合わせなどの繰り返し作業に膨大な時間がかかるボトルネックを解決する。
+
+## 2. 実践ルール・判断基準（Actionable Rules）
+- **IF** 透過情報（アルファチャンネル）を維持したオーバーレイ動画を出力する場合 **THEN** `--image-format=png --pixel-format=yuva444p10le --codec=prores --prores-profile=4444 --muted` の4オプションをすべて指定してレンダリングする。
+- **IF** 字幕の修正・追加を行う場合 **THEN** コンポーネント側ではなく `content.ts` 内の `CAPTIONS` 配列を書き換えてから再レンダリングする。
+- **IF** ローカルの動画アセットをRemotion上でプレビューする場合 **THEN** `public/video/` に配置し、必ず `staticFile()` 関数を経由して参照する。
+
+## 3. 避けるべきアンチパターン（Anti-Patterns）
+- テロップの修正ごとに動画編集ソフト側で手動のタイムライン調整や個別テキストの作成を行うこと。
+- Remotionでの書き出し時にアルファチャンネル関連のオプション（`--pixel-format=yuva444p10le`等）を省略して透明背景が崩れること。
+
+## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
+```bash
+npm run render:caption
+```
+```typescript
+export const CAPTIONS: Caption[] = [
+  {
+    id: 1,
+    start: "00:05",
+    end: "00:15",
+    caption: "管理画面から設定を開きます",
+  },
+];
+```
+
+---
+
+## 3. AI エージェントがデスクトップアプリを操作する CLI「agent-desktop」実践解説
 - **優先度**: High
 - **スコア**: 93
 - **解析日時**: 2026/11/23
@@ -432,7 +471,7 @@ Claude Code は原因を「`total` を別の `@State` で持っていて、追�
 
 ---
 
-## 3. [n8nで「三権分立AIエージェント」を構築したら、寝ている間にバグのないコードが勝手に完成した話 #LLM - Qiita](https://qiita.com/YushiYamamoto/items/9a53b6f957f809089881)
+## 4. [n8nで「三権分立AIエージェント」を構築したら、寝ている間にバグのないコードが勝手に完成した話 #LLM - Qiita](https://qiita.com/YushiYamamoto/items/9a53b6f957f809089881)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -482,7 +521,7 @@ return [{
 
 ---
 
-## 4. [Claude Code を Level 5 まで育てたら、開発が「指示と確認だけ」になった — 実ファイル構成で解説 #個人開発 - Qiita](https://qiita.com/teppei19980914/items/8da88b33ffa8cf88dfa2)
+## 5. [Claude Code を Level 5 まで育てたら、開発が「指示と確認だけ」になった — 実ファイル構成で解説 #個人開発 - Qiita](https://qiita.com/teppei19980914/items/8da88b33ffa8cf88dfa2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -533,7 +572,7 @@ return [{
 
 ---
 
-## 5. [Claude Codeの「サブエージェント」完全ガイド——AIに仕事を分担させる公式テクニック｜小畑タカユキ│3ヶ月でAIエージェントを実装する人](https://note.com/no_ai_no_life/n/ndccab63ad022)
+## 6. [Claude Codeの「サブエージェント」完全ガイド——AIに仕事を分担させる公式テクニック｜小畑タカユキ│3ヶ月でAIエージェントを実装する人](https://note.com/no_ai_no_life/n/ndccab63ad022)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -570,7 +609,7 @@ tools: Read, Grep, Glob
 
 ---
 
-## 6. [Anthropic公式「skill-creator」完全活用ガイド — SKILL.md設計・eval最適化・チーム運用・トラブルシューティングまで全部入り #Anthropic - Qiita](https://qiita.com/TaichiEndoh/items/8b8ed06bb76a80bb34c2)
+## 7. [Anthropic公式「skill-creator」完全活用ガイド — SKILL.md設計・eval最適化・チーム運用・トラブルシューティングまで全部入り #Anthropic - Qiita](https://qiita.com/TaichiEndoh/items/8b8ed06bb76a80bb34c2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -621,7 +660,7 @@ python scripts/run_loop.py \
 
 ---
 
-## 7. [【完全版】Claude Code運用40選｜KAWAI](https://note.com/kawaidesign/n/nce2f82c62f1f)
+## 8. [【完全版】Claude Code運用40選｜KAWAI](https://note.com/kawaidesign/n/nce2f82c62f1f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -656,7 +695,7 @@ claude -p "対象のログを解析して異常箇所を抽出してください
 
 ---
 
-## 8. [DESIGN.mdは「どんなサイトもスキャンして再構築できる」のか — advanced-design-mdによる既存3手段の検証と再設計](https://zenn.dev/marycache/articles/03011f881e36f7)
+## 9. [DESIGN.mdは「どんなサイトもスキャンして再構築できる」のか — advanced-design-mdによる既存3手段の検証と再設計](https://zenn.dev/marycache/articles/03011f881e36f7)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -691,7 +730,7 @@ claude -p "対象のログを解析して異常箇所を抽出してください
 
 ---
 
-## 9. [Opus4.7の登場により、Claude Codeの開発者と公式が「これはもうやめろ」と言い始めた6つのこと - Qiita](https://qiita.com/ot12/items/06420caf41a34a910c53)
+## 10. [Opus4.7の登場により、Claude Codeの開発者と公式が「これはもうやめろ」と言い始めた6つのこと - Qiita](https://qiita.com/ot12/items/06420caf41a34a910c53)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -739,7 +778,7 @@ Acceptance criteria: <完了の判定基準>
 
 ---
 
-## 10. [Claude Code でスマホアプリ個人開発を加速する実践ガイド【React Native / Expo】 #Firebase - Qiita](https://qiita.com/similarmetal/items/9847e0b0b85024a29179)
+## 11. [Claude Code でスマホアプリ個人開発を加速する実践ガイド【React Native / Expo】 #Firebase - Qiita](https://qiita.com/similarmetal/items/9847e0b0b85024a29179)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -782,7 +821,7 @@ legacy-peer-deps=true
 
 ---
 
-## 11. [Claude Codeのトークン消費を半減させる5フェーズ運用術](https://zenn.dev/yamato_snow/articles/8eff833984b842)
+## 12. [Claude Codeのトークン消費を半減させる5フェーズ運用術](https://zenn.dev/yamato_snow/articles/8eff833984b842)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -818,7 +857,7 @@ legacy-peer-deps=true
 
 ---
 
-## 12. [Antigravityを事故らせない運用設計｜hirokaji](https://note.com/tasty_dunlin998/n/n0dd53c5c4406)
+## 13. [Antigravityを事故らせない運用設計｜hirokaji](https://note.com/tasty_dunlin998/n/n0dd53c5c4406)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -858,7 +897,7 @@ harness:
 
 ---
 
-## 13. [Claude Codeのコスト爆発を3つのhookで防ぐ——月$200を超えないための安全装置 - Qiita](https://qiita.com/yurukusa/items/b79edb07bebc794a4a17)
+## 14. [Claude Codeのコスト爆発を3つのhookで防ぐ——月$200を超えないための安全装置 - Qiita](https://qiita.com/yurukusa/items/b79edb07bebc794a4a17)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -895,7 +934,7 @@ awk -v cutoff="$CUTOFF" '$1 >= cutoff' "$RATE_FILE" > "${RATE_FILE}.tmp" && mv "
 
 ---
 
-## 14. [Claude Codeのコンテキスト枯渇に立ち向かう──大規模リファクタリングのセッション設計](https://zenn.dev/miyan/articles/claude-code-context-exhaustion-strategy)
+## 15. [Claude Codeのコンテキスト枯渇に立ち向かう──大規模リファクタリングのセッション設計](https://zenn.dev/miyan/articles/claude-code-context-exhaustion-strategy)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -932,7 +971,7 @@ awk -v cutoff="$CUTOFF" '$1 >= cutoff' "$RATE_FILE" > "${RATE_FILE}.tmp" && mv "
 
 ---
 
-## 15. [Claude Code「Dynamic Workflows」完全ガイド：6つのパターンと14ステップ](https://zenn.dev/aria3/articles/claude-code-dynamic-workflows-6-patterns)
+## 16. [Claude Code「Dynamic Workflows」完全ガイド：6つのパターンと14ステップ](https://zenn.dev/aria3/articles/claude-code-dynamic-workflows-6-patterns)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -971,7 +1010,7 @@ ${JSON.stringify(reviews)}`, { model: "opus" });
 
 ---
 
-## 16. [Claude Code Hooks×Routines×Workflowで開発自動化パイプラインを構築する](https://zenn.dev/0h_n0/articles/3a4fdda1d5c743)
+## 17. [Claude Code Hooks×Routines×Workflowで開発自動化パイプラインを構築する](https://zenn.dev/0h_n0/articles/3a4fdda1d5c743)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1014,7 +1053,7 @@ ${JSON.stringify(reviews)}`, { model: "opus" });
 
 ---
 
-## 17. [AIに『3人の専門家会議』をさせる ― マルチエージェントAI鏡『トリアージュ』を支える4つの実装](https://zenn.dev/kenya0126/articles/triage-multiagent-mirror)
+## 18. [AIに『3人の専門家会議』をさせる ― マルチエージェントAI鏡『トリアージュ』を支える4つの実装](https://zenn.dev/kenya0126/articles/triage-multiagent-mirror)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1050,7 +1089,7 @@ if (!cacheMissWarned && evt.result.cacheRead === 0 && evt.result.cacheCreation =
 
 ---
 
-## 18. [差分リスクでレビュー方式を自動振り分け：Claude Codeで作る3層コードレビュー・オーケストレーター【6体AI＋テンプレ全公開】 - Qiita](https://qiita.com/4q_sano/items/1bed8709843fe6811f32)
+## 19. [差分リスクでレビュー方式を自動振り分け：Claude Codeで作る3層コードレビュー・オーケストレーター【6体AI＋テンプレ全公開】 - Qiita](https://qiita.com/4q_sano/items/1bed8709843fe6811f32)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1086,7 +1125,7 @@ range="${base}..<branch>"
 
 ---
 
-## 19. [Eccaceb](https://qiita.com/hrk-m/items/855132ecc5ace8164b95)
+## 20. [Eccaceb](https://qiita.com/hrk-m/items/855132ecc5ace8164b95)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1139,7 +1178,7 @@ jobs:
 
 ---
 
-## 20. [小さいトークン枠でAIエージェントを回すための委任アーキテクチャ設計【Claude Code】](https://zenn.dev/cutlet_of_pork/articles/llm-token-saving-delegation-design)
+## 21. [小さいトークン枠でAIエージェントを回すための委任アーキテクチャ設計【Claude Code】](https://zenn.dev/cutlet_of_pork/articles/llm-token-saving-delegation-design)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1186,7 +1225,7 @@ jobs:
 
 ---
 
-## 21. [Claude Code のセッション引き継ぎは「現在地スナップショット」で回す — HANDOFF / QUESTIONS / 採番の型](https://zenn.dev/crandim_r_and_d/articles/260822_a10_handoff_questions_workflow)
+## 22. [Claude Code のセッション引き継ぎは「現在地スナップショット」で回す — HANDOFF / QUESTIONS / 採番の型](https://zenn.dev/crandim_r_and_d/articles/260822_a10_handoff_questions_workflow)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1232,7 +1271,7 @@ jobs:
 
 ---
 
-## 22. [Claude Code に「同じ指摘を二度させない」仕組みを hook で作った](https://zenn.dev/nozomi720/articles/claude_code_hooks_feedback)
+## 23. [Claude Code に「同じ指摘を二度させない」仕組みを hook で作った](https://zenn.dev/nozomi720/articles/claude_code_hooks_feedback)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1296,7 +1335,7 @@ enforce:
 
 ---
 
-## 23. [Claudeのキャッシュを使い倒す - Qiita](https://qiita.com/cvusk/items/7f149b4ef5e1e71dd039)
+## 24. [Claudeのキャッシュを使い倒す - Qiita](https://qiita.com/cvusk/items/7f149b4ef5e1e71dd039)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1345,7 +1384,7 @@ client.messages.create(
 
 ---
 
-## 24. [「1人開発スタジオ」の作り方：Gemini×Clineで回す自律型マルチエージェント開発パイプライン](https://zenn.dev/momoch/articles/88a825d0c374ea)
+## 25. [「1人開発スタジオ」の作り方：Gemini×Clineで回す自律型マルチエージェント開発パイプライン](https://zenn.dev/momoch/articles/88a825d0c374ea)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1388,7 +1427,7 @@ client.messages.create(
 
 ---
 
-## 25. [Claude Codeを"優秀な新卒部下"として使い倒す：個人開発爆速化の全ワークフロー](https://zenn.dev/yoshiaki0217/articles/9dd7a3666d475f)
+## 26. [Claude Codeを"優秀な新卒部下"として使い倒す：個人開発爆速化の全ワークフロー](https://zenn.dev/yoshiaki0217/articles/9dd7a3666d475f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1431,7 +1470,7 @@ client.messages.create(
 
 ---
 
-## 26. [俺のAIプログラミング手法(2026/10/05)](https://zenn.dev/mizchi/articles/ai-coding-loop-formal)
+## 27. [俺のAIプログラミング手法(2026/10/05)](https://zenn.dev/mizchi/articles/ai-coding-loop-formal)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1465,7 +1504,7 @@ done
 
 ---
 
-## 27. [Opus 5.5の登場で、Anthropic公式が「やめて・変えて」と言い始めた8つのこと - Qiita](https://qiita.com/ot12/items/383bad5be9ed6667058a)
+## 28. [Opus 5.5の登場で、Anthropic公式が「やめて・変えて」と言い始めた8つのこと - Qiita](https://qiita.com/ot12/items/383bad5be9ed6667058a)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1514,7 +1553,7 @@ for b in resp.content:
 
 ---
 
-## 28. [Opus5が思考が浅いように感じる問題への対策](https://zenn.dev/u1/articles/claude5-rules-collapse-and-fix)
+## 29. [Opus5が思考が浅いように感じる問題への対策](https://zenn.dev/u1/articles/claude5-rules-collapse-and-fix)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1567,7 +1606,7 @@ for b in resp.content:
 
 ---
 
-## 29. [CLAUDE.mdがバズってるので、AI部下7人が毎晩読んでるガチのやつを見せる](https://zenn.dev/shio_shoppaize/articles/shogun-claudemd-gachi)
+## 30. [CLAUDE.mdがバズってるので、AI部下7人が毎晩読んでるガチのやつを見せる](https://zenn.dev/shio_shoppaize/articles/shogun-claudemd-gachi)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1634,7 +1673,7 @@ Rules: 1. Never skip batch1 QC gate. 2. Batch size limit: 30 items/session.
 
 ---
 
-## 30. [プロンプト集は配らない。安全設定とSkillを配る — Claude Codeをチームの仕組みにする9ステップ【全48記事】 - Qiita](https://qiita.com/TakanobuSano/items/73ae018dbdaa423d1899)
+## 31. [プロンプト集は配らない。安全設定とSkillを配る — Claude Codeをチームの仕組みにする9ステップ【全48記事】 - Qiita](https://qiita.com/TakanobuSano/items/73ae018dbdaa423d1899)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1673,7 +1712,7 @@ Rules: 1. Never skip batch1 QC gate. 2. Batch size limit: 30 items/session.
 
 ---
 
-## 31. [Claude Codeのハーネス設定を「インデックス化」してコンテキスト消費を77%削減した話](https://zenn.dev/japannomu/articles/20260329_claude-code-harness-indexing)
+## 32. [Claude Codeのハーネス設定を「インデックス化」してコンテキスト消費を77%削減した話](https://zenn.dev/japannomu/articles/20260329_claude-code-harness-indexing)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1722,7 +1761,7 @@ comm -23 /tmp/before.txt /tmp/after.txt
 
 ---
 
-## 32. [ClaudeCode無限ループ(ralph-loop)による完全自律開発ワークフローで開発者のウェルビーイングを取り戻す！｜Jun Ito](https://note.com/jujunjun110/n/n0903bad8b2f2)
+## 33. [ClaudeCode無限ループ(ralph-loop)による完全自律開発ワークフローで開発者のウェルビーイングを取り戻す！｜Jun Ito](https://note.com/jujunjun110/n/n0903bad8b2f2)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1774,7 +1813,7 @@ for milestone in milestones.where(done == false):
 
 ---
 
-## 33. [Claude Code エージェント管理を全自動化するパイプラインを作った - Qiita](https://qiita.com/noujiru/items/eb346d22aef782ee8619)
+## 34. [Claude Code エージェント管理を全自動化するパイプラインを作った - Qiita](https://qiita.com/noujiru/items/eb346d22aef782ee8619)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1810,7 +1849,7 @@ isolation: worktree
 
 ---
 
-## 34. [Loop Engineering入門：AIコーディングエージェントを動かすシステムを設計する](https://zenn.dev/suwash/articles/loop-engineering_20260610)
+## 35. [Loop Engineering入門：AIコーディングエージェントを動かすシステムを設計する](https://zenn.dev/suwash/articles/loop-engineering_20260610)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1852,7 +1891,7 @@ Report APPROVE or REJECT with reasons.
 
 ---
 
-## 35. [【Claude Code×SDD】requirements→design→tasks→dev-report→QAの開発ワークフロー全公開](https://zenn.dev/emuni/articles/claude-code-sdd-workflow-guide)
+## 36. [【Claude Code×SDD】requirements→design→tasks→dev-report→QAの開発ワークフロー全公開](https://zenn.dev/emuni/articles/claude-code-sdd-workflow-guide)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/14
@@ -1894,7 +1933,7 @@ Report APPROVE or REJECT with reasons.
 
 ---
 
-## 36. [Loop EngineeringをClaudeを使って実践してみた。 | DevelopersIO](https://dev.classmethod.jp/articles/claude-loop-engineering-practice/)
+## 37. [Loop EngineeringをClaudeを使って実践してみた。 | DevelopersIO](https://dev.classmethod.jp/articles/claude-loop-engineering-practice/)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/12
@@ -1937,7 +1976,7 @@ from claude_agent_sdk import AgentDefinition
 
 ---
 
-## 37. [Claude Code・Codex用に、超爆速で超安全なサンドボックスを作る方法 - Qiita](https://qiita.com/Koukyosyumei/items/3bd4696237ea64c38971)
+## 38. [Claude Code・Codex用に、超爆速で超安全なサンドボックスを作る方法 - Qiita](https://qiita.com/Koukyosyumei/items/3bd4696237ea64c38971)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/15
@@ -1978,7 +2017,7 @@ from claude_agent_sdk import AgentDefinition
 
 ---
 
-## 38. [ComfyUI × 動画生成AI × Codex で、ゲーム用スプライトアニメを量産するパイプラインを作った話 - Qiita](https://qiita.com/archeleeds/items/2efad73069b54288deb4)
+## 39. [ComfyUI × 動画生成AI × Codex で、ゲーム用スプライトアニメを量産するパイプラインを作った話 - Qiita](https://qiita.com/archeleeds/items/2efad73069b54288deb4)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/15
@@ -2023,7 +2062,7 @@ proc = subprocess.run(
 
 ---
 
-## 39. [Claude Codeで最近使っているTips【2026/11】](https://zenn.dev/oikon/articles/claude-code-recipe)
+## 40. [Claude Codeで最近使っているTips【2026/11】](https://zenn.dev/oikon/articles/claude-code-recipe)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/16
@@ -2061,7 +2100,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 40. [実際に試したClaude便利術20選 まとめ - Qiita](https://qiita.com/N-Kyo/items/bf4a3a2185db2d28eee5)
+## 41. [実際に試したClaude便利術20選 まとめ - Qiita](https://qiita.com/N-Kyo/items/bf4a3a2185db2d28eee5)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/16
@@ -2103,7 +2142,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 41. [AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜うちた](https://note.com/uchita_success/n/n753d9df5c28f)
+## 42. [AIで動画・イラスト・アプリを作る時に役立つ。明確に伝えるにはAIと共通言語で話す。624の見本集と探せるプロンプト【保存版】｜うちた](https://note.com/uchita_success/n/n753d9df5c28f)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/23
@@ -2133,7 +2172,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 42. [Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ](https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops)
+## 43. [Google Antigravity で耐久性の高いエージェント システムを構築する方法: 指示からループまで | Google Cloud 公式ブログ](https://cloud.google.com/blog/ja/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/29
@@ -2159,7 +2198,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 43. [Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする](https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check)
+## 44. [Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする](https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/11/30
@@ -2194,7 +2233,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 44. [【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した](https://zenn.dev/happy_elements/articles/ba33693ccc1228)
+## 45. [【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した](https://zenn.dev/happy_elements/articles/ba33693ccc1228)
 - **優先度**: High
 - **スコア**: 92
 - **解析日時**: 2026/12/3
@@ -2231,7 +2270,7 @@ claude --remote-control --name worker1
 
 ---
 
-## 45. Claude Code プラグイン完全ガイド：9,000件から厳選した36選
+## 46. Claude Code プラグイン完全ガイド：9,000件から厳選した36選
 - **優先度**: High
 - **スコア**: 91
 - **解析日時**: 2026/11/23
@@ -2386,7 +2425,7 @@ claude.com/plugins/stripe
 
 ---
 
-## 46. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
+## 47. [デザイナーの脳内をコピーして、誰でも90点以上のUIを作れるようにする｜トイ](https://note.com/toitoi1618/n/ndf35dbd2585b)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2430,7 +2469,7 @@ newt-design-system/
 
 ---
 
-## 47. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
+## 48. [毎朝3本のアフィリ記事を完全自動で公開する仕組み （全2回の第2回）：後編 ― 収益化リンク・例外処理・1日3本に収束させる自己回復](https://zenn.dev/bokuwalily/articles/affiliate-auto-publish-2)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2473,7 +2512,7 @@ some_command > "$TARGET_FILE.tmp" && mv "$TARGET_FILE.tmp" "$TARGET_FILE"
 
 ---
 
-## 48. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
+## 49. [Claude Code で「ループエンジニアリング」を実践してみた](https://zenn.dev/tetsu_don/articles/e40b95dfc726ac)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2513,7 +2552,7 @@ def _is_ascii_digits(value: str) -> bool:
 
 ---
 
-## 49. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
+## 50. [Playwright Test Agents × GitHub Actions：E2E テスト生成・修復の自動化](https://zenn.dev/sun_asterisk/articles/e9b50f09839def)
 - **優先度**: High
 - **スコア**: 90
 - **解析日時**: 2026/11/14
@@ -2544,46 +2583,6 @@ const PATH_RULES = {
 };
 const BLOCKED_MODIFIERS = new Set(['skip', 'only', 'fixme', 'fail']);
 const NODE_BUILTINS = new Set(['fs', 'child_process', 'os', 'net', 'http', 'https', 'dns', 'vm', 'worker_threads', 'process']);
-```
-
----
-
-## 50. [Claude Code Dynamic Workflows入門 — 並列サブエージェントで大規模タスクを自動化する - Qiita](https://qiita.com/kai_kou/items/fe9b0e65e2252af773c9)
-- **優先度**: High
-- **スコア**: 90
-- **解析日時**: 2026/11/14
-- **AI要約**:
-  【結論】Claude Code Dynamic Workflowsでは、大規模タスク（移行・監査・リサーチ）を直列会話で回さず、JavaScriptオーケストレーションスクリプトを自動生成させて中間結果を変数に集約し、最大1,000エージェント（同時16並列）で分散実行させ、Ctrl+Gによる事前スクリプト確認とスコープ明示で制御する。
-  【NG】スコープや変更ポリシーを明示せず曖昧なプロンプトでworkflowを起動すること（サブエージェントが発散し大量トークンを浪費）、/effort ultracodeを常時ONにすること、単一ファイルの軽微な修正やインタラクティブな応答タスクにDynamic Workflowsを使うこと。
-- **タグ**: #ClaudeCode, #AI駆動開発, #AIエージェント, #自動化パイプライン
-
-### 本文
-## 1. 解決する課題（Problem）
-- 通常のClaude Codeは1つのチャットターンで直列処理するため、大規模コードベースの読み込みだけでコンテキストウィンドウが急速に圧迫・枯渇する
-- 大規模な移行や監査を手動で分割・指示する運用負荷が大きい
-- マルチエージェント並列実行において、スコープや権限を曖昧にするとサブエージェントが収束せずトークンを爆発的に浪費し、予期せぬ破壊的変更を起こす
-
-## 2. 実践ルール・判断基準（Actionable Rules）
-- 特記事項なし
-
-## 3. 避けるべきアンチパターン（Anti-Patterns）
-- 特記事項なし
-
-## 4. 具体的なコード・構成テンプレート（Snippets / Examples）
-```markdown
-# 推奨プロンプト構成（コードベース移行）
-Run a workflow to migrate [対象] from [旧バージョン] to [新バージョン].
-- Scope: [ディレクトリ/ファイルパターン]
-- Verification: Run [テストコマンド] after each file change
-- Edit policy: Only modify files that fail verification
-- Output: Summary of changed files and test results
-
-# 読み取り専用監査プロンプト
-Run a workflow to audit all API endpoints in src/api/ for:
-1. Missing authentication middleware
-2. Unsanitized input parameters
-3. Exposed sensitive data in responses
-For each finding, report: file path, line number, severity (high/medium/low), and recommended fix. Do not modify any files.
 ```
 
 ---

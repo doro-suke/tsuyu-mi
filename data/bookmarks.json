@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T11:56:45.394Z",
+  "updated_at": "2026-12-06T04:44:27.720Z",
   "articles": [
     {
       "id": "1702129693",
@@ -15137,6 +15137,99 @@
       "is_structured": true,
       "analyzed_at": "2026-12-04T11:56:45.394Z",
       "markdown_path": "data/notebooklm_sources/1953815943_Blenderの物理シミュレーションアドオンが続々登場！液体・煙・布・砂を扱える4アドオンを比較 _ CGinterest.md"
+    },
+    {
+      "id": "1956366821",
+      "url": "https://note.com/mbbs/n/nbec5fc94c5fa",
+      "title": "AIが自動的にプロンプトエンジニアリングを行うアプリ『AI共創イノベーター無料版』の公開：GPTsアプリのフレーム作成や一発生成も可能に！｜佐藤源彦@MBBS",
+      "excerpt": "前回、ご紹介したプロンプトエンジニアリングをAIが自動的に行い、一気にAIアプリを動くところまで作ってくれる『AI共創イノベーター』をご紹介しました。 \n 今回は、このAI共創イノベーターの無料版が完成したので、公開したいと思います。    AI共創イノベーター無料版の公開   AI共創イノベーターの無料版ですが、以下のURLとなります。  \n\n\nChatGPT - プロンプトエンジニアリングアプリ✨AI共創イノベーター簡易版\n\n\n✨GPTsアプリのプロンプトを自動生成する驚異のアプリ✨\n\n\nchat.openai.com\n\n\n\n \n よろしければご利用ください。  AI共創イノベータ",
+      "summary": "【結論】AIアプリやプロンプトの自動生成ツールを活用して初期設計を効率化しつつ、生成された初期設定やセクションは必ず人間が確認・カスタマイズするべきである。\n【NG】AIが自動生成したプロンプトや初期設定を一切確認・修正せずそのまま使用すること。",
+      "score": 35,
+      "domain": "other",
+      "source": "note",
+      "core_rule": "AIアプリやプロンプトの自動生成ツールを活用して初期設計を効率化しつつ、生成された初期設定やセクションは必ず人間が確認・カスタマイズするべきである。",
+      "anti_pattern": "AIが自動生成したプロンプトや初期設定を一切確認・修正せずそのまま使用すること。",
+      "specific_tags": [
+        "GPTs",
+        "プロンプトエンジニアリング",
+        "AIアプリ",
+        "自動生成"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "生成AI・LLM",
+        "個人開発・マネタイズ",
+        "プロンプト・コンテキスト",
+        "自動化パイプライン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-06T04:43:52.263Z",
+      "markdown_path": "data/notebooklm_sources/1956366821_AIが自動的にプロンプトエンジニアリングを行うアプリ『AI共創イノベーター無料版』の公開：GPTsアプリのフレーム作成や一発生成も.md"
+    },
+    {
+      "id": "1956366768",
+      "url": "https://zenn.dev/sarap422/articles/f7859f65f2939d",
+      "title": "Claude Code × Remotion で動画字幕を自動化する【環境構築から書き出しまで】",
+      "excerpt": "動画に字幕を付ける作業、地味に時間がかかりませんか？",
+      "summary": "【結論】RemotionとClaude Codeを連携し、content.tsでテキストとタイムスタンプを一元管理してProRes 4444で透過字幕動画を書き出すことで、動画字幕制作フローを完全に自動化できる。\n【NG】動画ファイルのパス指定時にstaticFile()を使わず、http://localhost:3000/... のようなハードコードを使用すること。",
+      "score": 95,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "RemotionとClaude Codeを連携し、content.tsでテキストとタイムスタンプを一元管理してProRes 4444で透過字幕動画を書き出すことで、動画字幕制作フローを完全に自動化できる。",
+      "anti_pattern": "動画ファイルのパス指定時にstaticFile()を使わず、http://localhost:3000/... のようなハードコードを使用すること。",
+      "specific_tags": [
+        "Remotion",
+        "Claude Code",
+        "ProRes 4444",
+        "動画字幕自動化",
+        "Premiere Pro"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "動画生成AI",
+        "自動化パイプライン",
+        "AI駆動開発",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-06T04:44:10.199Z",
+      "markdown_path": "data/notebooklm_sources/1956366768_Claude Code × Remotion で動画字幕を自動化する【環境構築から書き出しまで】.md"
+    },
+    {
+      "id": "1956366389",
+      "url": "https://zenn.dev/rescuenow/articles/4c03a548cd6589",
+      "title": "タスク管理までAIエージェントに任せたら、確認待ちに答えるだけになった",
+      "excerpt": "こんにちは、しもちです。",
+      "summary": "【結論】AIエージェントにタスク管理と進捗判断を委譲し、人間はエージェントが集約した確認待ちパネルに対して番号と一言で応答する体制を構築するべきである。\n【NG】人間が自らタスクの一覧を巡回して確認したり、作業の優先順位を毎回手動で組み立て直すこと。",
+      "score": 75,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIエージェントにタスク管理と進捗判断を委譲し、人間はエージェントが集約した確認待ちパネルに対して番号と一言で応答する体制を構築するべきである。",
+      "anti_pattern": "人間が自らタスクの一覧を巡回して確認したり、作業の優先順位を毎回手動で組み立て直すこと。",
+      "specific_tags": [
+        "Claude Code",
+        "タスク管理",
+        "Orca",
+        "司令塔エージェント",
+        "GitHub",
+        "Notion"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-06T04:44:27.720Z",
+      "markdown_path": "data/notebooklm_sources/1956366389_タスク管理までAIエージェントに任せたら、確認待ちに答えるだけになった.md"
     }
   ]
 }
