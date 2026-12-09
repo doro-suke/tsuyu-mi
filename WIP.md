@@ -357,3 +357,41 @@
 - 戻し方: コミット前なら該当 md と bookmarks.json の該当要素を削除し generate_dashboard.js を再実行。
 - 追記: オーナー指示でコミット。戻し方は `git revert <hash>`。
 - 次回: push はオーナー指示後。push 前に fetch して自動同期分を merge（12-04 と同じ手順）。作業用の data/backups/register_20261205.js と paste_gamedev_20261205.md は gitignore 配下に残置。
+
+## 2026-12-05 セッション終了時の引き継ぎ（Claude Code）
+- 状態: コミット fa82e74（main）。push 未実施。この引き継ぎ追記（WIP.md・STATE.md）は未コミット。
+- テスト: test_search_kb_baseline 12/0（記事登録後）。他のテストは未実行。
+- 検索: 「Godot AI」では 2026120501 が7番目（--limit 5 では出ない）。「Godot MCP」は2番目。
+- 未完了: 未取り込みスキル（20選の 1,3,4,5,6,17 と 2 の残り）は使う時に検品。MCP 等の導入は未判断。
+- 再開手順: STATE.md → この節 → `git status --short` → push するなら `git fetch` → 差分確認 → merge → オーナー承認後に push。
+- 未コミットの .claude/settings.json・settings.local.json は本セッションの作業前からの変更（未対応）。
+
+## 2026-12-07 chimera_meld UI/UX 提案書（Claude Code vesper-bc）
+- 依頼: Godot 側セッション(godot-mvp-boilerplate-8a)からの引き継ぎ。読み取りと提案のみ。Godot_MVP_Boilerplate は未変更・未起動。
+- 成果物: docs/REPORT_chimera_meld_ui_2026-12-07.md（未コミット）。KB feedback 3件を記録（data/kb_feedback.json）。
+- 戻し方: 提案書ファイルの削除と、この節・STATE.md の該当行の取り消し。
+- 次回: ユーザーの回答待ち（完成の定義／core/ui 日本語化の再開／項目1・2・3・5の実装可否）。
+
+## 2026-12-07 22:24 セッション終了時の引き継ぎ（Claude Code vesper-bc）
+- Godot 側の状況（読み取りで確認）: 提案の項目1・2・3・5・8と6の一部（ダメージ数字の一本化）は実装済み・未コミット。テスト結果は Godot 側の pdm_report.md §19 の記載で、こちらでは再実行していない。上の節の「ユーザーの回答待ち」は解消。
+- 提案書の訂正2件: 素材は約8.4MB→約3.6MB。角丸6への統一は撤回。
+- 見た目の評価（画面の目視）: ドット絵はほぼキメラの絵だけ。候補順は ①枠・ボタン・牌のドット風 ②見出し・数字のドット書体（書体の収録範囲と利用条件は TODO_VERIFY） ③絵の種類追加（現在32px・3種） ④タイトル・結果・UPGRADES（core/ の承認が必要）。①②を準備画面で試すのを推奨し、ユーザーの判断待ち。
+- Godot 側の確認事項: 計画では触らないとした project.godot・export_presets.cfg に未コミット差分がある（理由は未確認）。
+- テスト: このセッションはコード変更なし・テスト未実行。
+- 未コミット: docs/REPORT_chimera_meld_ui_2026-12-07.md、WIP.md、STATE.md、data/kb_feedback.json。.claude/settings*.json は本セッション前からの変更（未対応）。
+- 再開手順: STATE.md → この節 → 提案書。実装は Godot 側セッションの担当（Vesper は読み取りと提案のみ）。
+
+## 2026-12-09 Shorts 台本スキル草案 v0.2（Claude Code）
+- 方針（オーナー決定）: claude-youtube リポは破棄（構造アイデアのみ採用）。草案は `docs/drafts/shorts-jp/` のまま留め、skill-inspector 回送・vault 登録・新規10本の制作はしない。vault 登録は Ch3 バックテストの校正後。
+- 変更（すべて docs/drafts/shorts-jp/、未コミット・未追跡）: SKILL.md（入口を「チャンネル（既定ch3）＋お題」に簡略化。顔出し・実績・尺は profile から自動適用）、references/profile_ch3.md・backtest_ch3.md を新規、sub-skills/hook・structure・review と references/evidence.md に Ch3 実測を追記。
+- 実測（Ch3 d3≥1,200 の12本。台本JSON÷YouTube尺）: 6.1〜8.9字/秒（中央7.0）。KB の3〜4字/秒の約2倍。画像間隔 2.3〜3.2秒（6枚固定）。冒頭は疑問・もし型 9／数値断定型 3。
+- バックテスト（伸びた5本 vs 伸びなかった5本、d3 1,200以上 vs 600未満）: 合格率 94% vs 75%。弁別したのは項目1（冒頭）・2（1メッセージ）のみで、どちらも主観採点・非盲検・n=5対5。項目3・5・7は弁別せず。
+- 未確認: TTS 速度（ハチドリ動画の生成スクリプトで 1.5 を確認。`viewer_experience.md` は 1.10〜1.12 と記載し食い違う）、台本ドラフトと最終音声の一致。Ch3 の CTR・インプレッションは記録なし。
+- 読み取りのみ: 兄弟プロジェクト（AI生成動画・画像マネタイズ案）は書き換えていない。作業用スクリプトはスクラッチパッド（ワークスペース外の一時領域）。
+- 戻し方: `docs/drafts/shorts-jp/` を削除（未追跡）。STATE.md・この節は取り消し。
+- 次回課題: ①未公開の予約9本を公開前に採点して記録し、d3 が出たら答え合わせ（標本外検証）。②項目1の機械版（冒頭1文に「？」か「もし」）の検証。③TTS速度の確認。④Ch1・Ch2 のプロファイル作成。⑤上記後に skill-inspector 回送→vault 登録をオーナーへ相談。
+
+## 2026-12-09 予約9本の事前採点（Claude Code）
+- 追加: docs/drafts/shorts-jp/references/prediction_ch3_20261209.md（未追跡）。9本を7項目＋機械版①で採点し、予測P1〜P3を再生数を見る前に固定。計4〜7点。
+- 注意: 12-05〜12-09公開予定の4本は採点時点で公開済みの可能性あり（台帳12-04止まり）。再生数は未確認・未参照。
+- 次回: 12-13+3日以降に kpi_windows.csv の d3 で答え合わせし、同ファイル末尾に追記。戻し方はファイル削除。
