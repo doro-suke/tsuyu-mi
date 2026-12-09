@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T04:44:27.720Z",
+  "updated_at": "2026-12-09T08:25:00.233Z",
   "articles": [
     {
       "id": "1702129693",
@@ -15230,6 +15230,36 @@
       "is_structured": true,
       "analyzed_at": "2026-12-06T04:44:27.720Z",
       "markdown_path": "data/notebooklm_sources/1956366389_タスク管理までAIエージェントに任せたら、確認待ちに答えるだけになった.md"
+    },
+    {
+      "id": "1959352390",
+      "url": "https://zenn.dev/densan_techblog/articles/51e5a9e450a22c",
+      "title": "非エンジニアが自然言語で使うAntigravity｜毎日のリリースノート確認→スライド化→チャット通知を自動化するプロトタイプを作ってみた",
+      "excerpt": "こんにちは！電算システムのアドベントカレンダー三日目です🎄\n普段はエンジニアではない立場で、Gemini関連の情報キャッチアップ・発信などをしています。",
+      "summary": "【結論】非エンジニアでも自然言語でやりたいこととお手本を明確に指示すれば、自動化スクリプトやスライド生成のプロトタイプをAIエージェントに構築させることができる。\n【NG】デザインやレイアウトを言葉だけで細かく指示し、AIに誤解や手戻りを発生させること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "非エンジニアでも自然言語でやりたいこととお手本を明確に指示すれば、自動化スクリプトやスライド生成のプロトタイプをAIエージェントに構築させることができる。",
+      "anti_pattern": "デザインやレイアウトを言葉だけで細かく指示し、AIに誤解や手戻りを発生させること。",
+      "specific_tags": [
+        "Antigravity",
+        "自動化",
+        "Googleスライド",
+        "Google Chat",
+        "リリースノート"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "自動化パイプライン",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-09T08:25:00.233Z",
+      "markdown_path": "data/notebooklm_sources/1959352390_非エンジニアが自然言語で使うAntigravity｜毎日のリリースノート確認→スライド化→チャット通知を自動化するプロトタイプを作って.md"
     }
   ]
 }
