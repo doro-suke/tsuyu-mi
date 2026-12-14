@@ -1,6 +1,64 @@
 {
-  "updated_at": "2026-12-12T12:51:19.798Z",
+  "updated_at": "2026-12-14T14:27:03.673Z",
   "articles": [
+    {
+      "id": "loc_20261214_8b0a401c31",
+      "url": "https://gigazine.net/news/20261204-ai-play-slay-the-spire/",
+      "title": "Slay the Spire を自己対戦で学習した AI「Amber Eye」— デッキ構築型のバランス分析手法",
+      "excerpt": "Slay the Spire を自己対戦で学習した AI「Amber Eye」— デッキ構築型のバランス分析手法",
+      "summary": "【結論】デッキ構築型のカードやレリックの強さは、高速シミュレーターで大量に自己対戦し、「その選択肢と次善の選択肢の勝率差」で測る。\n【NG】勝敗だけを報酬にして学習を始めること（全敗が続いて停滞する）。AI の推定値を、対象キャラや探索予算の条件を外して一般化すること。",
+      "score": 82,
+      "domain": "game-design",
+      "source": "gigazine.net",
+      "core_rule": "デッキ構築型のカードやレリックの強さは、高速シミュレーターで大量に自己対戦し、「その選択肢と次善の選択肢の勝率差」で測る。",
+      "anti_pattern": "勝敗だけを報酬にして学習を始めること（全敗が続いて停滞する）。AI の推定値を、対象キャラや探索予算の条件を外して一般化すること。",
+      "specific_tags": [
+        "Amber Eye",
+        "Slay the Spire",
+        "sts_lightspeed",
+        "Gumbel AlphaZero",
+        "CommunicationMod"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "マインドセット・戦略"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-14T14:27:03.673Z",
+      "markdown_path": "data/notebooklm_sources/loc_20261214_8b0a401c31_Slay the Spire を自己対戦で学習した AI「Amber Eye」— デッキ構築型のバランス分析手法.md"
+    },
+    {
+      "id": "loc_20261214_4aa761af7f",
+      "url": "https://gigazine.net/news/20180501-game-design-subway-legibility/",
+      "title": "一目で分かるゲーム画面の設計「Subway Legibility」と The Three Reads（Zach Gage, GDC 2018）",
+      "excerpt": "一目で分かるゲーム画面の設計「Subway Legibility」と The Three Reads（Zach Gage, GDC 2018）",
+      "summary": "【結論】画面は「一目で何のゲームか分かる」ことを目標に、情報を3段階（直感的に目を引く／分かりにくいが重要／細部）に分けて配置する。\n【NG】重要度の低い情報を1段目と同じ強さで並べ、2段目・3段目の情報を増やし続けること。",
+      "score": 80,
+      "domain": "game-design",
+      "source": "gigazine.net",
+      "core_rule": "画面は「一目で何のゲームか分かる」ことを目標に、情報を3段階（直感的に目を引く／分かりにくいが重要／細部）に分けて配置する。",
+      "anti_pattern": "重要度の低い情報を1段目と同じ強さで並べ、2段目・3段目の情報を増やし続けること。",
+      "specific_tags": [
+        "Subway Legibility",
+        "The Three Reads",
+        "Zach Gage",
+        "Into the Breach",
+        "Really Bad Chess"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "UI・デザイン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-14T14:27:03.671Z",
+      "markdown_path": "data/notebooklm_sources/loc_20261214_4aa761af7f_一目で分かるゲーム画面の設計「Subway Legibility」と The Three Reads（Zach Gage, GDC 2018）.md"
+    },
     {
       "id": "2026120501",
       "url": "local://quarantine/20261205-194821-local-pasted",
