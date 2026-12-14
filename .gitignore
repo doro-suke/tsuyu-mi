@@ -20,3 +20,6 @@ data/skill_vault/
 .tmp_skill_vault/
 .tmp_skill_approve/
 .tmp_search_kb_vault/
+
+# Shorts 台本の草案（チャンネル実測値を含むためローカル専用。2026-12-14）
+docs/drafts/shorts-jp/
