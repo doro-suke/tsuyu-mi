@@ -1,11 +1,12 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
-最終更新: 2026-12-09 / 更新者: Claude Code
+最終更新: 2026-12-14 / 更新者: Claude Code
 ## 概要
 - Raindrop.io ブックマーク＋ローカルメディア（計 **807件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
 - 他プロジェクト横断ナレッジ基盤 **`vesper-kb`**（`scripts/search_kb.js`）と専属司書 **`vesper-librarian`** が稼働中。
 - 構造化Markdown移行: Web記事 47件 + ローカルメディア 19件（計 **67 / 807件**、原本は `data/backups/notebooklm_sources_raw/`）。
 
 ## 直近の主な変更
+- 2026-12-14: ジャンル共通のゲーム演出レシピ集 `docs/drafts/game-juice/README.md`（草案・コミット済み・未push）。ノウハウ集 §7 に要約と参照を転記済み（Sorted_03、ワークスペース外）。vault 登録は未実施
 - 2026-12-09: Shorts 台本スキルの草案 `docs/drafts/shorts-jp/`（v0.2、未コミット）。方針：**草案のまま留め、skill-inspector 回送・vault 登録はしない**。Ch3 の過去データ（実測 6.1〜8.9字/秒など）で数値を校正済み。**vault 登録は Ch3 バックテストの校正後**（弁別は弱く、予約9本での標本外検証が先）。詳細は WIP.md 末尾
 - 2026-12-07: chimera_meld の UI/UX 提案書 `docs/REPORT_chimera_meld_ui_2026-12-07.md`（未コミット）。主要項目は Godot 側で実装済み。ドット風の見た目の追加作業はユーザー判断待ち（WIP.md 末尾）
 - 2026-12-05: ゲーム開発ツール20選を KB 記事 2026120501 として登録（コミット済み・未push。詳細は WIP.md 末尾）
