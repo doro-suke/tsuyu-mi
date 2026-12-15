@@ -23,3 +23,7 @@ data/skill_vault/
 
 # Shorts 台本の草案（チャンネル実測値を含むためローカル専用。2026-12-14）
 docs/drafts/shorts-jp/
+
+# Skill activation ledger (contains local absolute paths; repo is PUBLIC)
+data/skill_activations/
+.tmp_skill_activate/
