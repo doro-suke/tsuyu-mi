@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:27:03.673Z",
+  "updated_at": "2026-12-15T17:28:48.978Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15393,6 +15393,37 @@
       "is_structured": true,
       "analyzed_at": "2026-12-12T12:51:19.798Z",
       "markdown_path": "data/notebooklm_sources/1963030101_駆け出しエンジニアがAI承認マシーンにならないために.md"
+    },
+    {
+      "id": "1966690972",
+      "url": "https://gamemakers.jp/article/2026_12_12_153785/",
+      "title": "GodotエディタをAIエージェントから操作できる「Xogot AI」が無料・オープンソースで公開。今週のゲーム開発関連ツールまとめ｜ゲームメーカーズ",
+      "excerpt": "本記事では、普段のニュース記事では紹介しきれなかったツールやエンジンのリリース・アップデート情報をまとめてお送りします。",
+      "summary": "【結論】Godot 4.4以降のプロジェクトでは、外部AIエージェントから直接エディタ操作が可能な「Xogot AI」を活用してレベルデザインやUI構築を効率化すべきである。",
+      "score": 65,
+      "domain": "godot-impl",
+      "source": "ゲームメーカーズ",
+      "core_rule": "Godot 4.4以降のプロジェクトでは、外部AIエージェントから直接エディタ操作が可能な「Xogot AI」を活用してレベルデザインやUI構築を効率化すべきである。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Godot 4.4",
+        "Xogot AI",
+        "Blender 5.3.1",
+        "Claude Code",
+        "オープンソース"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "プログラミング・インフラ",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-15T17:28:48.978Z",
+      "markdown_path": "data/notebooklm_sources/1966690972_GodotエディタをAIエージェントから操作できる「Xogot AI」が無料・オープンソースで公開。今週のゲーム開発関連ツールまとめ｜ゲーム.md"
     }
   ]
 }
