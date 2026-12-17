@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:28:48.978Z",
+  "updated_at": "2026-12-17T03:49:20.506Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15424,6 +15424,37 @@
       "is_structured": true,
       "analyzed_at": "2026-12-15T17:28:48.978Z",
       "markdown_path": "data/notebooklm_sources/1966690972_GodotエディタをAIエージェントから操作できる「Xogot AI」が無料・オープンソースで公開。今週のゲーム開発関連ツールまとめ｜ゲーム.md"
+    },
+    {
+      "id": "1966690951",
+      "url": "https://zenn.dev/karamage/articles/b43b54961559ea",
+      "title": "地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている",
+      "excerpt": "",
+      "summary": "【結論】非決定論的な自然言語仕様やAIレビューを直列に積み上げる「非決定論の掛け算」を避け、出口に決定論的なQuality Gate（機械的検証）を置くべきである。\n【NG】自然言語のマークダウン仕様書を山のように書き、AIに複数エージェントで敵対的レビューや自己申告の合格判定を直列で繰り返させること。",
+      "score": 95,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "非決定論的な自然言語仕様やAIレビューを直列に積み上げる「非決定論の掛け算」を避け、出口に決定論的なQuality Gate（機械的検証）を置くべきである。",
+      "anti_pattern": "自然言語のマークダウン仕様書を山のように書き、AIに複数エージェントで敵対的レビューや自己申告の合格判定を直列で繰り返させること。",
+      "specific_tags": [
+        "SDD",
+        "BDD",
+        "Quality Gate",
+        "非決定論",
+        "AI駆動開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "自動化パイプライン",
+        "セキュリティ・品質"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-17T03:49:20.506Z",
+      "markdown_path": "data/notebooklm_sources/1966690951_地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている.md"
     }
   ]
 }
