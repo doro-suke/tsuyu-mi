@@ -125,7 +125,7 @@
                 <span class="text-[9px] font-bold text-[#8e8e93] uppercase tracking-widest mr-1">Top Focus Tags:</span>
             </div>
             <div class="flex justify-between items-center mt-2">
-                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/17 3:49:20</p>
+                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/20 2:44:37</p>
                 <a href="./data/notebooklm_master.md" target="_blank" class="text-[9px] text-[#e8c3b9] hover:underline font-bold tracking-tight">📝 NotebookLM用統合ソースを開く</a>
             </div>
         </div>
@@ -134,6 +134,126 @@
     <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div id="articlesGrid">
             
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1972403117"
+           data-title="AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 | CGinterest"
+           data-summary="【結論】LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。
+【NG】LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AI駆動開発,ゲーム開発,生成AI・LLM,AIエージェント">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">CGinterest</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/20</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://cginterest.com/2026/12/19/gamefactory-motion/" target="_blank" rel="noopener noreferrer">AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 | CGinterest</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。</p><p class="leading-relaxed">・ 【NG】LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://cginterest.com/2026/12/19/gamefactory-motion/" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1972403117_AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 _ CGinterest.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1972403125"
+           data-title="イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと"
+           data-summary="【結論】AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。
+【NG】AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AI駆動開発,個人開発・マネタイズ,ナレッジ・情報整理,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/20</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/port_inc/articles/322c17e0690a14" target="_blank" rel="noopener noreferrer">イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。</p><p class="leading-relaxed">・ 【NG】AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/port_inc/articles/322c17e0690a14" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1972403125_イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1972403150"
+           data-title="Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita"
+           data-summary="【結論】Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。
+【NG】以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。"
+           data-priority="high"
+           data-score="92"
+           data-tags="AI駆動開発,プロンプト・コンテキスト,セキュリティ・品質,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 92</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/20</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/nogataka/items/5a15941bf2b99e00aee5" target="_blank" rel="noopener noreferrer">Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。</p><p class="leading-relaxed">・ 【NG】以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/nogataka/items/5a15941bf2b99e00aee5" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1972403150_Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
       <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1966690951"
            data-title="地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている"
@@ -9534,17 +9654,17 @@ https://lin.ee/WxrUGGv
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1898133613"
            data-title="Claude Codeで11人のAIエージェント組織を作ってみた ── マルチエージェントで業務を回す実験 - Qiita"
            data-summary="Claude Codeで11人のAIエージェント組織を作ってみた ── マルチエージェントで業務を回す実験"
-           data-priority="high"
+           data-priority="medium"
            data-score="88"
            data-tags="ClaudeCode,AIエージェント,AI駆動開発">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 88</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 88</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -22716,19 +22836,19 @@ MCPサーバーを介し、AIエージェントが自律的にゲームを起動
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1786062946"
            data-title="なぜ、2025～2026年頃にプロンプトエンジニアリングはコンテキストエンジニアリングに変化したのか？"
            data-summary="LLMの推論力向上により、指示文の工夫からAIに渡す文脈の設計へ主戦場が移行した
 コンテキストエンジニアリングの本質は、情報の選択・圧縮・分離による業務の情報設計である
 プロンプトは不要になるのではなく、システム指示やツール結果と並ぶ構成部品となる"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="プロンプト・コンテキスト,AI駆動開発,AIエージェント">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -22806,19 +22926,19 @@ MCPサーバーを介し、AIエージェントが自律的にゲームを起動
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1786063003"
            data-title="ClaudeのAPI費用が激減。システムプロンプトを「画像」として読ませる新ツールの仕組み"
            data-summary="長大テキストを画像化してClaude APIに読み込ませる「pxpipe」が登場
 画像面積による課金仕様を利用し、開発コストを最大7割削減可能
 コスト削減の代償として、テキスト読み込み精度が低下するリスクが存在"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="生成AI・LLM">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">

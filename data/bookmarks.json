@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:49:20.506Z",
+  "updated_at": "2026-12-20T02:44:37.274Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15455,6 +15455,98 @@
       "is_structured": true,
       "analyzed_at": "2026-12-17T03:49:20.506Z",
       "markdown_path": "data/notebooklm_sources/1966690951_地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている.md"
+    },
+    {
+      "id": "1972403150",
+      "url": "https://qiita.com/nogataka/items/5a15941bf2b99e00aee5",
+      "title": "Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita",
+      "excerpt": "Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例",
+      "summary": "【結論】Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。\n【NG】以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。",
+      "score": 92,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。",
+      "anti_pattern": "以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。",
+      "specific_tags": [
+        "Claude Code",
+        "ハーネス設計",
+        "プロンプト最適化",
+        "エージェント評価"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "セキュリティ・品質",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:43:59.739Z",
+      "markdown_path": "data/notebooklm_sources/1972403150_Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita.md"
+    },
+    {
+      "id": "1972403125",
+      "url": "https://zenn.dev/port_inc/articles/322c17e0690a14",
+      "title": "イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと",
+      "excerpt": "🎄この記事はポート株式会社 サービス開発部 Advent Calendar 2026の18日目の記事です🎄",
+      "summary": "【結論】AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。\n【NG】AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。",
+      "anti_pattern": "AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。",
+      "specific_tags": [
+        "Claude",
+        "Google Apps Script",
+        "UI設計",
+        "非エンジニアツール化",
+        "デザインシステム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "個人開発・マネタイズ",
+        "ナレッジ・情報整理",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:44:18.088Z",
+      "markdown_path": "data/notebooklm_sources/1972403125_イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと.md"
+    },
+    {
+      "id": "1972403117",
+      "url": "https://cginterest.com/2026/12/19/gamefactory-motion/",
+      "title": "AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 | CGinterest",
+      "excerpt": "2026年11月23日 - 北京大学やTencent Hunyuanなどの研究チームは、AIエージェントがボーンとモーションを短いパラメーターのプログラムとして書き、決まった計算手順でリギングとアニメーションを行う手法「3AGameFact",
+      "summary": "【結論】LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。\n【NG】LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "CGinterest",
+      "core_rule": "LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。",
+      "anti_pattern": "LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。",
+      "specific_tags": [
+        "3AGameFactory-Motion",
+        "リギング",
+        "モーション生成",
+        "AIエージェント",
+        "IK・FK"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "生成AI・LLM",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:44:37.274Z",
+      "markdown_path": "data/notebooklm_sources/1972403117_AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 _ CGinterest.md"
     }
   ]
 }
