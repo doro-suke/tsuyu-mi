@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T02:44:37.274Z",
+  "updated_at": "2026-12-21T03:00:25.100Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15547,6 +15547,118 @@
       "is_structured": true,
       "analyzed_at": "2026-12-20T02:44:37.274Z",
       "markdown_path": "data/notebooklm_sources/1972403117_AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 _ CGinterest.md"
+    },
+    {
+      "id": "1973609744",
+      "url": "https://automaton-media.com/articles/newsjp/20220416-199337/",
+      "title": "ホラー経営シム『Ravenous Devils』4月30日に国内配信へ。仕立て屋のお客を、レストランで使うお肉にしてしまう極悪夫婦経営 - AUTOMATON",
+      "excerpt": "デベロッパーのBad Vices Gamesは4月15日、『Ravenous Devils』を日本時間4月30日に配信すると発表した。『Ravenous Devils』は、極悪夫婦が連携するホラー経営シミュレーションゲームだ。",
+      "summary": "【結論】インディーゲームの個別タイトル紹介記事であり、システム実装や開発に直接応用できる技術的・設計的ルールは含まれない。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "AUTOMATON",
+      "core_rule": "インディーゲームの個別タイトル紹介記事であり、システム実装や開発に直接応用できる技術的・設計的ルールは含まれない。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Ravenous Devils",
+        "経営シミュレーション",
+        "ホラー",
+        "ゲーム紹介"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "個人開発・マネタイズ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T02:59:25.120Z",
+      "markdown_path": "data/notebooklm_sources/1973609744_ホラー経営シム『Ravenous Devils』4月30日に国内配信へ。仕立て屋のお客を、レストランで使うお肉にしてしまう極悪夫婦経営 - AUTOMATON.md"
+    },
+    {
+      "id": "1973609214",
+      "url": "https://store.steampowered.com/app/2638080/%E5%8B%87%E8%80%85%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%81%AF%E3%81%9C%E3%82%93%E3%82%81%E3%81%A4%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
+      "title": "Save 10% on Annihilated on Steam",
+      "excerpt": "A story-driven roguelite RPG about a journey through the depths with a broken hero — and what they have to answer for. The hero's party has been annihilated: you carry one of them out of a cursed dungeon, learn what broke them, and settle it together. Four routes, four heroes, four reckonings.",
+      "summary": "【結論】Steamのストアページやゲーム仕様の紹介であり、直接的な技術的実装ルールや開発手法は含まれていない。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "Steam",
+      "core_rule": "Steamのストアページやゲーム仕様の紹介であり、直接的な技術的実装ルールや開発手法は含まれていない。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "roguelite",
+        "RPG",
+        "Steam",
+        "game-design",
+        "card-battle"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "マーケティング・SNS"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T02:59:43.840Z",
+      "markdown_path": "data/notebooklm_sources/1973609214_Save 10% on Annihilated on Steam.md"
+    },
+    {
+      "id": "1973608938",
+      "url": "https://www.gamespark.jp/article/2026/12/20/176339.html",
+      "title": "SRPGにこんな「伸びしろ」があったとは！大発明“しもべ酷使システム”で味方をキルして敵もキルする『デモンズナイトフィーバー』！ポップなぷにもちグラフィックとコミカル展開のおかげでノリノリでキルできる",
+      "excerpt": "ブロガー・ライターのゲムぼく。によるプレイレポをお届けします。",
+      "summary": "【結論】シミュレーションRPGにおいて「味方をリソース（生贄や攻撃手段）としてキルする」という尖ったシステムは、ポップなビジュアルやコミカルな世界観と同期させることで受け入れられ、かつ高い戦略的奥深さを生み出せる。\n【NG】ダークで重厚な世界観のまま味方酷使システムを取り入れると、倫理的な不快感や心理的負荷が勝ってしまいエンタメとしての爽快感が損なわれること。",
+      "score": 35,
+      "domain": "game-design",
+      "source": "GameSpark",
+      "core_rule": "シミュレーションRPGにおいて「味方をリソース（生贄や攻撃手段）としてキルする」という尖ったシステムは、ポップなビジュアルやコミカルな世界観と同期させることで受け入れられ、かつ高い戦略的奥深さを生み出せる。",
+      "anti_pattern": "ダークで重厚な世界観のまま味方酷使システムを取り入れると、倫理的な不快感や心理的負荷が勝ってしまいエンタメとしての爽快感が損なわれること。",
+      "specific_tags": [
+        "SRPG",
+        "デモンズナイトフィーバー",
+        "ゲームデザイン",
+        "戦闘システム",
+        "インディーゲーム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T03:00:04.433Z",
+      "markdown_path": "data/notebooklm_sources/1973608938_SRPGにこんな「伸びしろ」があったとは！大発明“しもべ酷使システム”で味方をキルして敵もキルする『デモンズナイトフィーバー.md"
+    },
+    {
+      "id": "1973608741",
+      "url": "https://www.appbank.net/2026/12/19/game/3206178.php",
+      "title": "物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ | AppBank",
+      "excerpt": "物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ",
+      "summary": "【結論】『Rogue Curling』は物理演算ベースのカーリングにBalatro風のビルド要素を組み合わせたローグライクゲームである。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "AppBank",
+      "core_rule": "『Rogue Curling』は物理演算ベースのカーリングにBalatro風のビルド要素を組み合わせたローグライクゲームである。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Rogue Curling",
+        "ローグライク",
+        "デッキビルド",
+        "Steam"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T03:00:25.100Z",
+      "markdown_path": "data/notebooklm_sources/1973608741_物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ.md"
     }
   ]
 }
