@@ -125,7 +125,7 @@
                 <span class="text-[9px] font-bold text-[#8e8e93] uppercase tracking-widest mr-1">Top Focus Tags:</span>
             </div>
             <div class="flex justify-between items-center mt-2">
-                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/21 3:00:25</p>
+                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/23 3:58:42</p>
                 <a href="./data/notebooklm_master.md" target="_blank" class="text-[9px] text-[#e8c3b9] hover:underline font-bold tracking-tight">📝 NotebookLM用統合ソースを開く</a>
             </div>
         </div>
@@ -134,6 +134,406 @@
     <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div id="articlesGrid">
             
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975147490"
+           data-title="業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス"
+           data-summary="【結論】AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。
+【NG】画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。"
+           data-priority="high"
+           data-score="92"
+           data-tags="AI駆動開発,AIエージェント,自動化パイプライン,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 92</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/nttdata_tech/articles/94c9b55922c4e6" target="_blank" rel="noopener noreferrer">業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。</p><p class="leading-relaxed">・ 【NG】画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/nttdata_tech/articles/94c9b55922c4e6" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975147490_業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975199927"
+           data-title="Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み"
+           data-summary="【結論】LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。
+【NG】知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AIエージェント,生成AI・LLM,ナレッジ・情報整理,AI駆動開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/enushi/articles/20260115_antigravity-obsidian-reflexion" target="_blank" rel="noopener noreferrer">Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。</p><p class="leading-relaxed">・ 【NG】知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/enushi/articles/20260115_antigravity-obsidian-reflexion" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975199927_Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975199939"
+           data-title="Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話"
+           data-summary="【結論】Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。
+【NG】長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="プログラミング・インフラ,自動化パイプライン,ナレッジ・情報整理,AI駆動開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/neptune/articles/884bb96f510b93" target="_blank" rel="noopener noreferrer">Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。</p><p class="leading-relaxed">・ 【NG】長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/neptune/articles/884bb96f510b93" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975199939_Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975199949"
+           data-title="Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、/swarm で何ができるか"
+           data-summary="【結論】単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。
+【NG】すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。"
+           data-priority="high"
+           data-score="90"
+           data-tags="AIエージェント,AI駆動開発,自動化パイプライン">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 90</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1" target="_blank" rel="noopener noreferrer">Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、/swarm で何ができるか</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。</p><p class="leading-relaxed">・ 【NG】すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975199949_Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、_swarm で何ができるか.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975199962"
+           data-title="AntigravityでRemotionのSkillをつかって動画を作成してみた"
+           data-summary="【結論】AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。
+【NG】非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="AI駆動開発,動画生成AI,プロンプト・コンテキスト,AIエージェント">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/nari007/articles/df1d4954e903e9" target="_blank" rel="noopener noreferrer">AntigravityでRemotionのSkillをつかって動画を作成してみた</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。</p><p class="leading-relaxed">・ 【NG】非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="動画生成AI" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#動画生成AI</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/nari007/articles/df1d4954e903e9" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975199962_AntigravityでRemotionのSkillをつかって動画を作成してみた.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975199970"
+           data-title="AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発"
+           data-summary="【結論】AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。
+【NG】AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AI駆動開発,個人開発・マネタイズ,プロンプト・コンテキスト,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/cloud_ace_jp/articles/7e55bc3956cd80" target="_blank" rel="noopener noreferrer">AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。</p><p class="leading-relaxed">・ 【NG】AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/cloud_ace_jp/articles/7e55bc3956cd80" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975199970_AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975200048"
+           data-title="YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け"
+           data-summary="【結論】動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。
+【NG】ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。"
+           data-priority="medium"
+           data-score="82"
+           data-tags="生成AI・LLM,自動化パイプライン,ナレッジ・情報整理,AI駆動開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 82</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/tmylabo/articles/yt-visual-gemini-api-vs-agy" target="_blank" rel="noopener noreferrer">YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。</p><p class="leading-relaxed">・ 【NG】ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/tmylabo/articles/yt-visual-gemini-api-vs-agy" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975200048_YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975200058"
+           data-title="Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ"
+           data-summary="【結論】AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。
+【NG】世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AI駆動開発,ゲーム開発,プロンプト・コンテキスト,AIエージェント">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/soundtricker/articles/09fa974fee2cb5" target="_blank" rel="noopener noreferrer">Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。</p><p class="leading-relaxed">・ 【NG】世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/soundtricker/articles/09fa974fee2cb5" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975200058_Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975200066"
+           data-title="AIとの窓口を1つに統一したら、並列開発の形が見えてきた"
+           data-summary="【結論】AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。
+【NG】曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="AIエージェント,AI駆動開発,プロンプト・コンテキスト,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/honeycomb/articles/ai-window-unified-parallel-dev" target="_blank" rel="noopener noreferrer">AIとの窓口を1つに統一したら、並列開発の形が見えてきた</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。</p><p class="leading-relaxed">・ 【NG】曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/honeycomb/articles/ai-window-unified-parallel-dev" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975200066_AIとの窓口を1つに統一したら、並列開発の形が見えてきた.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1975200099"
+           data-title="[自由研究]Antigravityで競馬予想アプリを作ってみた！"
+           data-summary="【結論】AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。
+【NG】すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AI駆動開発,自動化パイプライン,個人開発・マネタイズ,AIエージェント">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/23</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/densan_techblog/articles/a0363eff3dfe45" target="_blank" rel="noopener noreferrer">[自由研究]Antigravityで競馬予想アプリを作ってみた！</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。</p><p class="leading-relaxed">・ 【NG】すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/densan_techblog/articles/a0363eff3dfe45" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1975200099_[自由研究]Antigravityで競馬予想アプリを作ってみた！.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
       <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1973608741"
            data-title="物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ | AppBank"
@@ -22993,19 +23393,19 @@ MCPサーバーを介し、AIエージェントが自律的にゲームを起動
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1786062946"
            data-title="なぜ、2025～2026年頃にプロンプトエンジニアリングはコンテキストエンジニアリングに変化したのか？"
            data-summary="LLMの推論力向上により、指示文の工夫からAIに渡す文脈の設計へ主戦場が移行した
 コンテキストエンジニアリングの本質は、情報の選択・圧縮・分離による業務の情報設計である
 プロンプトは不要になるのではなく、システム指示やツール結果と並ぶ構成部品となる"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="プロンプト・コンテキスト,AI駆動開発,AIエージェント">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -23083,19 +23483,19 @@ MCPサーバーを介し、AIエージェントが自律的にゲームを起動
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1786063003"
            data-title="ClaudeのAPI費用が激減。システムプロンプトを「画像」として読ませる新ツールの仕組み"
            data-summary="長大テキストを画像化してClaude APIに読み込ませる「pxpipe」が登場
 画像面積による課金仕様を利用し、開発コストを最大7割削減可能
 コスト削減の代償として、テキスト読み込み精度が低下するリスクが存在"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="生成AI・LLM">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -23488,19 +23888,19 @@ AIはコードを増やす方向に流れるため、開発者は意識して引
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1775582801"
            data-title="AI時代のPMスキルはプロンプトではない ― 判断を「資産」に変えるループエンジニアリング - Qiita"
            data-summary="プロンプト単位の実行から、再利用可能な「AIアーティファクト」を継続改善するループへと移行する。
 ループを構成する5要素（トリガー/アクション/証明/メモリ/停止条件）に基づき運用を構築する。
 人間が「正しさ」の評価基準を定義し、AIの出力ズレ（ドリフト）を検知してアーティファクトを修正する。"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="AI駆動開発,自動化パイプライン">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -27538,19 +27938,19 @@ Agentツールによる並列レビューと、PlanModeによる実装前のユ�
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1733254602"
            data-title="DevContainerより軽量？Devboxで開発環境を瞬時に作る"
            data-summary="Nixベースの環境構築ツールDevboxを用いて、Dockerより軽量かつ高速に開発環境を作る手法を解説
 root権限がない環境やVS Code Remote SSHに対応するための、具体的なシェル設定スクリプトを提示
 devbox initとdirenvの連携により、プロジェクトごとにPATHやツール群を自動的に切り替える手順を明記"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="自動化パイプライン">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -33703,19 +34103,19 @@ AWS FirecrackerやAzure Dynamic Sessionsなど主要各社の具体的な隔離�
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1702129682"
            data-title="【マジクラ】 NotebookLMのソース、実は一括ダウンロードできます｜まじん"
            data-summary="NotebookLMに保存したソースを一括でローカルへダウンロードする具体的な手順を解説。
 標準機能にはない一括抽出を実現し、Claude Code等の外部AIツールへのデータ流用を支援。
 データのバックアップやコンテキスト管理を効率化し、手作業によるコピペの時間を削減可能。"
-           data-priority="medium"
+           data-priority="low"
            data-score="55"
            data-tags="マーケティング・SNS,AI駆動開発,プログラミング・インフラ">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 55</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 55</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:00:25.100Z",
+  "updated_at": "2026-12-23T03:58:42.635Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15659,6 +15659,315 @@
       "is_structured": true,
       "analyzed_at": "2026-12-21T03:00:25.100Z",
       "markdown_path": "data/notebooklm_sources/1973608741_物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ.md"
+    },
+    {
+      "id": "1975200099",
+      "url": "https://zenn.dev/densan_techblog/articles/a0363eff3dfe45",
+      "title": "[自由研究]Antigravityで競馬予想アプリを作ってみた！",
+      "excerpt": "この記事はDSKアドベントカレンダーの19日目の記事です。🎄",
+      "summary": "【結論】AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。\n【NG】すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。",
+      "anti_pattern": "すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。",
+      "specific_tags": [
+        "LightGBM",
+        "BigQuery",
+        "Cloud Run",
+        "AIエージェント",
+        "ハーネスエンジニアリング"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "自動化パイプライン",
+        "個人開発・マネタイズ",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:03.608Z",
+      "markdown_path": "data/notebooklm_sources/1975200099_[自由研究]Antigravityで競馬予想アプリを作ってみた！.md"
+    },
+    {
+      "id": "1975200066",
+      "url": "https://zenn.dev/honeycomb/articles/ai-window-unified-parallel-dev",
+      "title": "AIとの窓口を1つに統一したら、並列開発の形が見えてきた",
+      "excerpt": "個人開発でAIを複数使っていると、だんだん「どのAIに何を頼んだか」「どこで承認したか」を自分が管理する側になってしまう。",
+      "summary": "【結論】AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。\n【NG】曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。",
+      "score": 75,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。",
+      "anti_pattern": "曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。",
+      "specific_tags": [
+        "AI窓口統一",
+        "並列開発",
+        "Antigravity CLI",
+        "Muse",
+        "自動化パイプライン"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:20.933Z",
+      "markdown_path": "data/notebooklm_sources/1975200066_AIとの窓口を1つに統一したら、並列開発の形が見えてきた.md"
+    },
+    {
+      "id": "1975200058",
+      "url": "https://zenn.dev/soundtricker/articles/09fa974fee2cb5",
+      "title": "Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ",
+      "excerpt": "こんにちは、サントリーこと大橋です。",
+      "summary": "【結論】AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。\n【NG】世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Zenn",
+      "core_rule": "AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。",
+      "anti_pattern": "世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。",
+      "specific_tags": [
+        "Antigravity",
+        "AIエージェント",
+        "スキル設計",
+        "Vanilla JS",
+        "ブラウザゲーム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "プロンプト・コンテキスト",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:39.078Z",
+      "markdown_path": "data/notebooklm_sources/1975200058_Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ.md"
+    },
+    {
+      "id": "1975200048",
+      "url": "https://zenn.dev/tmylabo/articles/yt-visual-gemini-api-vs-agy",
+      "title": "YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け",
+      "excerpt": "YouTube の動画を AI に要約させるとき、多くの道具は字幕だけを読んでいます。\nでも解説動画の大事な情報は、意外と画面にしか出ていないことがあります。",
+      "summary": "【結論】動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。\n【NG】ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。",
+      "score": 82,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。",
+      "anti_pattern": "ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。",
+      "specific_tags": [
+        "Gemini API",
+        "Antigravity CLI",
+        "yt-dlp",
+        "ffmpeg",
+        "動画解析"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "生成AI・LLM",
+        "自動化パイプライン",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:56.965Z",
+      "markdown_path": "data/notebooklm_sources/1975200048_YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け.md"
+    },
+    {
+      "id": "1975199970",
+      "url": "https://zenn.dev/cloud_ace_jp/articles/7e55bc3956cd80",
+      "title": "AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発",
+      "excerpt": "こんにちは、クラウドエース株式会社 第一開発部の喜村です。",
+      "summary": "【結論】AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。\n【NG】AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。",
+      "anti_pattern": "AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。",
+      "specific_tags": [
+        "AI駆動開発",
+        "Gemini",
+        "Antigravity",
+        "Google AI Studio",
+        "Vercel",
+        "Supabase"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "個人開発・マネタイズ",
+        "プロンプト・コンテキスト",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:14.413Z",
+      "markdown_path": "data/notebooklm_sources/1975199970_AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発.md"
+    },
+    {
+      "id": "1975199962",
+      "url": "https://zenn.dev/nari007/articles/df1d4954e903e9",
+      "title": "AntigravityでRemotionのSkillをつかって動画を作成してみた",
+      "excerpt": "Remotionが気になったので、Claude Codeではなく普段使っているAntigravityでもskillを使って動画作成できるかな？と思って実験した記事です。",
+      "summary": "【結論】AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。\n【NG】非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。",
+      "score": 75,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。",
+      "anti_pattern": "非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。",
+      "specific_tags": [
+        "Remotion",
+        "Antigravity",
+        "AIエージェント",
+        "スキル拡張",
+        "React動画生成"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "動画生成AI",
+        "プロンプト・コンテキスト",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:31.714Z",
+      "markdown_path": "data/notebooklm_sources/1975199962_AntigravityでRemotionのSkillをつかって動画を作成してみた.md"
+    },
+    {
+      "id": "1975199949",
+      "url": "https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1",
+      "title": "Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、/swarm で何ができるか",
+      "excerpt": "佐藤一憲（Google Cloud, Developer Advocate）",
+      "summary": "【結論】単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。\n【NG】すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。",
+      "score": 90,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。",
+      "anti_pattern": "すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。",
+      "specific_tags": [
+        "Antigravity",
+        "スウォーム開発",
+        "AGY",
+        "マルチエージェント",
+        "開発自動化"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "自動化パイプライン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:49.356Z",
+      "markdown_path": "data/notebooklm_sources/1975199949_Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、_swarm で何ができるか.md"
+    },
+    {
+      "id": "1975199939",
+      "url": "https://zenn.dev/neptune/articles/884bb96f510b93",
+      "title": "Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話",
+      "excerpt": "年末年始のお休みの間にAntigravityを1日中動かしてNext.jsでアプリ開発していたところ、そのせいでPCの空き容量がとても減っていることに気づきました。(他に思い当たることがなかった)\n原因を特定して解決できたので備忘録です。",
+      "summary": "【結論】Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。\n【NG】長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。",
+      "anti_pattern": "長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。",
+      "specific_tags": [
+        "Antigravity",
+        "macOS",
+        "キャッシュ削除",
+        "ディスク容量"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "プログラミング・インフラ",
+        "自動化パイプライン",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:06.915Z",
+      "markdown_path": "data/notebooklm_sources/1975199939_Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話.md"
+    },
+    {
+      "id": "1975199927",
+      "url": "https://zenn.dev/enushi/articles/20260115_antigravity-obsidian-reflexion",
+      "title": "Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み",
+      "excerpt": "結論から言います。",
+      "summary": "【結論】LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。\n【NG】知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。",
+      "anti_pattern": "知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。",
+      "specific_tags": [
+        "Reflexion",
+        "Obsidian",
+        "Zettelkasten",
+        "Antigravity",
+        "自己改善"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "生成AI・LLM",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:24.494Z",
+      "markdown_path": "data/notebooklm_sources/1975199927_Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み.md"
+    },
+    {
+      "id": "1975147490",
+      "url": "https://zenn.dev/nttdata_tech/articles/94c9b55922c4e6",
+      "title": "業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス",
+      "excerpt": "生成AIで作ったスライドを、手直しせずに、そのまま社内や顧客に出せる資料にしたい。\nHTMLでスライドを作る方法も、今は広がっています。それでも、私の周りの会社の資料は、今もMicrosoft PowerPoint（PPTX）でやり取りされています。企業の文化は、そう簡単には変わりません。\nだから私は、PPTXをAgent（Claude CodeやCodexのように、自分で手順を進めるAI）で作りきることにこだわりました。\n以前は、AIでスライドを作るたびに、次のことに困っていました。",
+      "summary": "【結論】AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。\n【NG】画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。",
+      "score": 92,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。",
+      "anti_pattern": "画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。",
+      "specific_tags": [
+        "Claude Code",
+        "PowerPoint",
+        "画像生成AI",
+        "PPTX自動化",
+        "ハーネス設計"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:42.635Z",
+      "markdown_path": "data/notebooklm_sources/1975147490_業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス.md"
     }
   ]
 }
