@@ -20,7 +20,7 @@
 - 2026-12-23: Shorts 草案の予約9本の答え合わせ完了。点数と d3 の順位相関 0.12（n=9）で目安にならず、**vault 登録には進まない**（`docs/drafts/shorts-jp/references/prediction_ch3_20261209.md` 末尾）。
 - 2026-12-05: ゲーム開発スキルは使う時に検品（記事 2026120501）。
 - 2026-12-04: 六花PdMへ KB の知見地図を回答（コード・台帳の変更なし。販売・集客の記事は薄い）。EL4CTEO/blender-skills 4件(core・export・asset-qa・game-opt)を vault 承認、video は未承認のまま。intake_report.js 修正は 59dcec5。 動画制作セッション(ai-f5)への助言（このリポのコード変更なし）。判断待ち2件と次手順は WIP.md 末尾。
-- 2026-12-04 f59c745 まで push 済み。残り: settings.json の Edit deny 重複の確認、本番ページの表示確認。
+- 2026-12-04 f59c745 まで push 済み。残り: 本番ページの表示確認（Edit deny の重複は 12-23 に削除）。司書の外れ記録手順を追加（配布は `install_skills.js` 未実行）。
 - **スキル司書**: 次フェーズ候補は `QUESTIONS.md`（#14 台帳の title/source 保護等）。
 - **製品化時（オーナー操作）**: 「Cloudflare Pages 接続・表示確認 → その後 Private 化」の順で実施（`docs/REPORT_to_rikka_2026-11-16.md`）。
 - **未検証**: Mac/Linux・古い curl での実環境動作。戻し方・未構造化記事変換（`convert_structured.js`）は WIP.md 参照。
