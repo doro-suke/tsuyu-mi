@@ -66,3 +66,7 @@
 - **判断**: `data/skill_vault/` および `kb_feedback.json` の `vault:*` 実績が 0 件のため、`.claude/skills/` への実配備（`--route C`）はフェーズ 4 送りとし、フェーズ 3 では適格判定コマンド `skill_approve.js candidates` のみを実装した。
 - **仮の適格基準**: `status === 'active'`, `route === 'A'`, `verdict_at_approval === 'NO_FLAGS'`, 直近 30 日以内の文脈付き `useful >= 3` かつ異なる `query` 文脈 `>= 2`、かつ `miss <= useful`（`search_kb.js` の `--query` あり/なしの記録仕様に合わせて合算）。
 
+
+#### #16 追記（2026-12-15）
+- オーナー方針「安全確認を通ったサードパーティは有効にして試用し、継続を判断する」により、ルート C を手動導入 CLI `scripts/skill_activate.js` として実装。上の自動昇格基準（useful 実績）は使わない。
+- 仮の既定値（オーナーが変更可）: Vesper リポジトリは導入先にしない／除外ファイルを参照するスキルは拒否／一括承認（tty-batch）は注意表示つきで導入可。詳細は `.claude/plans/skill-activation-phase5.md` §7。

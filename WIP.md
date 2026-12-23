@@ -408,3 +408,112 @@
 - 戻し方: docs/drafts/game-juice/ の削除と、この節・STATE.md の該当行の取り消し。
 - 次回: ノウハウ集への転記 / KB・vault 登録の要否をユーザーに確認。ゲームが決まれば「0. 埋める欄」から適用。
 - 追記: ユーザー承認を得て、Sorted_03_Web制作・デザイン/ノウハウ・テクニックまとめ.md の末尾に「## 7. ゲーム演出」を追加。戻し方はその節の削除。
+
+## 2026-12-14 22:47 セッション終了時の引き継ぎ（Claude Code）
+- 完了: 演出レシピ集を作成し `ce71c62` でコミット（4ファイル）。ノウハウ集への §7 転記も完了（上の節の「次回: 転記の確認」は解消）。
+- テスト: ドキュメントのみの変更で未実行。確認したのはレシピ集へのリンク先の存在とコミット対象の4ファイル。
+- 未完了: KB・vault 登録の要否（未確認・未実施）。ゲームは未定で、実プレイでの検証もしていない。
+- 未 push: main は origin より4コミット先行（push はオーナー承認後）。
+- 未コミット: この節、.claude/settings*.json（以前からの変更）、docs/REPORT_chimera_meld_ui_2026-12-07.md、docs/REPORT_to_rikka_2026-12-09.md。
+- 再開手順: STATE.md → この節 → docs/drafts/game-juice/README.md。ゲームが決まったら「0. ゲームごとに埋める欄」から始め、最初は R1〜R4。
+
+## 2026-12-14 GIGAZINE 2記事の KB 登録（Claude Code）
+- 経緯: オーナー提示の5記事を評価し、一任を受けて2本を登録（Amber Eye＝loc_20261214_8b0a401c31、Subway Legibility＝loc_20261214_4aa761af7f）。残り3本（インディー1年目・Civ開発史・Game*Spark紹介）は見送り。
+- 事前作業: origin/main の自動同期11コミットを merge（46dc70a）。bookmarks.json はID統合、index/master は再生成。
+- 確認: 計815件、search_kb で2件がヒット、test_search_kb_baseline 12/0。
+- 未確認: stfj.net の講演ページは証明書期限切れで開けず、GIGAZINE の記述のみ。score 82/80 は手動設定。
+- 戻し方: 登録コミットを `git revert <hash>`。作業用 data/backups/register_20261214.js は gitignore 配下。
+- 次回: push はオーナー指示後。
+- 追記: オーナーが `git push origin main` を実行（c699200..0c85c90、未push分6コミット）。上記の「未push」は解消。
+
+## 2026-12-14 Shorts 草案を Git 管理から除外（Claude Code）
+- 理由: 公開リポジトリに Ch3 の実測値・動画ID・仮説が載るため。オーナー一任で実施。
+- 変更: `git rm -r --cached docs/drafts/shorts-jp` と .gitignore 追記。手元のファイルは保持（今後の変更は版管理されない）。過去の履歴には残る。WIP.md・STATE.md の要約記述は残置。
+- 戻し方: 該当コミットを `git revert`。
+- 追記: オーナーが push（0c85c90..e881970）。origin/main の最新版から草案が消えたことを確認。
+
+## 2026-12-14 23:30 セッション終了時の引き継ぎ（Claude Code）
+- 状態: main は origin と一致（e881970）。2記事の登録と Shorts 草案の除外は push 済み。本番ダッシュボードの表示は未確認。
+- テスト: test_search_kb_baseline 12/0（2記事の登録後）。他のテストは未実行。
+- 未コミット: WIP.md・STATE.md（この引き継ぎ）、data/kb_feedback.json、.claude/settings*.json（本セッション前からの変更）、docs/REPORT_*.md 2件（未追跡）。WIP.md をコミットして push すると公開される。
+- 判断待ち: 過去の Git 履歴に残る Shorts 草案を消すか（書き換えと強制 push。承認が必要）。20選記事の原文掲載をそのままにするか。
+- 次回: ① 2026-12-16 以降に Shorts 予約9本の d3 答え合わせ（docs/drafts/shorts-jp/references/prediction_ch3_20261209.md、ローカル専用）。② 本番ページで2記事の表示確認。
+- 再開手順: STATE.md → この節 → `git status --short` → `git fetch`。
+
+## 2026-12-14 23:52 ゲーム相談と他作品の仕組み分析（Claude Code）
+- 依頼: ゲーム案への意見と、ブラウザゲーム『魔王軍採用録』の面白さの言語化。
+- 完了: `docs/ANALYSIS_maougun_saiyouroku_2026-12-14.md`（1日の流れと待ちの重なり／費用・収入の表／仕掛けと試作の確認項目）。材料は録画1本を5秒おきに確認。数値は読取・導出・推定を区別し、排出率と遠征の成功計算式は TODO_VERIFY。
+- テスト: 文書のみの追加で未実行。ゲーム内容は実プレイしていない。
+- 新作案: 流用元を使った2案を提示し、オーナーが却下。新しい案は未着手（どんな役で何をするゲームがよいかの手がかり待ち）。
+- 公開に関する注意: このリポジトリは公開。分析書は未追跡のままで、コミットして push すると公開される（他者の作品の分析を含む）。
+- 戻し方: 分析書のファイルを削除し、この節と STATE.md の該当行を取り消す。
+- 再開手順: STATE.md → この節 → 分析書の「3.」。
+
+### 追記: note記事の素材（2026-12-14）
+- 作成: `docs/NOTE_material_maougun_saiyouroku_2026-12-14.md`。分析書には77日目の★5二体の行を追記。
+- 未確認: 制作者名、スクショ掲載条件、URLがオーナーの遊んだものと同じか、公開ページでゲームが動くか。
+- テストなし（文書のみ）。戻し方: 素材ファイルを削除し、STATE.md の該当記述を戻す。
+- 次: オーナーが上の未確認を確かめてから原稿化。
+- 訂正: 「73日目」としていた場面は76日目の読み違い（ドット字の6と3）。素材と分析書の両方を直した。
+- 原稿化の前に決めること: 妻の話を載せるか／想定読者は遊ぶ人か作る人か（上の未確認事項と合わせてオーナー回答待ち）。
+- 再開手順: 素材ファイルの「0. 公開前に確認すること」→ 回答を反映 → 原稿を書く。
+
+## 2026-12-15 スキル現状の確認と vesper-kb description の統一（Claude Code）
+- 変更: `templates/vesper_kb_skill.md` の description を `~/.claude/skills/vesper-kb/SKILL.md` の短文に合わせた（差分一致を確認）。テストは未実行（説明文のみ）。
+- 未実施: `scripts/install_skills.js`（ワークスペース外への書き込み）とコミット。Gemini 配布先は長文のまま。
+- 戻し方: `git checkout -- templates/vesper_kb_skill.md`。
+
+### 追記: 公式プラグイン導入（2026-12-15）
+- 方針: 公式は積極採用、サードパーティは安全確認後（メモリ skill-adoption-policy）。
+- オーナーが user スコープで導入: frontend-design / session-report / playground（@claude-plugins-official）。読み込み後の動作は未確認。
+- 戻し方: `claude plugin uninstall <name>@claude-plugins-official`。
+- 未決: Organ Poker 側の frontend-design 重複（project スコープ）を外すか。安全確認済みサードパーティを参照資料に留めるか、有効なスキルにするか。
+- 回答（2026-12-15）: 安全確認を通ったサードパーティは有効なスキルにしたい（route C、QUESTIONS #16）。未実装。
+- 調査: intake_scan.js は有効化向けの検査（allowed-tools・hooks・本文の !`cmd`）がない。vault 10件は REVIEW のため現行の昇格条件では0件。reanimate は scripts 本体が未取得。arjun988 は SKILL.md 73個。
+- 次: 導入先と合格基準の回答後、planner → generator → evaluator。
+- Organ Poker の重複版 frontend-design はオーナーがアンインストール（解決）。同リポジトリの .claude/settings.json の変更は未コミット。
+
+### 追記: 承認済みスキルの有効化 CLI（2026-12-15・QUESTIONS #16）
+- 追加: `scripts/skill_activate.js`、`scripts/lib/skill_activate.js`、`scripts/test_skill_activate.js`、`docs/skill_activation_manual_check.md`、`docs/skill_trials.md`、`.claude/plans/skill-activation-phase5.md`、`.gitignore`（台帳を除外）。すべて未コミット。
+- 検証: 独立評価 NEEDS_REVISION → 修正 → 再評価 PASS。新テスト 265 PASS / 0 FAIL、回帰5本 exit 0。実端末の手動確認は未実施（初回導入で兼ねる）。
+- ワークスペース外: 共通 `~/.claude/CLAUDE.md` に §7（スキルの自動利用と提案）を追記（オーナー承認）。戻し方は §7 の削除。
+- 残り（LOW）: 既存スキルの name がフロー記法・全体字下げ等の作為的な形だと重複を検出しない。追記成功後のロック削除失敗でロックが残る。
+- 戻し方: 上記の追加ファイルは未追跡。`.gitignore` は差分の該当行を戻す。導入済みスキルは `uninstall`。
+- 次: オーナーが game-feel / game-ui-basics / godot-signals-groups を猫の手も借りてNTR と Godot_MVP_Boilerplate に導入 → `docs/skill_trials.md` に開始日と見直し日（2週間後）を記入。
+- 2026-12-15: オーナーが実端末で6件（3スキル×2プロジェクト）を導入。`status` は全件 ok。手動確認の項目1は合格、2〜6は未実施。見直し日 2026-12-29。
+- 2026-12-15: 夜間ループ（nightly-run）に試用スキルは入らない見込み。作業コピーは HEAD から作り、skills は複製しない。HEAD に nightly-run があるため本体側へのフォールバックも起きない（スクリプトと公式ドキュメントで確認、実行はしていない）。3件をコミットしないことが条件。
+- 2026-12-15: オーナーの `/skills` 表示で3件が project スキルとして読み込まれていることを確認（片方のプロジェクト。表示内容から猫の手側と推定）。手動確認の項目3は合格。
+
+### 追記: wrap-up（2026-12-15）
+- コミット: 有効化 CLI 一式は `9b2a935`（未push）。上の「すべて未コミット」は旧状態。`docs/skill_trials.md` はプロジェクト名を含むため未追跡のまま（公開リポジトリ）。
+- 猫の手も借りてNTR: CLAUDE.md の4コマンド（verify-data-schema / run-autopilot / gdscript-lint / godot-playbook）は `.agents/skills/` に実在（Git 管理下）。Claude Code は読み込まないため `/` で呼べない。CLAUDE.md から消さない。
+- 提案: `.agents/skills` は移動せず、`.claude/skills/<名前>/SKILL.md` に参照1行の入口を4件作る。依頼文はオーナーに渡した。wrap-up 時点で未作成。手順書の中身と現行コードの一致は未確認。
+- 次回の開始手順: ①同プロジェクトで `/skills` に4件が出るか確認 ②2026-12-29 以降、試用3件×2の継続可否を聞いて `docs/skill_trials.md` の判定欄へ記入。
+- 未コミット: STATE.md / WIP.md / QUESTIONS.md / templates/vesper_kb_skill.md（戻し方は各 `git checkout -- <file>`。STATE/WIP/QUESTIONS は本日分以外が無いか差分を確認してから）。
+
+## 2026-12-15 猫の手じっくりver. への引き継ぎ
+- note記事の原稿化は保留（オーナー指示）。
+- 作成: `猫の手も借りてNTR/docs/jikkuri_handoff.md`（未コミット。コードは変更なし）。戻し方: このファイルを削除するだけ。
+- 次回: 猫の手フォルダのセッションで引き継ぎ書を読み、計画から始める。2版の持ち方は「相手方のセッションで決定済み」（内容は未確認）。
+- 2026-12-15 追記: 2セッションの批判的すり合わせ完了。合意案とオーナー判断待ち4件は `猫の手も借りてNTR/docs/jikkuri_handoff.md`（猫の手側が管理）。参考文は `docs/REFERENCE_maougun_saiyouroku_owner_2026-12-15.md`（未追跡）。実装はオーナー指示待ち。
+- 2026-12-15: オーナーが「2エージェントの合意内容は一任」と回答。判断待ち4件は推奨どおりとして猫の手側へ伝達。実装は猫の手セッション側。
+
+## 2026-12-15 猫の手じっくりver. 段階1の了承と画面改善案のレビュー
+- 段階1（5日の試作）: 猫の手側が検査合格と報告。合意文から変えた2点（足止めは会話で増える警戒だけ抑える／朝の条件違反の警戒 5→10）を了承。根拠は `猫の手も借りてNTR/docs/jikkuri_handoff.md` のボット結果で、こちらでは再実行していない。
+- 残課題として依頼: 寝坊の抽選で勝率が偏る（寝坊なし94%／あり44%、考えて遊ぶ方針）。段階2の前に直す。
+- 画面改善案のレビューを返信（コード `scripts/jikkuri/jikkuri_screen.gd` / `jikkuri_state.gd` と `data/jikkuri/*.json` を読んだ。画面は未確認）。主な指摘: 「欲情+10未満は空振りで警戒+10・猫1匹休み」が画面のどこにも無い／余裕を「あと15」で出す／配置中に条件違反を予告／本番は選ぶ前に○×／列の効果は hover だけにしない／帯は ui-three-reads.md の既存ゲージ2本と同扱い（解釈は推測）。
+- 猫の手側が採用して実装に入ると返答。既読フラグは settings.cfg に置く。
+- このリポジトリの変更: `docs/REFERENCE_maougun_saiyouroku_owner_2026-12-15.md` 追記（未追跡）。ゲームコード・テスト・コミット・push は無し。
+- 次回: 猫の手側の実装後、オーナーの試遊で「帯の要否」「初見で進め方が分かるか」を確認。戻し方は docs の追記分を消すだけ。
+
+## 2026-12-23 Shorts 草案の答え合わせ（Claude Code）
+- 予約9本の事前採点と d3 再生数を照合。順位相関 0.12（n=9、1本除くと -0.28〜0.36）。P1 は支持できず、P2 は形式差と切り分けられない、P3 は当たり（d3≥1,200 は1本）。vault 登録には進まない。
+- 変更: `docs/drafts/shorts-jp/` の prediction・backtest に結果を追記、SKILL.md に注意書き1行（いずれも Git 管理外）、STATE.md を更新。kpi_windows.csv は読み取りのみ。
+- 戻し方: 追記した節と注意書きの行を削除する（Git では戻せない）。
+- 次: 草案は参考のまま保持。伸びの要因を探すなら、台本の体裁以外（題材・題名）を事前予測してから検証する（未着手）。
+
+## 2026-12-23 残タスクの整理と外れ記録の追加（Claude Code・オーナー一任）
+- `templates/vesper_librarian_agent_{claude,agy}.md` に、明らかな検索ノイズを `feedback --miss` で記録する手順を追加。`install_skills.js` は未実行なので、配布先の司書にはまだ反映されていない。
+- `.claude/settings.json` の重複した Edit deny 3件を削除（ルールの内容は同じ）。`settings.local.json` の差分は未コミットのまま。
+- 記録類をコミットし、origin/main を merge。push はしていない。未追跡の docs 6件は公開判断待ちで含めない。
+- 戻し方: 該当コミットを `git revert`。

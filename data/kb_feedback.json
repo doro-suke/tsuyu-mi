@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:40:39.874Z",
+  "updated_at": "2026-12-16T08:45:10.144Z",
   "articles": {
     "1702129665": {
       "useful": 2,
@@ -174,7 +174,7 @@
       ]
     },
     "1705373770": {
-      "useful": 3,
+      "useful": 4,
       "miss": 0,
       "query_feedback": [
         {
@@ -207,6 +207,12 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-07T10:24:01.151Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "実制作へ反映",
+          "at": "2026-12-14T14:13:00.337Z"
         }
       ]
     },
@@ -745,7 +751,7 @@
       ]
     },
     "vault:20261123-174101-csoda-game_ui_basics": {
-      "useful": 5,
+      "useful": 6,
       "miss": 0,
       "query_feedback": [
         {
@@ -790,6 +796,12 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-14T13:40:39.873Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-14T14:05:07.147Z"
         }
       ]
     },
@@ -820,7 +832,7 @@
       ]
     },
     "vault:20261129-083644-gamedev-skills-awesome-gamedev-agent-skills": {
-      "useful": 3,
+      "useful": 4,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -841,6 +853,12 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-14T13:40:39.643Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-14T14:05:06.939Z"
         }
       ]
     },
@@ -873,6 +891,19 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-02T09:17:12.974Z"
+        }
+      ]
+    },
+    "vault:20261204-093349-EL4CTEO-blender-skills": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "Godot向けBlender 5.3 glTF/GLB書き出し設計参照",
+          "at": "2026-12-16T08:45:10.144Z"
         }
       ]
     }

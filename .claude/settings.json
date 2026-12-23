@@ -2,7 +2,10 @@
   "permissions": {
     "deny": [
       "Read(**/.env)",
-      "Read(**/.env.*)"
+      "Read(**/.env.*)",
+      "Edit(scripts/skill_approve.js)",
+      "Edit(scripts/lib/skill_approve.js)",
+      "Edit(data/skill_vault/**)"
     ]
   }
 }
