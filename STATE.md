@@ -13,7 +13,7 @@
 - 2026-12-07: chimera_meld の UI/UX 提案書 `docs/REPORT_chimera_meld_ui_2026-12-07.md`（未コミット）。主要項目は Godot 側で実装済み。ドット風の見た目の追加作業はユーザー判断待ち（WIP.md 末尾）
 - 2026-12-05: ゲーム開発ツール20選を KB 記事 2026120501 として登録（push 済み。詳細は WIP.md 末尾）
 - 2026-12-02: ローカルメディア取り込みパイプライン（`ingest_local_media.js`）追加＋`Photos-1-001` 19件取り込み（コードは 910ca46、データも反映済み・push 済み）
-- 2026-12-15: 承認済みスキルをプロジェクトへ導入する CLI `scripts/skill_activate.js`（9b2a935、未push）。独立評価 PASS（新テスト265件、回帰5本）。3件×2プロジェクトを試用中（見直し 12-29、`docs/skill_trials.md`＝未追跡）、全プロジェクト向け指示は共通 CLAUDE.md §7。別プロジェクトの `.agents/skills` 4件の入口作成は未確認（WIP.md 末尾）
+- 2026-12-15: 承認済みスキルをプロジェクトへ導入する CLI `scripts/skill_activate.js`（9b2a935、12-23 に push 済み）。独立評価 PASS（新テスト265件、回帰5本）。3件×2プロジェクトを試用中（見直し 12-29、`docs/skill_trials.md`＝未追跡）、全プロジェクト向け指示は共通 CLAUDE.md §7。別プロジェクトの `.agents/skills` 4件の入口作成は未確認（WIP.md 末尾）
 - 2026-11-29 以前: ゲーム開発系スキル取り込み（d7d8cbb）、スキル司書フェーズ2（ac295f6..96a3a5b, 9023194、blender-skills 承認済み）
 
 ## 次回課題・既知の課題
