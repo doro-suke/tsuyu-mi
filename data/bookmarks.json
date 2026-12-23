@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:27:03.673Z",
+  "updated_at": "2026-12-23T03:58:42.635Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -15393,6 +15393,581 @@
       "is_structured": true,
       "analyzed_at": "2026-12-12T12:51:19.798Z",
       "markdown_path": "data/notebooklm_sources/1963030101_駆け出しエンジニアがAI承認マシーンにならないために.md"
+    },
+    {
+      "id": "1966690972",
+      "url": "https://gamemakers.jp/article/2026_12_12_153785/",
+      "title": "GodotエディタをAIエージェントから操作できる「Xogot AI」が無料・オープンソースで公開。今週のゲーム開発関連ツールまとめ｜ゲームメーカーズ",
+      "excerpt": "本記事では、普段のニュース記事では紹介しきれなかったツールやエンジンのリリース・アップデート情報をまとめてお送りします。",
+      "summary": "【結論】Godot 4.4以降のプロジェクトでは、外部AIエージェントから直接エディタ操作が可能な「Xogot AI」を活用してレベルデザインやUI構築を効率化すべきである。",
+      "score": 65,
+      "domain": "godot-impl",
+      "source": "ゲームメーカーズ",
+      "core_rule": "Godot 4.4以降のプロジェクトでは、外部AIエージェントから直接エディタ操作が可能な「Xogot AI」を活用してレベルデザインやUI構築を効率化すべきである。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Godot 4.4",
+        "Xogot AI",
+        "Blender 5.3.1",
+        "Claude Code",
+        "オープンソース"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "プログラミング・インフラ",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-15T17:28:48.978Z",
+      "markdown_path": "data/notebooklm_sources/1966690972_GodotエディタをAIエージェントから操作できる「Xogot AI」が無料・オープンソースで公開。今週のゲーム開発関連ツールまとめ｜ゲーム.md"
+    },
+    {
+      "id": "1966690951",
+      "url": "https://zenn.dev/karamage/articles/b43b54961559ea",
+      "title": "地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている",
+      "excerpt": "",
+      "summary": "【結論】非決定論的な自然言語仕様やAIレビューを直列に積み上げる「非決定論の掛け算」を避け、出口に決定論的なQuality Gate（機械的検証）を置くべきである。\n【NG】自然言語のマークダウン仕様書を山のように書き、AIに複数エージェントで敵対的レビューや自己申告の合格判定を直列で繰り返させること。",
+      "score": 95,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "非決定論的な自然言語仕様やAIレビューを直列に積み上げる「非決定論の掛け算」を避け、出口に決定論的なQuality Gate（機械的検証）を置くべきである。",
+      "anti_pattern": "自然言語のマークダウン仕様書を山のように書き、AIに複数エージェントで敵対的レビューや自己申告の合格判定を直列で繰り返させること。",
+      "specific_tags": [
+        "SDD",
+        "BDD",
+        "Quality Gate",
+        "非決定論",
+        "AI駆動開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "自動化パイプライン",
+        "セキュリティ・品質"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-17T03:49:20.506Z",
+      "markdown_path": "data/notebooklm_sources/1966690951_地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている.md"
+    },
+    {
+      "id": "1972403150",
+      "url": "https://qiita.com/nogataka/items/5a15941bf2b99e00aee5",
+      "title": "Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita",
+      "excerpt": "Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例",
+      "summary": "【結論】Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。\n【NG】以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。",
+      "score": 92,
+      "domain": "other",
+      "source": "Qiita",
+      "core_rule": "Claude Codeの作業効率化と品質維持のためには、過剰なルールや無駄な委譲（アンチパターン）を監査コマンドで排除し、合格率と1件あたりのコスト・所要時間を実測して採用判断を下すべきである。",
+      "anti_pattern": "以前の失敗を防ぐために「毎回別の担当に調査させる」「確認を何度も挟む」といった冗長なルールをCLAUDE.mdに残し続け、無駄なトークン消費と作業遅延を招くこと。",
+      "specific_tags": [
+        "Claude Code",
+        "ハーネス設計",
+        "プロンプト最適化",
+        "エージェント評価"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "セキュリティ・品質",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:43:59.739Z",
+      "markdown_path": "data/notebooklm_sources/1972403150_Claude Codeのハーネス設計で避けたい9つのアンチパターンと解決例 - Qiita.md"
+    },
+    {
+      "id": "1972403125",
+      "url": "https://zenn.dev/port_inc/articles/322c17e0690a14",
+      "title": "イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと",
+      "excerpt": "🎄この記事はポート株式会社 サービス開発部 Advent Calendar 2026の18日目の記事です🎄",
+      "summary": "【結論】AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。\n【NG】AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発において、コード生成やUIデザインの骨組みはAIに任せつつ、ブランドガイドラインの遵守や微細な視覚的違和感の修正は人間が厳格にコントロールすべきである。",
+      "anti_pattern": "AIの提案する機能を無制限にすべて採用し、利用目的やブランド表現を逸脱するカスタマイズ性を許可してしまうこと。",
+      "specific_tags": [
+        "Claude",
+        "Google Apps Script",
+        "UI設計",
+        "非エンジニアツール化",
+        "デザインシステム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "個人開発・マネタイズ",
+        "ナレッジ・情報整理",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:44:18.088Z",
+      "markdown_path": "data/notebooklm_sources/1972403125_イラストシステムをClaudeでツール化して、任せたこと、任せなかったこと.md"
+    },
+    {
+      "id": "1972403117",
+      "url": "https://cginterest.com/2026/12/19/gamefactory-motion/",
+      "title": "AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 | CGinterest",
+      "excerpt": "2026年11月23日 - 北京大学やTencent Hunyuanなどの研究チームは、AIエージェントがボーンとモーションを短いパラメーターのプログラムとして書き、決まった計算手順でリギングとアニメーションを行う手法「3AGameFact",
+      "summary": "【結論】LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。\n【NG】LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "CGinterest",
+      "core_rule": "LLMには骨格設定とモーションのパラメータのみを書かせ、ボーンの長さや接地・IK計算などの厳密な処理は決定論的なPythonの実行部に任せることで、柔軟性と動作の正確性を両立すべきである。",
+      "anti_pattern": "LLMに関節の座標を1フレームずつ直接書き込ませたり、特殊な骨格構造に対して専用のモーション生成モデルをそのまま適用して指示の順番や角度を破綻させること。",
+      "specific_tags": [
+        "3AGameFactory-Motion",
+        "リギング",
+        "モーション生成",
+        "AIエージェント",
+        "IK・FK"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "生成AI・LLM",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-20T02:44:37.274Z",
+      "markdown_path": "data/notebooklm_sources/1972403117_AIエージェントが多様な3Dモデルをリギングして動かす「3AGameFactory-Motion」 _ CGinterest.md"
+    },
+    {
+      "id": "1973609744",
+      "url": "https://automaton-media.com/articles/newsjp/20220416-199337/",
+      "title": "ホラー経営シム『Ravenous Devils』4月30日に国内配信へ。仕立て屋のお客を、レストランで使うお肉にしてしまう極悪夫婦経営 - AUTOMATON",
+      "excerpt": "デベロッパーのBad Vices Gamesは4月15日、『Ravenous Devils』を日本時間4月30日に配信すると発表した。『Ravenous Devils』は、極悪夫婦が連携するホラー経営シミュレーションゲームだ。",
+      "summary": "【結論】インディーゲームの個別タイトル紹介記事であり、システム実装や開発に直接応用できる技術的・設計的ルールは含まれない。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "AUTOMATON",
+      "core_rule": "インディーゲームの個別タイトル紹介記事であり、システム実装や開発に直接応用できる技術的・設計的ルールは含まれない。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Ravenous Devils",
+        "経営シミュレーション",
+        "ホラー",
+        "ゲーム紹介"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "個人開発・マネタイズ"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T02:59:25.120Z",
+      "markdown_path": "data/notebooklm_sources/1973609744_ホラー経営シム『Ravenous Devils』4月30日に国内配信へ。仕立て屋のお客を、レストランで使うお肉にしてしまう極悪夫婦経営 - AUTOMATON.md"
+    },
+    {
+      "id": "1973609214",
+      "url": "https://store.steampowered.com/app/2638080/%E5%8B%87%E8%80%85%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%81%AF%E3%81%9C%E3%82%93%E3%82%81%E3%81%A4%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/",
+      "title": "Save 10% on Annihilated on Steam",
+      "excerpt": "A story-driven roguelite RPG about a journey through the depths with a broken hero — and what they have to answer for. The hero's party has been annihilated: you carry one of them out of a cursed dungeon, learn what broke them, and settle it together. Four routes, four heroes, four reckonings.",
+      "summary": "【結論】Steamのストアページやゲーム仕様の紹介であり、直接的な技術的実装ルールや開発手法は含まれていない。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "Steam",
+      "core_rule": "Steamのストアページやゲーム仕様の紹介であり、直接的な技術的実装ルールや開発手法は含まれていない。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "roguelite",
+        "RPG",
+        "Steam",
+        "game-design",
+        "card-battle"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "マーケティング・SNS"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T02:59:43.840Z",
+      "markdown_path": "data/notebooklm_sources/1973609214_Save 10% on Annihilated on Steam.md"
+    },
+    {
+      "id": "1973608938",
+      "url": "https://www.gamespark.jp/article/2026/12/20/176339.html",
+      "title": "SRPGにこんな「伸びしろ」があったとは！大発明“しもべ酷使システム”で味方をキルして敵もキルする『デモンズナイトフィーバー』！ポップなぷにもちグラフィックとコミカル展開のおかげでノリノリでキルできる",
+      "excerpt": "ブロガー・ライターのゲムぼく。によるプレイレポをお届けします。",
+      "summary": "【結論】シミュレーションRPGにおいて「味方をリソース（生贄や攻撃手段）としてキルする」という尖ったシステムは、ポップなビジュアルやコミカルな世界観と同期させることで受け入れられ、かつ高い戦略的奥深さを生み出せる。\n【NG】ダークで重厚な世界観のまま味方酷使システムを取り入れると、倫理的な不快感や心理的負荷が勝ってしまいエンタメとしての爽快感が損なわれること。",
+      "score": 35,
+      "domain": "game-design",
+      "source": "GameSpark",
+      "core_rule": "シミュレーションRPGにおいて「味方をリソース（生贄や攻撃手段）としてキルする」という尖ったシステムは、ポップなビジュアルやコミカルな世界観と同期させることで受け入れられ、かつ高い戦略的奥深さを生み出せる。",
+      "anti_pattern": "ダークで重厚な世界観のまま味方酷使システムを取り入れると、倫理的な不快感や心理的負荷が勝ってしまいエンタメとしての爽快感が損なわれること。",
+      "specific_tags": [
+        "SRPG",
+        "デモンズナイトフィーバー",
+        "ゲームデザイン",
+        "戦闘システム",
+        "インディーゲーム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T03:00:04.433Z",
+      "markdown_path": "data/notebooklm_sources/1973608938_SRPGにこんな「伸びしろ」があったとは！大発明“しもべ酷使システム”で味方をキルして敵もキルする『デモンズナイトフィーバー.md"
+    },
+    {
+      "id": "1973608741",
+      "url": "https://www.appbank.net/2026/12/19/game/3206178.php",
+      "title": "物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ | AppBank",
+      "excerpt": "物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ",
+      "summary": "【結論】『Rogue Curling』は物理演算ベースのカーリングにBalatro風のビルド要素を組み合わせたローグライクゲームである。",
+      "score": 15,
+      "domain": "game-design",
+      "source": "AppBank",
+      "core_rule": "『Rogue Curling』は物理演算ベースのカーリングにBalatro風のビルド要素を組み合わせたローグライクゲームである。",
+      "anti_pattern": "特記事項なし",
+      "specific_tags": [
+        "Rogue Curling",
+        "ローグライク",
+        "デッキビルド",
+        "Steam"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-21T03:00:25.100Z",
+      "markdown_path": "data/notebooklm_sources/1973608741_物理演算で石を投げて得点ビルドを組む『Balatro』風ローグライク・カーリング『Rogue Curling』がSteamでリリース、記念セールで40％オフ.md"
+    },
+    {
+      "id": "1975200099",
+      "url": "https://zenn.dev/densan_techblog/articles/a0363eff3dfe45",
+      "title": "[自由研究]Antigravityで競馬予想アプリを作ってみた！",
+      "excerpt": "この記事はDSKアドベントカレンダーの19日目の記事です。🎄",
+      "summary": "【結論】AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。\n【NG】すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発におけるデグレードを防ぐため、不変条件をRulesに定義し、事前6段階の自動検証（dry_run等）を通過した場合のみ本番同期するハーネス構造を構築すべきである。",
+      "anti_pattern": "すべての制約事項や手順をチャット上の指示だけに依存させ、機能追加のたびに過去の前提条件を崩壊させること。",
+      "specific_tags": [
+        "LightGBM",
+        "BigQuery",
+        "Cloud Run",
+        "AIエージェント",
+        "ハーネスエンジニアリング"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "自動化パイプライン",
+        "個人開発・マネタイズ",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:03.608Z",
+      "markdown_path": "data/notebooklm_sources/1975200099_[自由研究]Antigravityで競馬予想アプリを作ってみた！.md"
+    },
+    {
+      "id": "1975200066",
+      "url": "https://zenn.dev/honeycomb/articles/ai-window-unified-parallel-dev",
+      "title": "AIとの窓口を1つに統一したら、並列開発の形が見えてきた",
+      "excerpt": "個人開発でAIを複数使っていると、だんだん「どのAIに何を頼んだか」「どこで承認したか」を自分が管理する側になってしまう。",
+      "summary": "【結論】AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。\n【NG】曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。",
+      "score": 75,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AIへの指示窓口を1つに統一し、テキストによる審議判断と実機操作の実装経路を明確に分離した上で、重要操作に対する明示的承認の線引きを固定するべきである。",
+      "anti_pattern": "曖昧な指示（「審議して」等）を与えてAI側が勝手にコマンド実行等を試みて自動却下され空振りすること。",
+      "specific_tags": [
+        "AI窓口統一",
+        "並列開発",
+        "Antigravity CLI",
+        "Muse",
+        "自動化パイプライン"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "プロンプト・コンテキスト",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:20.933Z",
+      "markdown_path": "data/notebooklm_sources/1975200066_AIとの窓口を1つに統一したら、並列開発の形が見えてきた.md"
+    },
+    {
+      "id": "1975200058",
+      "url": "https://zenn.dev/soundtricker/articles/09fa974fee2cb5",
+      "title": "Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ",
+      "excerpt": "こんにちは、サントリーこと大橋です。",
+      "summary": "【結論】AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。\n【NG】世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。",
+      "score": 85,
+      "domain": "game-design",
+      "source": "Zenn",
+      "core_rule": "AIエージェントによるゲーム開発では、事前にキャラクターの世界観やデザインシートをスキル（SKILL.md）として言語化し、実装者と監査用ディレクターエージェントを分離して品質を担保すべきである。",
+      "anti_pattern": "世界観やデザイン定義を渡さずにプロンプトだけで指示を出し、AI任せで実装やアセット生成を繰り返すこと。",
+      "specific_tags": [
+        "Antigravity",
+        "AIエージェント",
+        "スキル設計",
+        "Vanilla JS",
+        "ブラウザゲーム"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "ゲーム開発",
+        "プロンプト・コンテキスト",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:39.078Z",
+      "markdown_path": "data/notebooklm_sources/1975200058_Antigravityを使って趣味で半年程度で20本ぐらいゲーム作ったので知見をだらだら書くよ.md"
+    },
+    {
+      "id": "1975200048",
+      "url": "https://zenn.dev/tmylabo/articles/yt-visual-gemini-api-vs-agy",
+      "title": "YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け",
+      "excerpt": "YouTube の動画を AI に要約させるとき、多くの道具は字幕だけを読んでいます。\nでも解説動画の大事な情報は、意外と画面にしか出ていないことがあります。",
+      "summary": "【結論】動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。\n【NG】ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。",
+      "score": 82,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "動画の全体把握や速度重視ならURLを直接渡せるGemini APIを使い、画面の細部やテロップの文字起こしが必要な場合はffmpeg等で軽量化した上でAntigravity CLIを使用すべきである。",
+      "anti_pattern": "ファイルサイズが大きすぎる（20MB超過など）動画をそのままAntigravity CLIに添付し、空の返事を受け取ること。",
+      "specific_tags": [
+        "Gemini API",
+        "Antigravity CLI",
+        "yt-dlp",
+        "ffmpeg",
+        "動画解析"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "生成AI・LLM",
+        "自動化パイプライン",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:56:56.965Z",
+      "markdown_path": "data/notebooklm_sources/1975200048_YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け.md"
+    },
+    {
+      "id": "1975199970",
+      "url": "https://zenn.dev/cloud_ace_jp/articles/7e55bc3956cd80",
+      "title": "AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発",
+      "excerpt": "こんにちは、クラウドエース株式会社 第一開発部の喜村です。",
+      "summary": "【結論】AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。\n【NG】AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "AI駆動開発で効率的に個人開発を行うためには、企画フェーズで思考フレームワークを活用し、実装ではGeminiやAntigravity等のAIツールを各工程に適切に割り当てつつ、人間のコードレビュー力と設計力で品質を担保すべきである。",
+      "anti_pattern": "AIが生成したコードやモックアップを検証せずそのまま鵜呑みにし、エッジケースやパフォーマンスチューニングの最適化を怠ること。",
+      "specific_tags": [
+        "AI駆動開発",
+        "Gemini",
+        "Antigravity",
+        "Google AI Studio",
+        "Vercel",
+        "Supabase"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "個人開発・マネタイズ",
+        "プロンプト・コンテキスト",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:14.413Z",
+      "markdown_path": "data/notebooklm_sources/1975199970_AI駆動開発で個人開発してみた — Gemini × Antigravity × Google AI Studio で挑む効率開発.md"
+    },
+    {
+      "id": "1975199962",
+      "url": "https://zenn.dev/nari007/articles/df1d4954e903e9",
+      "title": "AntigravityでRemotionのSkillをつかって動画を作成してみた",
+      "excerpt": "Remotionが気になったので、Claude Codeではなく普段使っているAntigravityでもskillを使って動画作成できるかな？と思って実験した記事です。",
+      "summary": "【結論】AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。\n【NG】非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。",
+      "score": 75,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "AIエージェント環境でRemotionを利用する際は、対話型CLIの代わりにスキル導入や手動の最小構成構築（npm init video含む）を組み合わせることで動画生成を自動化すべきである。",
+      "anti_pattern": "非対話型ターミナル環境で対話形式の標準CLI初期化コマンドをそのまま実行し、処理が停止すること。",
+      "specific_tags": [
+        "Remotion",
+        "Antigravity",
+        "AIエージェント",
+        "スキル拡張",
+        "React動画生成"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "動画生成AI",
+        "プロンプト・コンテキスト",
+        "AIエージェント"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:31.714Z",
+      "markdown_path": "data/notebooklm_sources/1975199962_AntigravityでRemotionのSkillをつかって動画を作成してみた.md"
+    },
+    {
+      "id": "1975199949",
+      "url": "https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1",
+      "title": "Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、/swarm で何ができるか",
+      "excerpt": "佐藤一憲（Google Cloud, Developer Advocate）",
+      "summary": "【結論】単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。\n【NG】すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。",
+      "score": 90,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "単一エージェントによる1問1答やループ開発の限界を超え、複数エージェントを並行稼働させるスウォーム開発（/swarm）を導入することで、大規模なバックログや並行タスクを高速に処理すべきである。",
+      "anti_pattern": "すべてのタスクを単一のコーディングエージェントに逐次処理させたり、数分〜数時間向けの素の/swarm構成をそのまま長期の大規模バックログ（12時間超）に適用してコンフリクトやボトルネックを発生させること。",
+      "specific_tags": [
+        "Antigravity",
+        "スウォーム開発",
+        "AGY",
+        "マルチエージェント",
+        "開発自動化"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "AI駆動開発",
+        "自動化パイプライン"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:57:49.356Z",
+      "markdown_path": "data/notebooklm_sources/1975199949_Antigravity で始めるエージェントスウォーム開発（前編）：なぜスウォームなのか、_swarm で何ができるか.md"
+    },
+    {
+      "id": "1975199939",
+      "url": "https://zenn.dev/neptune/articles/884bb96f510b93",
+      "title": "Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話",
+      "excerpt": "年末年始のお休みの間にAntigravityを1日中動かしてNext.jsでアプリ開発していたところ、そのせいでPCの空き容量がとても減っていることに気づきました。(他に思い当たることがなかった)\n原因を特定して解決できたので備忘録です。",
+      "summary": "【結論】Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。\n【NG】長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。",
+      "score": 65,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "Antigravity Browser Extensionを長時間使用するとブラウザ操作のスクリーンショットが大量に蓄積しPCの容量を圧迫するため、適宜キャッシュを削除すべきである。",
+      "anti_pattern": "長期間Antigravityを運用したまま、ログやブラウザ録画のキャッシュ肥大化を放置すること。",
+      "specific_tags": [
+        "Antigravity",
+        "macOS",
+        "キャッシュ削除",
+        "ディスク容量"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "プログラミング・インフラ",
+        "自動化パイプライン",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:06.915Z",
+      "markdown_path": "data/notebooklm_sources/1975199939_Antigravityを使いまくっていたら、キャッシュが大量に溜まっていた話.md"
+    },
+    {
+      "id": "1975199927",
+      "url": "https://zenn.dev/enushi/articles/20260115_antigravity-obsidian-reflexion",
+      "title": "Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み",
+      "excerpt": "結論から言います。",
+      "summary": "【結論】LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。\n【NG】知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。",
+      "score": 85,
+      "domain": "other",
+      "source": "Zenn",
+      "core_rule": "LLMエージェントに失敗や試行錯誤の振り返り（Reflection）を自然言語の記憶としてプロンプトに含めさせることで、ファインチューニングなしに推論能力や出力品質を向上させることができる。",
+      "anti_pattern": "知識やプロンプトを静的なまま固定し、AIの実行結果の成否や学びをシステムにフィードバックせず同じ失敗を繰り返させること。",
+      "specific_tags": [
+        "Reflexion",
+        "Obsidian",
+        "Zettelkasten",
+        "Antigravity",
+        "自己改善"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AIエージェント",
+        "生成AI・LLM",
+        "ナレッジ・情報整理",
+        "AI駆動開発"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:24.494Z",
+      "markdown_path": "data/notebooklm_sources/1975199927_Antigravity × Obsidianで「育つ」知識システムを作る — Reflexion論文から学ぶ自己改善の仕組み.md"
+    },
+    {
+      "id": "1975147490",
+      "url": "https://zenn.dev/nttdata_tech/articles/94c9b55922c4e6",
+      "title": "業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス",
+      "excerpt": "生成AIで作ったスライドを、手直しせずに、そのまま社内や顧客に出せる資料にしたい。\nHTMLでスライドを作る方法も、今は広がっています。それでも、私の周りの会社の資料は、今もMicrosoft PowerPoint（PPTX）でやり取りされています。企業の文化は、そう簡単には変わりません。\nだから私は、PPTXをAgent（Claude CodeやCodexのように、自分で手順を進めるAI）で作りきることにこだわりました。\n以前は、AIでスライドを作るたびに、次のことに困っていました。",
+      "summary": "【結論】AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。\n【NG】画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。",
+      "score": 92,
+      "domain": "video-pipeline",
+      "source": "Zenn",
+      "core_rule": "AIで資料を作成する際は、画像生成にはレイアウトと手本の役割のみを持たせ、文字や体裁の整合性は後続のPPTX組み直しとマスター適用ステップで完全に担保すべきである。",
+      "anti_pattern": "画像生成AIに対して文字の正確性や全頁のレイアウト統一を同時に求め、字が崩れるたびに画像を作り直す非効率な運用をすること。",
+      "specific_tags": [
+        "Claude Code",
+        "PowerPoint",
+        "画像生成AI",
+        "PPTX自動化",
+        "ハーネス設計"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "AI駆動開発",
+        "AIエージェント",
+        "自動化パイプライン",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-23T03:58:42.635Z",
+      "markdown_path": "data/notebooklm_sources/1975147490_業務のPPTXは、Agentで作りきれる。画像生成と編集可能化のループで作るハーネス.md"
     }
   ]
 }
