@@ -1,11 +1,15 @@
 # CLAUDE.md — Vesper（未読消化・PWA情報ハブ）
 
-プロジェクトの基本方針・作業規律は [GEMINI.md](GEMINI.md) と `docs/lessons.md` が正本（Gemini 向けに書かれているが、Claude Code も同じ規律で動く）。
+## 読むもの
+- 開始時: `STATE.md`（現在地）と `git log --oneline -10`。
+- コードやデータを変える前: `docs/lessons.md` を読む。
+- `STATE.md` で経緯が足りないとき: `WIP.md` の末尾40行を読む。
+- Gemini と共通の方針や司書の応答形式が要るとき: `GEMINI.md` を読む。
 
-## フォルダ間の引き継ぎ（2026-10-18 追加）
-- **開始時**: `STATE.md`（現在地）→ `WIP.md` の末尾40行 → `docs/lessons.md` → `git log --oneline -10` の順に読む。
-- **終了時**: 変えた内容・戻し方・次回課題を `WIP.md` に追記し、`STATE.md` を上書きする（30行以内）。
-- **六花デジタルスタジオ側から編集した場合も**、記録は六花の `docs/WORKLOG.md` だけでなく、このフォルダの `STATE.md` に必ず書く（双方向）。
+## 終了時
+- `node scripts/check_context_size.js` を実行し、超過が出たら表示に従って移す。
+- 変えた内容・戻し方・次回課題を `WIP.md` に追記し、`STATE.md` を上書きする（30行以内）。
+- 六花デジタルスタジオ側から編集した場合も、六花の `docs/WORKLOG.md` だけでなくこのフォルダの `STATE.md` に書く。
 
 ## 注意
 - `.env`（API キー）は読まない・出力しない・コミットしない。
