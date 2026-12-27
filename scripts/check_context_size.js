@@ -1,5 +1,5 @@
-// コンテキストファイルが上限を超えたら知らせる（Claude Code の PostToolUse フック）。
-// 手動確認: node scripts/check_context_size.js
+// コンテキストファイルが上限を超えたら知らせる。
+// 実行: node scripts/check_context_size.js
 const fs = require('fs');
 const path = require('path');
 
