@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T07:31:17.834Z",
+  "updated_at": "2026-12-28T08:06:36.274Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -16986,6 +16986,35 @@
       "is_structured": true,
       "analyzed_at": "2026-12-28T07:31:17.819Z",
       "markdown_path": "data/notebooklm_sources/2026122804_Claudeでゲームを作るための無料GitHubリポジトリ16選（エンジン・物理・素材・音声・会話・通信）.md"
+    },
+    {
+      "id": "2026122805",
+      "url": "https://doro-suke.github.io/tsuyu-mi/sites.html",
+      "title": "便利なサイト・道具の一覧（動画制作・ゲーム制作の31件）",
+      "excerpt": "便利なサイト・道具の一覧（動画制作・ゲーム制作の31件）",
+      "summary": "【結論】動画やゲームを作る道具を探すときは、この一覧で分類ごとに候補を見て、使う前にライセンスと必要な計算機を確かめる。\n【NG】紹介されただけの道具を、確かめずにまとめて入れること。",
+      "score": 80,
+      "domain": "other",
+      "source": "Local Stock",
+      "core_rule": "動画やゲームを作る道具を探すときは、この一覧で分類ごとに候補を見て、使う前にライセンスと必要な計算機を確かめる。",
+      "anti_pattern": "紹介されただけの道具を、確かめずにまとめて入れること。",
+      "specific_tags": [
+        "便利サイト",
+        "道具一覧",
+        "動画制作",
+        "ゲーム開発"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "動画生成AI",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-28T08:06:36.259Z",
+      "markdown_path": "data/notebooklm_sources/2026122805_便利なサイト・道具の一覧（動画制作・ゲーム制作の31件）.md"
     }
   ]
 }

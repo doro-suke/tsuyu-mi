@@ -1,7 +1,7 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
 最終更新: 2026-12-28 / 更新者: Claude Code
 ## 概要
-- Raindrop.io ブックマーク＋ローカルメディア（計 **867件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
+- Raindrop.io ブックマーク＋ローカルメディア（計 **868件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
 - 他プロジェクト横断ナレッジ基盤 **`vesper-kb`**（`scripts/search_kb.js`）と専属司書 **`vesper-librarian`** が稼働中。Vesper のセッションは司書役で、PdM ではない。
 - 既読・削除の状態はブラウザの localStorage に保存される（`bookmarks.json` の status からは分からない）。
 
