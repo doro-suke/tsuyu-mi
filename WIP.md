@@ -281,3 +281,8 @@
 - origin/main を merge 後、`node scripts/sync.js 27` で27件を取り込み（836→863件、エラー0）。コミット済み・未push。
 - 戻し方: `data/bookmarks.json`・`data/notebooklm_master.md`・`index.html` を HEAD に戻し、未追跡の 19813* の md 27件を外す。
 - 799件（500件より古い範囲、主に2026-01〜03、bookmarks.json の履歴にない）は取り込まないと決定（2026-12-28、技術判断の一任による）。理由: 古いAI情報が多く検索ノイズになる、処理3時間以上とAPI消費。必要なら後から取り込める（`MAX_SCAN_PAGES` の拡張が必要）。
+
+## 2026-12-28 非公開置き場と参考一覧（Claude Code）
+- `private_knowhow/`（Git管理外）を追加。`scripts/export_references.js` で Raindrop の該当コレクションをそこへ書き出す。
+- 確認: コレクション未作成の場合の表示と整形関数のみ。実データでは未実行。
+- 戻し方: 該当コミットを revert。

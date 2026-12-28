@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T08:45:10.144Z",
+  "updated_at": "2026-12-27T22:54:09.618Z",
   "articles": {
     "1702129665": {
       "useful": 2,
@@ -17,6 +17,32 @@
           "query": null,
           "note": "司書レファレンス採用",
           "at": "2026-11-15T02:22:03.988Z"
+        }
+      ]
+    },
+    "1702129687": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-27T22:54:09.544Z"
+        }
+      ]
+    },
+    "1702129688": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-27T22:54:09.617Z"
         }
       ]
     },
@@ -569,6 +595,19 @@
         }
       ]
     },
+    "1843184954": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "参照採用",
+          "at": "2026-12-27T22:54:09.473Z"
+        }
+      ]
+    },
     "1847655438": {
       "useful": 1,
       "miss": 0,
@@ -751,7 +790,7 @@
       ]
     },
     "vault:20261123-174101-csoda-game_ui_basics": {
-      "useful": 6,
+      "useful": 7,
       "miss": 0,
       "query_feedback": [
         {
@@ -802,6 +841,12 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-14T14:05:07.147Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-12-23T15:12:53.488Z"
         }
       ]
     },
@@ -832,7 +877,7 @@
       ]
     },
     "vault:20261129-083644-gamedev-skills-awesome-gamedev-agent-skills": {
-      "useful": 4,
+      "useful": 5,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -859,11 +904,17 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-14T14:05:06.939Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-12-23T15:12:53.051Z"
         }
       ]
     },
     "loc_20261023_9d938dcffd": {
-      "useful": 2,
+      "useful": 3,
       "miss": 0,
       "query_feedback": [],
       "notes": [
@@ -878,6 +929,12 @@
           "query": null,
           "note": "参照採用",
           "at": "2026-12-02T09:17:12.919Z"
+        },
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-12-23T15:12:53.914Z"
         }
       ]
     },
@@ -904,6 +961,32 @@
           "query": null,
           "note": "Godot向けBlender 5.3 glTF/GLB書き出し設計参照",
           "at": "2026-12-16T08:45:10.144Z"
+        }
+      ]
+    },
+    "loc_20261119_bbda8c5638": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-12-23T15:12:53.680Z"
+        }
+      ]
+    },
+    "loc_20261119_7271ba1d44": {
+      "useful": 1,
+      "miss": 0,
+      "query_feedback": [],
+      "notes": [
+        {
+          "type": "useful",
+          "query": null,
+          "note": "司書レファレンス採用",
+          "at": "2026-12-23T15:12:53.802Z"
         }
       ]
     }
