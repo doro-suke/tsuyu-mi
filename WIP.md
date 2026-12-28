@@ -312,3 +312,10 @@
 - 検証: test_search_kb_baseline 12/0（記事登録後）。vault は「no-ai-design-slop」で検索ヒット。「AIっぽいデザイン」では上位5件の表示に出ない（承認時に日本語キーワードなし）。他のテストと本番ページ表示は未確認。
 - 未完了: 手元コミットの push（オーナー）。vault の annotate（任意）。プロジェクトへの導入（希望が出たら）。scan が frontmatter のフックを検出していない（taste-skill で確認。改修は未着手）。
 - 再開手順: `STATE.md` → `git status -sb` → `git fetch` → 上の未完了。12-29 以降は `docs/skill_trials.md` の試用判定。
+
+## 2026-12-28 動画制作リポジトリ16選の取り込み（Claude Code）
+- 記事 2026122803 を登録（計866件）。16件の実在を gh api で確認。test_search_kb_baseline 12/0。
+- 検品: まとめて取った3件（gsap-skills 全体・remotion-best-practices・hyperframes）は BLOCK_RECOMMEND。指摘は抜粋上は誤検知に見えるが承認不可のまま。
+- 単体で取り直した6件は承認可: gsap-core / gsap-timeline（NO_FLAGS）/ gsap-scrolltrigger は検品ルート A。remotion-create / captions / render は検品ルート C（実行手順。パッケージ取得あり）。report.md は `data/quarantine/20261228-1440*`。
+- gsap-scrolltrigger の横スクロール例に誤り（235行 `Max.max`）。
+- 未完了: オーナーの承認判断。HyperFrames は未承認（単体の小分けは未実施）。
