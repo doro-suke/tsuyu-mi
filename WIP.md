@@ -305,3 +305,4 @@
 - 確認: test_search_kb_baseline 12/0。
 - 戻し方: 本コミットを `git revert`。
 - 次回: 承認の要否。frontmatter のフックを scan が検出できるようにする改修は提案のみ。
+- 追記: オーナーが 20261228-143152-MengTo-Skills を承認（route A、vault 登録）。プロジェクトへの導入はしていない。取り消しは `node scripts/skill_approve.js revoke <vault-id>`。
