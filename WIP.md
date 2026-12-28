@@ -268,3 +268,16 @@
 - 根拠にした KB 記事: 1843184954 / 1702129687 / 1702129688。
 - 戻し方: 該当コミットを revert。WIP は `.claude/backups/20261228/` に変更前の控え。
 - 次回: 上限超過が見逃されるようなら hook 化を検討する。
+
+## 2026-12-28 wrap-up（Claude Code）
+- 完了: コンテキストファイルの整理（a0c9c61 / 65a965b）、WIP と archive のコミット（3642502）。
+- 完了: 六花デジタルスタジオ側へ同じ整理を依頼し、結果を読み取り専用で確認（重大な問題なし）。ROADMAP を開く条件の追加は反映済みと報告あり（こちらでは未確認）。AGENTS の外部書き込み禁止と許可リストの食い違いは、六花側でオーナー確認中。
+- 検証: 整理後のサイズ確認は超過なし。テストスイートは実行していない（`package.json` に test なし）。指示の効きへの効果は未計測で、新しい読み順は新規セッションで未試行。
+- 未コミット: `WIP.md`（本節）、`STATE.md`、`data/kb_feedback.json`。上の3コミットは未 push。
+- 未完了: 試用スキルの判定（12-29 以降、`docs/skill_trials.md`）。`.claude/backups/` は不要になれば削除。
+- 再開手順: `STATE.md` → `git log --oneline -10` → 12-29 以降なら `docs/skill_trials.md`。
+
+## 2026-12-28 Raindrop 未登録分の取り込み（Claude Code）
+- origin/main を merge 後、`node scripts/sync.js 27` で27件を取り込み（836→863件、エラー0）。コミット済み・未push。
+- 戻し方: `data/bookmarks.json`・`data/notebooklm_master.md`・`index.html` を HEAD に戻し、未追跡の 19813* の md 27件を外す。
+- 799件（500件より古い範囲、主に2026-01〜03、bookmarks.json の履歴にない）は取り込まないと決定（2026-12-28、技術判断の一任による）。理由: 古いAI情報が多く検索ノイズになる、処理3時間以上とAPI消費。必要なら後から取り込める（`MAX_SCAN_PAGES` の拡張が必要）。

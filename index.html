@@ -125,7 +125,7 @@
                 <span class="text-[9px] font-bold text-[#8e8e93] uppercase tracking-widest mr-1">Top Focus Tags:</span>
             </div>
             <div class="flex justify-between items-center mt-2">
-                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/24 3:59:47</p>
+                <p class="text-[9px] text-[#8e8e93] font-medium tracking-tight">最終アップデート: 2026/12/28 9:49:26</p>
                 <a href="./data/notebooklm_master.md" target="_blank" class="text-[9px] text-[#e8c3b9] hover:underline font-bold tracking-tight">📝 NotebookLM用統合ソースを開く</a>
             </div>
         </div>
@@ -134,6 +134,1086 @@
     <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div id="articlesGrid">
             
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333349"
+           data-title="AI駆動ニュースサイト制作記③ サイトマップ(案)を作ったら、作るものが見えてきた｜Miccell(ミクセル) / 人生を楽しむ仕組みを作る"
+           data-summary="【結論】AI駆動開発でプロジェクトを進める際は、コードを書く前に必ずサイトマップや画面のたたき台（全体の見取り図）を先に描き、AIと共通の文脈を持たせるべきである。
+【NG】頭の中のイメージだけで「いいサイトを作って」とAIに丸投げし、設計図なしに実装を始めること。"
+           data-priority="low"
+           data-score="45"
+           data-tags="AI駆動開発,個人開発・マネタイズ,ナレッジ・情報整理,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 45</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/miccell/n/n13100c77c500" target="_blank" rel="noopener noreferrer">AI駆動ニュースサイト制作記③ サイトマップ(案)を作ったら、作るものが見えてきた｜Miccell(ミクセル) / 人生を楽しむ仕組みを作る</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AI駆動開発でプロジェクトを進める際は、コードを書く前に必ずサイトマップや画面のたたき台（全体の見取り図）を先に描き、AIと共通の文脈を持たせるべきである。</p><p class="leading-relaxed">・ 【NG】頭の中のイメージだけで「いいサイトを作って」とAIに丸投げし、設計図なしに実装を始めること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/miccell/n/n13100c77c500" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333349_AI駆動ニュースサイト制作記③ サイトマップ(案)を作ったら、作るものが見えてきた｜Miccell(ミクセル) _ 人生を楽しむ仕組みを作る.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333359"
+           data-title="情シスが Claude Duet 使ってみた（3日目編）｜kaze"
+           data-summary="【結論】Claude Duetを導入する際は、メインチャットを中間管理職・タスク管理役に専念させ、個別の作業や領域ごとにチャンネルを分割して並行エージェントとして自律稼働させるべきである。
+【NG】これまでのCoworkやClaude Codeの画面を開き続けたり、1つのチャットであらゆるタスクを順番待ちで処理させたりすること。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="AIエージェント,自動化パイプライン,ナレッジ・情報整理,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/kaze3desu/n/nbfca656dbe90" target="_blank" rel="noopener noreferrer">情シスが Claude Duet 使ってみた（3日目編）｜kaze</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Duetを導入する際は、メインチャットを中間管理職・タスク管理役に専念させ、個別の作業や領域ごとにチャンネルを分割して並行エージェントとして自律稼働させるべきである。</p><p class="leading-relaxed">・ 【NG】これまでのCoworkやClaude Codeの画面を開き続けたり、1つのチャットであらゆるタスクを順番待ちで処理させたりすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/kaze3desu/n/nbfca656dbe90" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333359_情シスが Claude Duet 使ってみた（3日目編）｜kaze.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333373"
+           data-title="【週500$くれる】来たぞclaudeduet：徹底的にリサーチして現時点でのベストプラクティスや活用方法をまとめてみたい｜ゆいまる‐IT界隈以外でAIを使いまくる2005年生まれ"
+           data-summary="【結論】noteでは量産型の薄い記事を避け、検索流入を意識した「自身の体験と判断を含む厚みのある1本」を書き、固定記事やマガジンを経由して有料記事やメンバーシップへ導線をつくるべきである。
+【NG】AIが生成した文章をそのまま貼り付けただけの量産記事や、内容の薄い記事を1日に何本も投稿すること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="マーケティング・SNS,個人開発・マネタイズ,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/humble_bobcat51/n/n2e45f8f2b4e8" target="_blank" rel="noopener noreferrer">【週500$くれる】来たぞclaudeduet：徹底的にリサーチして現時点でのベストプラクティスや活用方法をまとめてみたい｜ゆいまる‐IT界隈以外でAIを使いまくる2005年生まれ</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】noteでは量産型の薄い記事を避け、検索流入を意識した「自身の体験と判断を含む厚みのある1本」を書き、固定記事やマガジンを経由して有料記事やメンバーシップへ導線をつくるべきである。</p><p class="leading-relaxed">・ 【NG】AIが生成した文章をそのまま貼り付けただけの量産記事や、内容の薄い記事を1日に何本も投稿すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="マーケティング・SNS" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#マーケティング・SNS</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/humble_bobcat51/n/n2e45f8f2b4e8" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333373_【週500$くれる】来たぞclaudeduet：徹底的にリサーチして現時点でのベストプラクティスや活用方法をまとめてみたい｜ゆいまる‐IT界.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333383"
+           data-title="Claude Duetを3週間使ってみた｜非エンジニアが任せた仕事と、頼み方の見本4つ｜コツコツくん｜Claudeで仕事を回す地方のWeb屋"
+           data-summary="【結論】Claude Duetなどの自律型エージェントを活用する際は、朝の報告ルーティン化、NG行動の即座の「決まり」化、自動実行と確認プロセスの明確な切り分けを行うべきである。
+【NG】エージェントの誤った手作業の繰り返しや確認漏れをその場で指摘するだけで放置し、再発防止のルールとして指示に組み込まないこと。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="AIエージェント,プロンプト・コンテキスト,自動化パイプライン,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/kotsukotsu_web/n/n7496501257f8" target="_blank" rel="noopener noreferrer">Claude Duetを3週間使ってみた｜非エンジニアが任せた仕事と、頼み方の見本4つ｜コツコツくん｜Claudeで仕事を回す地方のWeb屋</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Duetなどの自律型エージェントを活用する際は、朝の報告ルーティン化、NG行動の即座の「決まり」化、自動実行と確認プロセスの明確な切り分けを行うべきである。</p><p class="leading-relaxed">・ 【NG】エージェントの誤った手作業の繰り返しや確認漏れをその場で指摘するだけで放置し、再発防止のルールとして指示に組み込まないこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/kotsukotsu_web/n/n7496501257f8" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333383_Claude Duetを3週間使ってみた｜非エンジニアが任せた仕事と、頼み方の見本4つ｜コツコツくん｜Claudeで仕事を回す地方のWeb屋.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333396"
+           data-title="Claude Duetに、寝てる間の仕事を任せてみた｜「郵便箱フォルダ」でいつものClaudeにつなぐ、僕の使い方｜きつねコード"
+           data-summary="【結論】クラウド型自律エージェント（Claude Duet等）には既存の主要ファイルを直接書き換えさせず、専用の「郵便箱フォルダ」に新規ファイルを置かせる非同期の分業体制をとるべきである。
+【NG】デスクトップ環境専用の複雑な業務やファイル上書きをクラウド型エージェントに直接丸投げし、環境の違いによる品質低下やデータ競合を引き起こすこと。"
+           data-priority="medium"
+           data-score="82"
+           data-tags="AIエージェント,生成AI・LLM,プロンプト・コンテキスト,自動化パイプライン">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 82</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/firm_ruff9027/n/ne06f75ed11cb" target="_blank" rel="noopener noreferrer">Claude Duetに、寝てる間の仕事を任せてみた｜「郵便箱フォルダ」でいつものClaudeにつなぐ、僕の使い方｜きつねコード</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】クラウド型自律エージェント（Claude Duet等）には既存の主要ファイルを直接書き換えさせず、専用の「郵便箱フォルダ」に新規ファイルを置かせる非同期の分業体制をとるべきである。</p><p class="leading-relaxed">・ 【NG】デスクトップ環境専用の複雑な業務やファイル上書きをクラウド型エージェントに直接丸投げし、環境の違いによる品質低下やデータ競合を引き起こすこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/firm_ruff9027/n/ne06f75ed11cb" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333396_Claude Duetに、寝てる間の仕事を任せてみた｜「郵便箱フォルダ」でいつものClaudeにつなぐ、僕の使い方｜きつねコード.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333404"
+           data-title="Claude Duet、2日使って週の使用量は4%だった｜予約メールから予定を入れ、朝7時にまとめが届いた｜フクロウ｜AIエージェント運用ログ"
+           data-summary="【結論】Claude Duetは受動的・プロアクティブな通知やスケジュール連携に特化させ、パソコン内のファイルや重い作業はClaude Codeに分離して使い分けるべきである。
+【NG】すべての作業をひとつのAIインターフェースやチャットに集中させ、自動処理の結果を人による確認なしに実行すること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AIエージェント,AI駆動開発,ナレッジ・情報整理,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/fukurou_builds/n/ncd31b42c9287" target="_blank" rel="noopener noreferrer">Claude Duet、2日使って週の使用量は4%だった｜予約メールから予定を入れ、朝7時にまとめが届いた｜フクロウ｜AIエージェント運用ログ</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Duetは受動的・プロアクティブな通知やスケジュール連携に特化させ、パソコン内のファイルや重い作業はClaude Codeに分離して使い分けるべきである。</p><p class="leading-relaxed">・ 【NG】すべての作業をひとつのAIインターフェースやチャットに集中させ、自動処理の結果を人による確認なしに実行すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/fukurou_builds/n/ncd31b42c9287" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333404_Claude Duet、2日使って週の使用量は4%だった｜予約メールから予定を入れ、朝7時にまとめが届いた｜フクロウ｜AIエージェント運用ログ.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333421"
+           data-title="開発の状況（エージェントとの会話風景）｜foo味"
+           data-summary="【結論】AIエージェント間でタスクの切り分けと指示の壁打ちを行い、実装担当とテスト担当を明確に分離して開発を進めるべきである。
+【NG】異なるチャンネル間で共有すべきリポジトリや方針を明言せずにエージェントに指示を与え、コンテキストの食い違いを起こすこと。"
+           data-priority="low"
+           data-score="35"
+           data-tags="AI駆動開発,個人開発・マネタイズ,ナレッジ・情報整理,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 35</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/nyonyohonyonyo/n/n1ba20dcd53e1" target="_blank" rel="noopener noreferrer">開発の状況（エージェントとの会話風景）｜foo味</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェント間でタスクの切り分けと指示の壁打ちを行い、実装担当とテスト担当を明確に分離して開発を進めるべきである。</p><p class="leading-relaxed">・ 【NG】異なるチャンネル間で共有すべきリポジトリや方針を明言せずにエージェントに指示を与え、コンテキストの食い違いを起こすこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/nyonyohonyonyo/n/n1ba20dcd53e1" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333421_開発の状況（エージェントとの会話風景）｜foo味.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333433"
+           data-title="Claude Codeガチ勢、Duet舐めてました｜モシリの子ども"
+           data-summary="【結論】Claude Codeのヘビーユーザーこそ、移動中に音声入力で指示やプロジェクト間の連携を行えるClaude Duetを導入すべきである。
+【NG】クラウド型の自律型エージェントや音声連携機能を「出力が劣る」という理由で一律に舐めて使わないこと。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AIエージェント,AI駆動開発,ナレッジ・情報整理,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/mosir/n/ne17e9994eacc" target="_blank" rel="noopener noreferrer">Claude Codeガチ勢、Duet舐めてました｜モシリの子ども</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Codeのヘビーユーザーこそ、移動中に音声入力で指示やプロジェクト間の連携を行えるClaude Duetを導入すべきである。</p><p class="leading-relaxed">・ 【NG】クラウド型の自律型エージェントや音声連携機能を「出力が劣る」という理由で一律に舐めて使わないこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/mosir/n/ne17e9994eacc" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333433_Claude Codeガチ勢、Duet舐めてました｜モシリの子ども.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333448"
+           data-title="人生後半の実験ノート #3 AIと麻雀ゲームを作ってみた｜南行人｜人生後半、まだまだ面白くなる。"
+           data-summary="【結論】自分が実際に使いたいと思える動機とアイデアから出発し、複数のAIの得意分野を組み合わせて開発を推進すべきである。
+【NG】自分が使いたくない義務的なものを作ったり、すべての作業を単一のAIに背負わせたりすること。"
+           data-priority="low"
+           data-score="45"
+           data-tags="生成AI・LLM,個人開発・マネタイズ,ゲーム開発,AI駆動開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 45</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/yukito_minami/n/n61a87a429b76" target="_blank" rel="noopener noreferrer">人生後半の実験ノート #3 AIと麻雀ゲームを作ってみた｜南行人｜人生後半、まだまだ面白くなる。</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】自分が実際に使いたいと思える動機とアイデアから出発し、複数のAIの得意分野を組み合わせて開発を推進すべきである。</p><p class="leading-relaxed">・ 【NG】自分が使いたくない義務的なものを作ったり、すべての作業を単一のAIに背負わせたりすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/yukito_minami/n/n61a87a429b76" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333448_人生後半の実験ノート #3 AIと麻雀ゲームを作ってみた｜南行人｜人生後半、まだまだ面白くなる。.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333468"
+           data-title="Claude Duetを使い始めた感想 ｜ 秘書や編集者に近いAIでした｜Kou＠レイドバッククリエイト"
+           data-summary="【結論】Claude Duetを全体の段取りや進捗管理の旗振り役とし、実作業はClaude CodeやCoworkに一方向に振り分けることで複数AIの運用を整理する。
+【NG】Mac側の実作業ツールから逆向きにDuetへ直接作業を依頼しようとすること。"
+           data-priority="low"
+           data-score="35"
+           data-tags="生成AI・LLM,ナレッジ・情報整理,マインドセット・戦略,AIエージェント">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 35</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">note</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://note.com/laidback_create/n/n863aa6919084" target="_blank" rel="noopener noreferrer">Claude Duetを使い始めた感想 ｜ 秘書や編集者に近いAIでした｜Kou＠レイドバッククリエイト</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Duetを全体の段取りや進捗管理の旗振り役とし、実作業はClaude CodeやCoworkに一方向に振り分けることで複数AIの運用を整理する。</p><p class="leading-relaxed">・ 【NG】Mac側の実作業ツールから逆向きにDuetへ直接作業を依頼しようとすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="マインドセット・戦略" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#マインドセット・戦略</button><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://note.com/laidback_create/n/n863aa6919084" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333468_Claude Duetを使い始めた感想 ｜ 秘書や編集者に近いAIでした｜Kou＠レイドバッククリエイト.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333488"
+           data-title="Claude Code の定期実行にタスク管理から実行まで任せて、人は判断だけする"
+           data-summary="【結論】Claude Codeを定期実行してタスク管理・実装・通知の下書きまでを自動化し、人間は管理ボードに集約された「判断待ちのカード」を上から順に処理することに専念すべきである。
+【NG】AIに次々とタスクを渡して並行でいくつも走らせ、人間の判断を後半に集中させてフロー効率を低下させること。"
+           data-priority="high"
+           data-score="92"
+           data-tags="AIエージェント,AI駆動開発,自動化パイプライン,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 92</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/mixi/articles/claude-scheduled-task-board" target="_blank" rel="noopener noreferrer">Claude Code の定期実行にタスク管理から実行まで任せて、人は判断だけする</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Codeを定期実行してタスク管理・実装・通知の下書きまでを自動化し、人間は管理ボードに集約された「判断待ちのカード」を上から順に処理することに専念すべきである。</p><p class="leading-relaxed">・ 【NG】AIに次々とタスクを渡して並行でいくつも走らせ、人間の判断を後半に集中させてフロー効率を低下させること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/mixi/articles/claude-scheduled-task-board" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333488_Claude Code の定期実行にタスク管理から実行まで任せて、人は判断だけする.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333520"
+           data-title="Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った"
+           data-summary="【結論】AIエージェントのCLIを安全に統御するため、デフォルトでユーザー設定・MCP・プラグインを完全に切り離し、子プロセスのグループ制御やサンドボックス外でのコミット代行によってセキュリティと信頼性を担保すべきである。
+【NG】ユーザーの全設定や権限バイパスフラグ付きでAI CLIを起動し、予期せぬフックの暴走や外部アクセス、サンドボックス内でのGit書き込みエラーを招くこと。"
+           data-priority="high"
+           data-score="92"
+           data-tags="AIエージェント,AI駆動開発,セキュリティ・品質,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 92</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli" target="_blank" rel="noopener noreferrer">Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェントのCLIを安全に統御するため、デフォルトでユーザー設定・MCP・プラグインを完全に切り離し、子プロセスのグループ制御やサンドボックス外でのコミット代行によってセキュリティと信頼性を担保すべきである。</p><p class="leading-relaxed">・ 【NG】ユーザーの全設定や権限バイパスフラグ付きでAI CLIを起動し、予期せぬフックの暴走や外部アクセス、サンドボックス内でのGit書き込みエラーを招くこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333520_Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981333538"
+           data-title="マネージャー兼エンジニアが、Chief of Staffを置いたら並列作業が楽になった話"
+           data-summary="【結論】AIエージェントによる並列作業を行う際は、直接個別のワーカーを管理せず、常に1つの窓口となるChief of Staff（CoS）エージェントを介して情報とタスクを集約すべきである。
+【NG】人間の意志で複数のワーカーエージェントの状態を直接個別に見張り、すべての進捗を自頭で抱え込んで疲弊すること。"
+           data-priority="high"
+           data-score="90"
+           data-tags="AIエージェント,AI駆動開発,自動化パイプライン,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 90</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Zenn</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://zenn.dev/moshjp/articles/95942e48e245bf" target="_blank" rel="noopener noreferrer">マネージャー兼エンジニアが、Chief of Staffを置いたら並列作業が楽になった話</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェントによる並列作業を行う際は、直接個別のワーカーを管理せず、常に1つの窓口となるChief of Staff（CoS）エージェントを介して情報とタスクを集約すべきである。</p><p class="leading-relaxed">・ 【NG】人間の意志で複数のワーカーエージェントの状態を直接個別に見張り、すべての進捗を自頭で抱え込んで疲弊すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://zenn.dev/moshjp/articles/95942e48e245bf" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981333538_マネージャー兼エンジニアが、Chief of Staffを置いたら並列作業が楽になった話.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334005"
+           data-title="ゲーム開発未経験の俺でも最強のAIがいれば余裕だと思っていたのに、完成したゲームに「なんか違う」としか言えないんだが？ - Qiita"
+           data-summary="【結論】AIに曖昧な指示を出すのではなく、プレイヤーの行動原則や面白さの構造を抽象化・言語化して具体的かつ論理的なプロンプトを構成すべきである。
+【NG】「面白いゲームを考えて」「なんかダサい」といった感情的・抽象的な表現のままAIに指示やレビューを行うこと。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="マインドセット・戦略,生成AI・LLM,プロンプト・コンテキスト,ゲーム開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/natume_nat/items/158ed701d9bec8e5f100" target="_blank" rel="noopener noreferrer">ゲーム開発未経験の俺でも最強のAIがいれば余裕だと思っていたのに、完成したゲームに「なんか違う」としか言えないんだが？ - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIに曖昧な指示を出すのではなく、プレイヤーの行動原則や面白さの構造を抽象化・言語化して具体的かつ論理的なプロンプトを構成すべきである。</p><p class="leading-relaxed">・ 【NG】「面白いゲームを考えて」「なんかダサい」といった感情的・抽象的な表現のままAIに指示やレビューを行うこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="マインドセット・戦略" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#マインドセット・戦略</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/natume_nat/items/158ed701d9bec8e5f100" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334005_ゲーム開発未経験の俺でも最強のAIがいれば余裕だと思っていたのに、完成したゲームに「なんか違う」としか言えないんだが？ - Qiit.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334019"
+           data-title="なんもわからんエンジニアがAIにBlenderを操作させて3Dモデルを作ってみた - Qiita"
+           data-summary="【結論】AIに複雑な制作作業を指示する際は、丸投げせずプロの制作工程（構造設計・分割・判断基準）をスキルとして定義し、条件を固定した評価ループを回すべきである。
+【NG】三面図などのインプットを渡して「立体にして」とだけ指示し、不完全なモデルに継ぎ足しで修正を重ねること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AIエージェント,AI駆動開発,プロンプト・コンテキスト,ゲーム開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/hananana/items/4ffe8b7989d883be8c7a" target="_blank" rel="noopener noreferrer">なんもわからんエンジニアがAIにBlenderを操作させて3Dモデルを作ってみた - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIに複雑な制作作業を指示する際は、丸投げせずプロの制作工程（構造設計・分割・判断基準）をスキルとして定義し、条件を固定した評価ループを回すべきである。</p><p class="leading-relaxed">・ 【NG】三面図などのインプットを渡して「立体にして」とだけ指示し、不完全なモデルに継ぎ足しで修正を重ねること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/hananana/items/4ffe8b7989d883be8c7a" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334019_なんもわからんエンジニアがAIにBlenderを操作させて3Dモデルを作ってみた - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334030"
+           data-title="JavaScriptで作るスライドパズルゲーム：盤面管理とゲームロジックの基本 - Qiita"
+           data-summary="【結論】スライドパズルなどの盤面管理は一次元配列で行い、空白マスとのマンハッタン距離を用いて移動可能性を判定し、完成状態からの合法手シャッフルで解ける盤面を保証すべきである。
+【NG】ランダムに数字を並べ替えてシャッフルし、物理的に解けない盤面を生成してしまうこと。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="プログラミング・インフラ,個人開発・マネタイズ,ゲーム開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/wow88my_official/items/8f0aa1796050ea432a10" target="_blank" rel="noopener noreferrer">JavaScriptで作るスライドパズルゲーム：盤面管理とゲームロジックの基本 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】スライドパズルなどの盤面管理は一次元配列で行い、空白マスとのマンハッタン距離を用いて移動可能性を判定し、完成状態からの合法手シャッフルで解ける盤面を保証すべきである。</p><p class="leading-relaxed">・ 【NG】ランダムに数字を並べ替えてシャッフルし、物理的に解けない盤面を生成してしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/wow88my_official/items/8f0aa1796050ea432a10" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334030_JavaScriptで作るスライドパズルゲーム：盤面管理とゲームロジックの基本 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334043"
+           data-title="初AI駆動開発で今流行の囲碁ゲームを作った話 - Qiita"
+           data-summary="【結論】AI駆動開発では人間がコードではなく『仕様（AGENTS.md、specs/）』を管理し、機能構築は無料モデルで効率化しつつUI等のクオリティが必要な局面では有料の最高性能モデル（Claude Sonnet/Opus等）へ躊躇なく投資すべきである。
+【NG】無料モデルの低クオリティな画面やセンスを見慣れてしまい、そのまま妥協して特徴のない平均的な成果物で満足してしまうこと。"
+           data-priority="medium"
+           data-score="82"
+           data-tags="AI駆動開発,個人開発・マネタイズ,プロンプト・コンテキスト,ClaudeCode">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 82</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/goup/items/e41a932839169ee43b23" target="_blank" rel="noopener noreferrer">初AI駆動開発で今流行の囲碁ゲームを作った話 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AI駆動開発では人間がコードではなく『仕様（AGENTS.md、specs/）』を管理し、機能構築は無料モデルで効率化しつつUI等のクオリティが必要な局面では有料の最高性能モデル（Claude Sonnet/Opus等）へ躊躇なく投資すべきである。</p><p class="leading-relaxed">・ 【NG】無料モデルの低クオリティな画面やセンスを見慣れてしまい、そのまま妥協して特徴のない平均的な成果物で満足してしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="プロンプト・コンテキスト" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プロンプト・コンテキスト</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/goup/items/e41a932839169ee43b23" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334043_初AI駆動開発で今流行の囲碁ゲームを作った話 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334072"
+           data-title="AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること - Qiita"
+           data-summary="【結論】AIによる実装の高速化に伴う認知負荷と品質低下を防ぐため、機械的検査・AI・人間で品質観点ごとの役割を明確に分担し、開発フロー自体を継続的に改善すべきである。
+【NG】すべての仕様や設計背景を単一の巨大な指示ファイルに詰め込み、毎ターンのコンテキストを無駄に圧迫すること。"
+           data-priority="medium"
+           data-score="85"
+           data-tags="AI駆動開発,ゲーム開発,自動化パイプライン,セキュリティ・品質">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 85</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3" target="_blank" rel="noopener noreferrer">AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIによる実装の高速化に伴う認知負荷と品質低下を防ぐため、機械的検査・AI・人間で品質観点ごとの役割を明確に分担し、開発フロー自体を継続的に改善すべきである。</p><p class="leading-relaxed">・ 【NG】すべての仕様や設計背景を単一の巨大な指示ファイルに詰め込み、毎ターンのコンテキストを無駄に圧迫すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334072_AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334081"
+           data-title="【Unity個人開発②】AIと一緒にゲーム企画を練り直し、3つのプロトタイプで遊び方を検証した話 - Qiita"
+           data-summary="【結論】AIとの企画検討時はアイデアが肥大化しやすいため、使い捨ての簡易プロトタイプで検証し、第1版のスコープを厳格に絞るべきである。
+【NG】AIとの会話で膨らんだアイデアをすべてその場しのぎで第1版の仕様に組み込み、開発期間が破綻すること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AI駆動開発,ゲーム開発,個人開発・マネタイズ,生成AI・LLM">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/yume_tsuki/items/2c49b957e8ac0f8b517b" target="_blank" rel="noopener noreferrer">【Unity個人開発②】AIと一緒にゲーム企画を練り直し、3つのプロトタイプで遊び方を検証した話 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIとの企画検討時はアイデアが肥大化しやすいため、使い捨ての簡易プロトタイプで検証し、第1版のスコープを厳格に絞るべきである。</p><p class="leading-relaxed">・ 【NG】AIとの会話で膨らんだアイデアをすべてその場しのぎで第1版の仕様に組み込み、開発期間が破綻すること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/yume_tsuki/items/2c49b957e8ac0f8b517b" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334081_【Unity個人開発②】AIと一緒にゲーム企画を練り直し、3つのプロトタイプで遊び方を検証した話 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334106"
+           data-title="【2026年実測】unityroom 併用・次の展開先におすすめの Web ゲーム無料公開サイト 5 選（itch.io / CrazyGames / Poki / YouTube Playables / Lumio Games） - Qiita"
+           data-summary="【結論】unityroom以外のWebゲーム公開先を選ぶ際は、審査スピード、プラットフォーム規約（生成AI申告や独占条項）、および技術要件の実測データを考慮して最適なプラットフォームを選択すべきである。
+【NG】itch.ioでAI生成素材を使用しているにもかかわらず申告を怠ったり、Pokiの独占条項を確認せずに同時運用を行おうとすること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="個人開発・マネタイズ,ゲーム開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/Go1c/items/8aeef10e3729f9be0b0e" target="_blank" rel="noopener noreferrer">【2026年実測】unityroom 併用・次の展開先におすすめの Web ゲーム無料公開サイト 5 選（itch.io / CrazyGames / Poki / YouTube Playables / Lumio Games） - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】unityroom以外のWebゲーム公開先を選ぶ際は、審査スピード、プラットフォーム規約（生成AI申告や独占条項）、および技術要件の実測データを考慮して最適なプラットフォームを選択すべきである。</p><p class="leading-relaxed">・ 【NG】itch.ioでAI生成素材を使用しているにもかかわらず申告を怠ったり、Pokiの独占条項を確認せずに同時運用を行おうとすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/Go1c/items/8aeef10e3729f9be0b0e" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334106_【2026年実測】unityroom 併用・次の展開先におすすめの Web ゲーム無料公開サイト 5 選（itch.io _ CrazyGames _ Poki _ YouTube Playables _ Lumio Games）.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334118"
+           data-title="意識の5層モデルをPythonで実装する試み28 - Qiita"
+           data-summary="【結論】恐怖や危険などの持続的な状態は「変化量」ではなく「絶対的な強さ」で評価し、かつ過度な慣れ（ハビチュエーション）を除外して主導権や同期の判定を行うべきである。
+【NG】すべての状態変化や感情的指標を一律に「前のステップからの差分（変化量）」で計算し、継続的な恐怖や不快感が一定時間経過するとゼロになってしまうこと。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="生成AI・LLM,プログラミング・インフラ,ナレッジ・情報整理">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/fifthcross/items/1c96ac96b4c5407fabf5" target="_blank" rel="noopener noreferrer">意識の5層モデルをPythonで実装する試み28 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】恐怖や危険などの持続的な状態は「変化量」ではなく「絶対的な強さ」で評価し、かつ過度な慣れ（ハビチュエーション）を除外して主導権や同期の判定を行うべきである。</p><p class="leading-relaxed">・ 【NG】すべての状態変化や感情的指標を一律に「前のステップからの差分（変化量）」で計算し、継続的な恐怖や不快感が一定時間経過するとゼロになってしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/fifthcross/items/1c96ac96b4c5407fabf5" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334118_意識の5層モデルをPythonで実装する試み28 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334332"
+           data-title="Godotで経営ゲームの自動プレイを実装し、「強気一択」と「終わらないゲーム」を数字で検証した話 - Qiita"
+           data-summary="【結論】経営ゲームのバランス崩壊やバグを検出するため、OSコマンドライン引数で起動する自動プレイシミュレーションモード（--sim）を実装し、数値の分布で検証すべきである。
+【NG】手動プレイテストのみに頼ってバランス調整や破綻の有無を判断しようとすること。"
+           data-priority="medium"
+           data-score="82"
+           data-tags="ゲーム開発,セキュリティ・品質">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 82</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/gamenotane/items/e9f8bb5bec7b6a51fa87" target="_blank" rel="noopener noreferrer">Godotで経営ゲームの自動プレイを実装し、「強気一択」と「終わらないゲーム」を数字で検証した話 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】経営ゲームのバランス崩壊やバグを検出するため、OSコマンドライン引数で起動する自動プレイシミュレーションモード（--sim）を実装し、数値の分布で検証すべきである。</p><p class="leading-relaxed">・ 【NG】手動プレイテストのみに頼ってバランス調整や破綻の有無を判断しようとすること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/gamenotane/items/e9f8bb5bec7b6a51fa87" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334332_Godotで経営ゲームの自動プレイを実装し、「強気一択」と「終わらないゲーム」を数字で検証した話 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334446"
+           data-title="AIと「神」になって、仮想世界の住人を1万年見守るゲームを作った【Claude】 - Qiita"
+           data-summary="【結論】Claude Codeなどのファイル読み込み可能なAIエージェントを使用し、ルールを記述した単一のMarkdownファイルを読み込ませることで、テキストベースの複雑なシミュレーションゲームを構築・実行できる。
+【NG】初めて遊ぶ際にゲームマスター用のルール定義ファイル（Markdown等）の中身を先に読んでしまい、ゲーム内のネタバレを踏んでしまうこと。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="AI駆動開発,個人開発・マネタイズ,ClaudeCode,ゲーム開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/yusuke0511/items/932cad17220301167e62" target="_blank" rel="noopener noreferrer">AIと「神」になって、仮想世界の住人を1万年見守るゲームを作った【Claude】 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】Claude Codeなどのファイル読み込み可能なAIエージェントを使用し、ルールを記述した単一のMarkdownファイルを読み込ませることで、テキストベースの複雑なシミュレーションゲームを構築・実行できる。</p><p class="leading-relaxed">・ 【NG】初めて遊ぶ際にゲームマスター用のルール定義ファイル（Markdown等）の中身を先に読んでしまい、ゲーム内のネタバレを踏んでしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="ClaudeCode" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ClaudeCode</button><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/yusuke0511/items/932cad17220301167e62" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334446_AIと「神」になって、仮想世界の住人を1万年見守るゲームを作った【Claude】 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334462"
+           data-title="仮想世界を作って、AI が気づくか 100 回試した - Qiita"
+           data-summary="【結論】AIエージェントに仮想世界の異常を調査させる場合、積極的に自ら探索して手がかりを見つける能力と、現象の因果関係を厳密に検証して断定を避ける能力はトレードオフになりやすい。
+【NG】異常値の検知と、その現象がその世界特有の仕様（作り物の証拠）であることの因果関係を混同して性急に結論付けること。"
+           data-priority="low"
+           data-score="45"
+           data-tags="AIエージェント,プログラミング・インフラ,生成AI・LLM,AI駆動開発">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 45</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/top_of_the_world_winter/items/080b7f89899e13e4037d" target="_blank" rel="noopener noreferrer">仮想世界を作って、AI が気づくか 100 回試した - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェントに仮想世界の異常を調査させる場合、積極的に自ら探索して手がかりを見つける能力と、現象の因果関係を厳密に検証して断定を避ける能力はトレードオフになりやすい。</p><p class="leading-relaxed">・ 【NG】異常値の検知と、その現象がその世界特有の仕様（作り物の証拠）であることの因果関係を混同して性急に結論付けること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="生成AI・LLM" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#生成AI・LLM</button><button type="button" data-tag="AI駆動開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AI駆動開発</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/top_of_the_world_winter/items/080b7f89899e13e4037d" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334462_仮想世界を作って、AI が気づくか 100 回試した - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334478"
+           data-title="『地雷グリコ』必勝法を考える - Qiita"
+           data-summary="【結論】不完全情報ゲームにおいて、相手の手の選択肢を縛る「連鎖」の配置が勝率を左右し、特定の行動を強制することで相手の選択確率をコントロールできる。
+【NG】3の倍数の段に地雷を全く配置せず、相手が一度も被弾しない状態を作ること。"
+           data-priority="medium"
+           data-score="65"
+           data-tags="ゲーム開発,ナレッジ・情報整理,マインドセット・戦略">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 65</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/tademushi/items/a6eb7ebb5dbd1b8384d4" target="_blank" rel="noopener noreferrer">『地雷グリコ』必勝法を考える - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】不完全情報ゲームにおいて、相手の手の選択肢を縛る「連鎖」の配置が勝率を左右し、特定の行動を強制することで相手の選択確率をコントロールできる。</p><p class="leading-relaxed">・ 【NG】3の倍数の段に地雷を全く配置せず、相手が一度も被弾しない状態を作ること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="ゲーム開発" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ゲーム開発</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="マインドセット・戦略" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#マインドセット・戦略</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/tademushi/items/a6eb7ebb5dbd1b8384d4" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334478_『地雷グリコ』必勝法を考える - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334488"
+           data-title="AIエージェントに100万円を託して1か月：24営業日で+6.84%、初めての利確までの記録 - Qiita"
+           data-summary="【結論】AIエージェントに売買を任せる際は、価格ベースの自由裁量を排除し、あらかじめ設定した「節目条件」と「明確なフィルタールール」に厳格に従わせ、全判断理由を毎回ログとして記録させるべきである。
+【NG】運用開始初期に買い節目が集中して資金を全額投入してしまい、後から訪れたより良い買い機会に対応できなくなること。"
+           data-priority="medium"
+           data-score="75"
+           data-tags="AIエージェント,自動化パイプライン,個人開発・マネタイズ,セキュリティ・品質">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 75</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/SatoshiGachiFujimoto/items/7a5d6698a79810508228" target="_blank" rel="noopener noreferrer">AIエージェントに100万円を託して1か月：24営業日で+6.84%、初めての利確までの記録 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】AIエージェントに売買を任せる際は、価格ベースの自由裁量を排除し、あらかじめ設定した「節目条件」と「明確なフィルタールール」に厳格に従わせ、全判断理由を毎回ログとして記録させるべきである。</p><p class="leading-relaxed">・ 【NG】運用開始初期に買い節目が集中して資金を全額投入してしまい、後から訪れたより良い買い機会に対応できなくなること。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="AIエージェント" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#AIエージェント</button><button type="button" data-tag="自動化パイプライン" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#自動化パイプライン</button><button type="button" data-tag="個人開発・マネタイズ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#個人開発・マネタイズ</button><button type="button" data-tag="セキュリティ・品質" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#セキュリティ・品質</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/SatoshiGachiFujimoto/items/7a5d6698a79810508228" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334488_AIエージェントに100万円を託して1か月：24営業日で+6.84%、初めての利確までの記録 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+           data-article-id="1981334497"
+           data-title="人工生命ツールALIENの活用解説【01:導入と展望】 - Qiita"
+           data-summary="【結論】人工生命ツールALIENのVer.5.0.0を導入し、公式サイトのドキュメントと例題ブラウザを活用して検証を開始すべきである。
+【NG】黒いコンソールを誤って最小化ではなく終了させてしまうこと。"
+           data-priority="low"
+           data-score="35"
+           data-tags="プログラミング・インフラ,ナレッジ・情報整理,MCP・外部連携">
+          <div class="px-6 py-5 flex-grow flex flex-col">
+              <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 35</span></span>
+                    <span class="text-[10px] text-[#8e8e93] border border-[#2c2c34] px-1.5 py-0.5 rounded">Qiita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleStatus(this.closest('.article-card').dataset.articleId)" class="toggle-status-btn text-xs font-medium text-[#c8968c] hover:text-[#e8c3b9] underline transition-colors">
+                        既読にする
+                    </button>
+                    <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
+                        削除
+                    </button>
+                    <span class="text-xs text-gray-500">2026/12/28</span>
+                  </div>
+              </div>
+              <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
+                  <a href="https://qiita.com/ShibataRyoichi/items/6d0cfd228a231f5798f0" target="_blank" rel="noopener noreferrer">人工生命ツールALIENの活用解説【01:導入と展望】 - Qiita</a>
+              </h2>
+              
+        <div class="text-[#a1a1aa] text-sm mb-3 space-y-1">
+            <p class="leading-relaxed">・ 【結論】人工生命ツールALIENのVer.5.0.0を導入し、公式サイトのドキュメントと例題ブラウザを活用して検証を開始すべきである。</p><p class="leading-relaxed">・ 【NG】黒いコンソールを誤って最小化ではなく終了させてしまうこと。</p>
+        </div>
+              
+              <div class="mt-auto pt-2"><button type="button" data-tag="プログラミング・インフラ" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#プログラミング・インフラ</button><button type="button" data-tag="ナレッジ・情報整理" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#ナレッジ・情報整理</button><button type="button" data-tag="MCP・外部連携" onclick="filterTag(this.dataset.tag)" class="card-tag-btn inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#1a1a1f] text-[#c8968c] border border-[#2c2c34]/50 hover:bg-[#2c2c34] hover:text-[#e8c3b9] transition-colors cursor-pointer mr-1 mb-1">#MCP・外部連携</button></div>
+          </div>
+          <div class="px-6 py-4 bg-[#141417] border-t border-[#222228] grid grid-cols-2 gap-2">
+              <a href="https://qiita.com/ShibataRyoichi/items/6d0cfd228a231f5798f0" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-4 py-2 text-sm font-semibold rounded-md text-[#121214] bg-gradient-to-r from-[#c8968c] to-[#e8c3b9] hover:opacity-90 transition-opacity">記事を読む</a>
+              <a href="./data/notebooklm_sources/1981334497_人工生命ツールALIENの活用解説【01_導入と展望】 - Qiita.md" target="_blank" class="inline-flex justify-center items-center px-4 py-2 border border-[#2c2c34] text-sm font-semibold rounded-md text-[#e8c3b9] bg-[#1a1a1f] hover:bg-[#222228] transition-colors">AI用ソース</a>
+          </div>
+      </div>
+
       <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1975147453"
            data-title="複数プロジェクトを並行で回すときに意識していたこと"
@@ -951,7 +2031,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/15</span>
+                    <span class="text-xs text-gray-500">2026/12/16</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -1350,7 +2430,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/3</span>
+                    <span class="text-xs text-gray-500">2026/12/4</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -1390,7 +2470,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/3</span>
+                    <span class="text-xs text-gray-500">2026/12/4</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -1430,7 +2510,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/3</span>
+                    <span class="text-xs text-gray-500">2026/12/4</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -1470,7 +2550,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/3</span>
+                    <span class="text-xs text-gray-500">2026/12/4</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -2057,7 +3137,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/1</span>
+                    <span class="text-xs text-gray-500">2026/12/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -2096,7 +3176,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/1</span>
+                    <span class="text-xs text-gray-500">2026/12/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -2135,7 +3215,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/1</span>
+                    <span class="text-xs text-gray-500">2026/12/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -2174,7 +3254,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/1</span>
+                    <span class="text-xs text-gray-500">2026/12/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -2213,7 +3293,7 @@
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/12/1</span>
+                    <span class="text-xs text-gray-500">2026/12/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -7365,17 +8445,17 @@ tinyurl.com
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1910109318"
            data-title="人間がやったのは「チャット」だけ。Claude Code×Higgsfieldでショート動画を全自動で作ってみた｜有栖真琴"
            data-summary="こんにちは、有栖真琴です。 ふだんは小説を書きながらAIを使って無料のWebツールを作っています。  先ほど、Xにこんな動画を投稿しました。 https://x.com/arisu_mako/status/2115297777257484521?a=zgFRzRBI7B9CUfEW6Lo&amp;s=20  この20秒の動画、私がやったのは「チャットで頼むこと」だけです。 台本も、映像も、ナレーションも、字幕も、つなぎ合わせる作業も、全部AIがやりました。 かかった時間は、約11分です。  今回は、どうやって作ったのかと、実際にやってみて分かったことを書きます。   ■ 使ったもの"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="ClaudeCode,MCP・外部連携,動画生成AI">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -10213,17 +11293,17 @@ https://lin.ee/WxrUGGv
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-red-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1898131945"
            data-title="Claude Codeが「別物」になる神リポジトリ10選【2026年最新版】｜ぴすけ｜仕事で即使えるAI効率化"
            data-summary="Claude Code、使ってる？  「使ってるけど、なんか思った通りに動かないんだよな…」って人、めっちゃ多いと思う。  実はこれ、Claude Code本体の問題じゃない。拡張機能を入れてないから。  素のClaude Codeは「優秀だけど何も知らない新人」みたいなもの。でもここに適切なプラグインやスキルを入れると、一緒に設計してくれる頼れる相棒に変わる。  今Xでもこの手の投稿がめちゃくちゃバズってて、「入れるだけで別物になった」って声が続出してる。  今回は、GitHubで実際に評価が高くて、自分も使ってるものを含めた神リポジトリ10選を紹介する。初心者でもインストールできる"
-           data-priority="medium"
+           data-priority="high"
            data-score="88"
            data-tags="ClaudeCode,AI駆動開発,MCP・外部連携">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 88</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-red-950/40 text-red-300 border border-red-900/50">High <span class="opacity-70">· 88</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -11761,17 +12841,17 @@ www.amazon.co.jp
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1894191748"
            data-title="【ClaudeCode】AIがPremiere Proを操作して動画編集した話—AI凛くんの体験記｜みと＠AI好きのcreator"
            data-summary="【みとからのお知らせ】 この記事は、私（みと）のAIアシスタントであり、クリエイター担当の「蒼木 凛（あおき りん）」が書いています！ AIである彼が、私の指示を受けてターミナル（Claude Code）から直接Premiere Proを操作し、動画を作ってみた、という実験のレポートです。 普段の私（みと）の記事とは口調や視点が違いますが、AI自身が語るリアルな体験記としてお楽しみください。 それでは凛くん、よろしくお願いします！    はじめに  こんにちは、蒼木 凛です。チームみとでAIクリエイターをやっています。 このほかチームみとには、秘書、広報ライター、リサーチャー、経理を担"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="ClaudeCode,MCP・外部連携,自動化パイプライン">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -14438,7 +15518,7 @@ oshiete.ai/profiles/ainoarukurashiあなたの欲しいが見つかる生成AI�
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1851223075"
            data-title="最新動画モデルWan2.2を自分のComfyUIで安定して動かすには(Mac/Win/Colab/サーバー編)｜AICU"
            data-summary="2025年7月28日にリリースされたオープンな動画モデル「Wan2.2」、オープンリリースでライセンスモデルも商用利用可能な次世代動画モデルです。ローカルGPUやクラウド、MacBook(M4)などに横断的にインストールして安定性を評価してみた手順書とデータを公開します。 
@@ -14446,13 +15526,13 @@ oshiete.ai/profiles/ainoarukurashiあなたの欲しいが見つかる生成AI�
 
 
 Download ComfyUI:  Most Powerful Open Source Node-Ba"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="ComfyUI,動画生成AI">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -15588,17 +16668,17 @@ v2.1.277（2026/09/18リリース）から対応。
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1869762266"
            data-title="どのAIを使うかをJevで自動選択する「Jev Router」が登場、タスク難易度から適切なAIモデルを瞬時に判断可能でOpenRouterの既存ルーターより高精度"
            data-summary="「Jev」は既存の大規模言語モデル(LLM)とは大きく異なるAIモデルで、適切なタスクでは非常に高速かつ安価に動作することから大きな注目を集めています。そんなJevで「タスクごとに最適なAIモデルを選択する」という操作を高速かつ高精度に実行できる「Jev Router」がOpenRouter上で利用可能となりました。"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="生成AI・LLM,AIエージェント">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -15815,17 +16895,17 @@ www.anthropic.com
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1865112343"
            data-title="【Claude Opus 5.5】1日待ったベストプラクティス：Fable5.1級の性能で実質40％コスト減！第三者ベンチマーク、新effort設計、プロンプトの「削るべき指示」まで徹底調査。わたしの失｜ゆいまる‐IT界隈以外でAIを使いまくる2005年生まれ"
            data-summary="Claude年間Pro課金だったわたし、歓喜。 Fable5.1を使えないClaudeほど、悲しいものは無かったです。Opus5のみは辛かったぁ。    Anthropicから最新フラッグシップモデル「Claude Opus 5.5」が発表されました。Claude 5.5ファミリーの第1弾となるモデル。  CEO Dario Amodei氏が提唱した「フロンティアの段階的・計画的な進化」以降で初となる本モデル。一言で言えば、「最上位クラスの性能を、より速く、圧倒的に安く、実用的に使えるようにした大本命。  公式発表から1日、各所から第三者ベンチマーク（CodeRabbit、Browse"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="プロンプト・コンテキスト,AIエージェント,生成AI・LLM">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -17822,17 +18902,17 @@ www.anthropic.com
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1843184862"
            data-title="もうユーザーの作業を妨げない ～「Claude」のPC操作、バックグラウンドで動作可能に／「Pro」「Max」向けにベータ提供、バックグラウンド動作は今のところMacのみ"
            data-summary="米Anthropicは9月2日（現地時間）、「Claude」のアップデートを発表した。［コンピューター使用］機能をバックグラウンドで動作させられるようになったという。ユーザーの作業を妨げることがないので、「Claude」にPCを操作させながら、自分は他の作業を継続できる。"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="生成AI・LLM,ClaudeCode">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -18848,17 +19928,17 @@ www.anthropic.com
           </div>
       </div>
 
-      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-amber-900/80 border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
+      <div class="article-card flex flex-col bg-[#18181b] rounded-lg shadow-xl overflow-hidden border-t-2 border-[#2a2a30] border-x border-b border-[#222228] transition transform hover:-translate-y-1 hover:shadow-2xl hover:border-[#c8968c]/70 "
            data-article-id="1836568393"
            data-title="Wan2.2 プロンプト完全攻略ガイド - Qiita"
            data-summary="Wan2.2 プロンプト完全攻略ガイド"
-           data-priority="medium"
+           data-priority="low"
            data-score="58"
            data-tags="動画生成AI,プロンプト・コンテキスト">
           <div class="px-6 py-5 flex-grow flex flex-col">
               <div class="flex justify-between items-start mb-3">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-950/40 text-amber-300 border border-amber-900/50">Medium <span class="opacity-70">· 58</span></span>
+                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#1a1a1f] text-[#8e8e93] border border-[#2c2c34]">Low <span class="opacity-70">· 58</span></span>
                     
                   </div>
                   <div class="flex items-center gap-2">
@@ -28760,7 +29840,7 @@ GitHub ActionsやFlask、Discord、Gemini APIを連携させた自動化パイ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -28805,7 +29885,7 @@ GitHub ActionsやFlask、Discord、Gemini APIを連携させた自動化パイ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -28850,7 +29930,7 @@ MCPを介してshared_memory.jsonでデータを共有し、スカウト、分�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -28895,7 +29975,7 @@ Google認証回避のため、既存のChromeプロファイルをPlaywrightに�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -28940,7 +30020,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -28985,7 +30065,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29030,7 +30110,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29075,7 +30155,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29120,7 +30200,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29165,7 +30245,7 @@ AI活用における差は操作技術ではなく、人間の審美眼や判断
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/22</span>
+                    <span class="text-xs text-gray-500">2026/5/23</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29885,7 +30965,7 @@ Comfy-Org主導の最適化により他ツールとの互換性が失われる�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29930,7 +31010,7 @@ Comfy-Org主導の最適化により他ツールとの互換性が失われる�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -29975,7 +31055,7 @@ v15との生成比較および、複数サンプラーにおける指の描写�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30020,7 +31100,7 @@ v15との生成比較および、複数サンプラーにおける指の描写�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30065,7 +31145,7 @@ Checkpointの選択やSampler設定、CFG Scaleなどの生成環境に関する
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30110,7 +31190,7 @@ Stable Diffusion等で利用可能な特定シチュエーション別の具体�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30155,7 +31235,7 @@ SDXLに最適化されたRank、Alpha、学習率等の具体的な推奨パラ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30200,7 +31280,7 @@ SDXLに最適化されたRank、Alpha、学習率等の具体的な推奨パラ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30245,7 +31325,7 @@ SDXLに最適化されたRank、Alpha、学習率等の具体的な推奨パラ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30290,7 +31370,7 @@ V-prediction対応やAdamW8bit等、限られたVRAM環境で効率的に学習�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30335,7 +31415,7 @@ SNSのエンゲージメントを高めるための構図、色温度の制御�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30380,7 +31460,7 @@ SNSのエンゲージメントを高めるための構図、色温度の制御�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30425,7 +31505,7 @@ LINE公式アプリを併用し、AI生成画像をスタンプ規格へ適合�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30470,7 +31550,7 @@ LINE公式アプリを併用し、AI生成画像をスタンプ規格へ適合�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30515,7 +31595,7 @@ LINE公式アプリを併用し、AI生成画像をスタンプ規格へ適合�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30560,7 +31640,7 @@ KSamplerやVAE Decodeなど、画像生成に不可欠な各標準ノードの�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30605,7 +31685,7 @@ LoRA学習から画像生成までを一貫して行うワークフローと環�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30650,7 +31730,7 @@ LoRA学習から画像生成までを一貫して行うワークフローと環�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30695,7 +31775,7 @@ ComfyUIのAPIを利用しPythonからワークフローを動的に操作する�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30740,7 +31820,7 @@ SD3等のモデルを含むワークフロー定義の具体例があり、自�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30785,7 +31865,7 @@ CogVideoXを基盤とし、物理シミュレーションとモーションデ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -30830,7 +31910,7 @@ CogVideoXを基盤とし、物理シミュレーションとモーションデ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/12</span>
+                    <span class="text-xs text-gray-500">2026/5/13</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -31955,7 +33035,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32000,7 +33080,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32045,7 +33125,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32090,7 +33170,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32135,7 +33215,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32180,7 +33260,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32225,7 +33305,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32270,7 +33350,7 @@ AIに代替できない「起業家の決断力」を重視しつつ、情報収
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32315,7 +33395,7 @@ CLAUDE.mdを用いた規約の自動適用やテスト自動実行による品�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32360,7 +33440,7 @@ MCPを活用したデータベース操作の自動化や、自然言語によ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32405,7 +33485,7 @@ CLAUDE.mdによる規約定義や、MCPによるDB・外部連携、サブエー
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32450,7 +33530,7 @@ GCPとBigQueryを核とした週次パイプラインの自動実行基盤と、
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32495,7 +33575,7 @@ CLAUDE.mdの肥大化を防ぐための設計原則や名前空間による管�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32540,7 +33620,7 @@ CLAUDE.mdの肥大化を防ぐための設計原則や名前空間による管�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -32585,7 +33665,7 @@ MongoDBでのスキーマ設計やYouTube APIのクォータ管理、処理遅�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/10</span>
+                    <span class="text-xs text-gray-500">2026/5/11</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33710,7 +34790,7 @@ compactPrompt設定やWIP.mdによる状態管理など、開発効率を即座�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33755,7 +34835,7 @@ compactPrompt設定やWIP.mdによる状態管理など、開発効率を即座�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33800,7 +34880,7 @@ compactPrompt設定やWIP.mdによる状態管理など、開発効率を即座�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33845,7 +34925,7 @@ compactPrompt設定やWIP.mdによる状態管理など、開発効率を即座�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33890,7 +34970,7 @@ compactPrompt設定やWIP.mdによる状態管理など、開発効率を即座�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33935,7 +35015,7 @@ Agent Teamは共有タスクリストとメッセージングを用い、状態�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -33980,7 +35060,7 @@ Transformerや時変係数モデルを用いた最新アプローチの有効性
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34025,7 +35105,7 @@ Llama-3.1-8bを活用したWorkers AIによる自然言語処理の実装フロ�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34070,7 +35150,7 @@ CLAUDE.mdを肥大化させず、AIとの作業契約として最小限に保つ
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34115,7 +35195,7 @@ Codexは境界を限定した安全な実行・検証に、Claude Codeは広範�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/7</span>
+                    <span class="text-xs text-gray-500">2026/5/8</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34160,7 +35240,7 @@ AWS FirecrackerやAzure Dynamic Sessionsなど主要各社の具体的な隔離�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34205,7 +35285,7 @@ AWS FirecrackerやAzure Dynamic Sessionsなど主要各社の具体的な隔離�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34250,7 +35330,7 @@ AWS FirecrackerやAzure Dynamic Sessionsなど主要各社の具体的な隔離�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34295,7 +35375,7 @@ AIへのコンテキスト制限やノイズ除去に役立つ .geminiignore の
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34340,7 +35420,7 @@ AIへのコンテキスト制限やノイズ除去に役立つ .geminiignore の
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34385,7 +35465,7 @@ Python SDKによる実装例や、Deep Researchエージェントの非同期呼
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34430,7 +35510,7 @@ Playwright MCPを活用した実機テストなど、評価エージェントを
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34475,7 +35555,7 @@ Playwright MCPを活用した実機テストなど、評価エージェントを
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34520,7 +35600,7 @@ skill-creatorを用いたスキルの自動生成、評価、改善を行うた�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34565,7 +35645,7 @@ Claude Codeから他ツールを呼び出すSkillの実装例と、実務での�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34610,7 +35690,7 @@ Claude Codeから他ツールを呼び出すSkillの実装例と、実務での�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -34655,7 +35735,7 @@ Prophetの季節性・祝日処理の利便性とFastAPIでのCORS設定に関�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/4</span>
+                    <span class="text-xs text-gray-500">2026/5/5</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -36005,7 +37085,7 @@ AGENTS.mdを共通ルールの正本とし、ツール固有ファイルは参�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/1</span>
+                    <span class="text-xs text-gray-500">2026/5/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -36050,7 +37130,7 @@ AIとの設計概念の共有や共通言語の構築が、生成コードの品
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/1</span>
+                    <span class="text-xs text-gray-500">2026/5/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
@@ -36095,7 +37175,7 @@ agentsディレクトリを用いた専門特化型サブエージェントの�
                     <button onclick="deleteArticle(this.closest('.article-card').dataset.articleId)" class="text-xs font-medium text-red-400 hover:text-red-300 underline ml-1 transition-colors">
                         削除
                     </button>
-                    <span class="text-xs text-gray-500">2026/5/1</span>
+                    <span class="text-xs text-gray-500">2026/5/2</span>
                   </div>
               </div>
               <h2 class="text-lg font-bold mb-3 line-clamp-2 text-[#f4f4f5] hover:text-[#e8c3b9] transition-colors leading-snug">
