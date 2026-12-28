@@ -333,3 +333,4 @@
 - Phaser 公式スキル3件を隔離・検品（未承認）: 163122 phaser4-core（REVIEW、検品役は route C）、163124 game-setup-and-config（NO_FLAGS、同 C）、163125 scenes（NO_FLAGS、同 A）。ID の接頭は 20261228-、末尾は -phaserjs-phaser。残り30件は未取得。
 - 検証: test_search_kb_baseline 12/0、search_kb でヒット。本番ページ表示は未確認。push していない。
 - 戻し方: コミット ffbc970 を revert（push はオーナー承認）。
+- 追記: オーナーが 163125 scenes を承認（route=A、NO_FLAGS、list で active、「Phaser シーン管理」で検索ヒット）。163122・163124 は未承認。
