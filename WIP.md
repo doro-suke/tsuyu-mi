@@ -319,3 +319,4 @@
 - 単体で取り直した6件は承認可: gsap-core / gsap-timeline（NO_FLAGS）/ gsap-scrolltrigger は検品ルート A。remotion-create / captions / render は検品ルート C（実行手順。パッケージ取得あり）。report.md は `data/quarantine/20261228-1440*`。
 - gsap-scrolltrigger の横スクロール例に誤り（235行 `Max.max`）。
 - 未完了: オーナーの承認判断。HyperFrames は未承認（単体の小分けは未実施）。
+- 追記: オーナーが gsap-core / gsap-timeline / gsap-scrolltrigger の3件を承認（route A、vault 登録）。Remotion 3件は未承認（動画を作り始める時に判断）。
