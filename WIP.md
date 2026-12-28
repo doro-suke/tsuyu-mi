@@ -321,3 +321,9 @@
 - 未完了: オーナーの承認判断。HyperFrames は未承認（単体の小分けは未実施）。
 - 追記: オーナーが gsap-core / gsap-timeline / gsap-scrolltrigger の3件を承認（route A、vault 登録）。Remotion 3件は未承認（動画を作り始める時に判断）。
 - 追記: オーナーが push 済み（d49c4e6..6f07788）。
+
+## 2026-12-28 wrap-up 4（Claude Code）
+- 完了: 動画制作16選を記事登録（計866件）、GSAP の3件をオーナーが承認、6f07788 まで push 済み。
+- 検証: test_search_kb_baseline 12/0（記事登録後）。vault は「GSAP スクロール連動」で gsap-scrolltrigger がヒット。pages の公開処理（wrap-up 時点）: completed success 6f07788。本番ページの表示は未確認。
+- 未完了: 記録コミットの push（次の push に同梱でよい）。Remotion 3件の承認判断（動画を作り始める時）。GSAP のプロジェクト導入（希望が出たら）。scan の frontmatter フック検出（未着手）。
+- 再開手順: `STATE.md` → `git status -sb` → `git fetch`。12-29 以降は `docs/skill_trials.md` の試用判定。
