@@ -334,3 +334,4 @@
 - 検証: test_search_kb_baseline 12/0、search_kb でヒット。本番ページ表示は未確認。push していない。
 - 戻し方: コミット ffbc970 を revert（push はオーナー承認）。
 - 追記: オーナーが 163125 scenes を承認（route=A、NO_FLAGS、list で active、「Phaser シーン管理」で検索ヒット）。163122・163124 は未承認。
+- 追記: オーナーが 163124 game-setup-and-config も承認（route=A、NO_FLAGS、list で active）。未承認は 163122 のみ。オーナーが push（6f07788..c6f55a7）。pages の公開処理: completed success c6f55a7。本番ページの表示は未確認。
