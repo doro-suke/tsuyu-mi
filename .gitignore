@@ -27,3 +27,6 @@ docs/drafts/shorts-jp/
 # Skill activation ledger (contains local absolute paths; repo is PUBLIC)
 data/skill_activations/
 .tmp_skill_activate/
+
+# Private know-how (may be sold; repo is PUBLIC)
+private_knowhow/

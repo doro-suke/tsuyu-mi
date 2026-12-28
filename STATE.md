@@ -23,6 +23,7 @@
 - スキル司書の次フェーズ候補と仮実装の確認は `QUESTIONS.md`。
 
 ## 外部との接点
+- `private_knowhow/`（Git管理外・非公開）: 各セッションの制作ノウハウ置き場。書き方は同フォルダの README（2026-12-28）。
 - `node scripts/install_skills.js` で `~/.gemini/config/` と `~/.claude/` の `vesper-kb` / `vesper-librarian` を更新。
 - 他セッションから `feedback <id> --useful|--miss [--query "..."]` で `data/kb_feedback.json` に記録。
 - `git push` はオーナーが実行する（`! git -C <このフォルダ> push origin main`）。
