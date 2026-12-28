@@ -335,3 +335,9 @@
 - 戻し方: コミット ffbc970 を revert（push はオーナー承認）。
 - 追記: オーナーが 163125 scenes を承認（route=A、NO_FLAGS、list で active、「Phaser シーン管理」で検索ヒット）。163122・163124 は未承認。
 - 追記: オーナーが 163124 game-setup-and-config も承認（route=A、NO_FLAGS、list で active）。未承認は 163122 のみ。オーナーが push（6f07788..c6f55a7）。pages の公開処理: completed success c6f55a7。本番ページの表示は未確認。
+
+## 2026-12-28 wrap-up 5
+- 完了: 記事 2026122804（計867件）、Phaser スキル2件（163124・163125）の承認、push（c6f55a7、公開処理は success）。
+- 検証: test_search_kb_baseline 12/0（記事登録後）。本番ページの表示は未確認。他のテストは未実行。
+- 残り: phaser4-core（20261228-163122、REVIEW=外部CDNの案内、検品役は route C）と Remotion 3件は未承認で、使う時に判断。手元の記録コミットは次の push に含める。
+- 次回: `STATE.md` を読む。12-29 以降は `docs/skill_trials.md` の試用スキルを使用記録で判定する。
