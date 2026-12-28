@@ -327,3 +327,9 @@
 - 検証: test_search_kb_baseline 12/0（記事登録後）。vault は「GSAP スクロール連動」で gsap-scrolltrigger がヒット。pages の公開処理（wrap-up 時点）: completed success 6f07788。本番ページの表示は未確認。
 - 未完了: 記録コミットの push（次の push に同梱でよい）。Remotion 3件の承認判断（動画を作り始める時）。GSAP のプロジェクト導入（希望が出たら）。scan の frontmatter フック検出（未着手）。
 - 再開手順: `STATE.md` → `git status -sb` → `git fetch`。12-29 以降は `docs/skill_trials.md` の試用判定。
+
+## 2026-12-28 ゲーム制作リポジトリ16選の取り込み
+- 記事 2026122804 を登録（計867件）。16件の実在とライセンスを gh api で確認。ツール本体の取得・導入はしていない。
+- Phaser 公式スキル3件を隔離・検品（未承認）: 163122 phaser4-core（REVIEW、検品役は route C）、163124 game-setup-and-config（NO_FLAGS、同 C）、163125 scenes（NO_FLAGS、同 A）。ID の接頭は 20261228-、末尾は -phaserjs-phaser。残り30件は未取得。
+- 検証: test_search_kb_baseline 12/0、search_kb でヒット。本番ページ表示は未確認。push していない。
+- 戻し方: コミット ffbc970 を revert（push はオーナー承認）。
