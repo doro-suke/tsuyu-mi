@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T05:41:14.166Z",
+  "updated_at": "2026-12-28T07:31:17.834Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -16954,6 +16954,38 @@
       "is_structured": true,
       "analyzed_at": "2026-12-28T05:41:14.165Z",
       "markdown_path": "data/notebooklm_sources/2026122803_Claudeで動画制作をするための無料GitHubリポジトリ16選（モーション・3D・AI動画・レンダリング）.md"
+    },
+    {
+      "id": "2026122804",
+      "url": "local://pasted/2026-12-28-game-repos-16",
+      "title": "Claudeでゲームを作るための無料GitHubリポジトリ16選（エンジン・物理・素材・音声・会話・通信）",
+      "excerpt": "Claudeでゲームを作るための無料GitHubリポジトリ16選（エンジン・物理・素材・音声・会話・通信）",
+      "summary": "【結論】ゲームをAIと作るときは、先に作る形（ブラウザ2D・3D・ネイティブ）を決め、エンジンを1つ選んでから、足りない役割の道具だけを足す。\n【NG】紹介された16件をまとめて入れること。エンジン同士や物理エンジン同士は役割が重なる。",
+      "score": 80,
+      "domain": "other",
+      "source": "Local Stock",
+      "core_rule": "ゲームをAIと作るときは、先に作る形（ブラウザ2D・3D・ネイティブ）を決め、エンジンを1つ選んでから、足りない役割の道具だけを足す。",
+      "anti_pattern": "紹介された16件をまとめて入れること。エンジン同士や物理エンジン同士は役割が重なる。",
+      "specific_tags": [
+        "Godot",
+        "Phaser",
+        "Bevy",
+        "Babylon.js",
+        "物理エンジン",
+        "ドット絵",
+        "Ink",
+        "Colyseus"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "ゲーム開発",
+        "ClaudeCode"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-28T07:31:17.819Z",
+      "markdown_path": "data/notebooklm_sources/2026122804_Claudeでゲームを作るための無料GitHubリポジトリ16選（エンジン・物理・素材・音声・会話・通信）.md"
     }
   ]
 }
