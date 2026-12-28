@@ -320,3 +320,4 @@
 - gsap-scrolltrigger の横スクロール例に誤り（235行 `Max.max`）。
 - 未完了: オーナーの承認判断。HyperFrames は未承認（単体の小分けは未実施）。
 - 追記: オーナーが gsap-core / gsap-timeline / gsap-scrolltrigger の3件を承認（route A、vault 登録）。Remotion 3件は未承認（動画を作り始める時に判断）。
+- 追記: オーナーが push 済み（d49c4e6..6f07788）。

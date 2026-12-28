@@ -6,7 +6,7 @@
 - 既読・削除の状態はブラウザの localStorage に保存される（`bookmarks.json` の status からは分からない）。
 
 ## 直近の主な変更
-- 2026-12-28: デザインスキル紹介2本と動画制作16選を記事登録（手元コミットは未 push）。GSAP の公式スキル3件はオーナーが承認、Remotion 3件は未承認（WIP 末尾）。検品結果は WIP 末尾。MengTo の no-ai-design-slop はオーナーが vault に承認（プロジェクトへの導入は未）。
+- 2026-12-28: デザインスキル紹介2本と動画制作16選を記事登録して push 済み（6f07788）。GSAP の公式スキル3件はオーナーが承認、Remotion 3件は未承認（WIP 末尾）。検品結果は WIP 末尾。MengTo の no-ai-design-slop はオーナーが vault に承認（プロジェクトへの導入は未）。
 - 2026-12-28: コンテキストファイルを整理（`lessons.md` はルールのみ、古い WIP は `docs/archive/`）。上限確認は `node scripts/check_context_size.js`。
 - 2026-12-23: origin を merge して f5c4ab9 まで push 済み。司書に検索ノイズの `--miss` 記録を追加して配布済み。Edit deny の重複と広い許可ルールを整理。本番ページの表示を確認（834件、コンソールエラーなし）。
 - 2026-12-15: 承認済みスキル導入 CLI `scripts/skill_activate.js`（9b2a935）。3件×2プロジェクトを試用中。手動確認は項目1〜3が合格、4〜6は省略＝実端末では未確認。
