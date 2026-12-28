@@ -306,3 +306,9 @@
 - 戻し方: 本コミットを `git revert`。
 - 次回: 承認の要否。frontmatter のフックを scan が検出できるようにする改修は提案のみ。
 - 追記: オーナーが 20261228-143152-MengTo-Skills を承認（route A、vault 登録）。プロジェクトへの導入はしていない。取り消しは `node scripts/skill_approve.js revoke <vault-id>`。
+
+## 2026-12-28 wrap-up 3（Claude Code）
+- 完了: デザインスキル紹介2本を記事登録（計865件、df5343c）。スキルを検品し、MengTo no-ai-design-slop をオーナーが vault に承認（c997add）。
+- 検証: test_search_kb_baseline 12/0（記事登録後）。vault は「no-ai-design-slop」で検索ヒット。「AIっぽいデザイン」では上位5件の表示に出ない（承認時に日本語キーワードなし）。他のテストと本番ページ表示は未確認。
+- 未完了: 手元コミットの push（オーナー）。vault の annotate（任意）。プロジェクトへの導入（希望が出たら）。scan が frontmatter のフックを検出していない（taste-skill で確認。改修は未着手）。
+- 再開手順: `STATE.md` → `git status -sb` → `git fetch` → 上の未完了。12-29 以降は `docs/skill_trials.md` の試用判定。

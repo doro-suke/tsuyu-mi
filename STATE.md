@@ -6,13 +6,14 @@
 - 既読・削除の状態はブラウザの localStorage に保存される（`bookmarks.json` の status からは分からない）。
 
 ## 直近の主な変更
-- 2026-12-28: デザインスキル紹介2本を記事登録（未 push）。検品結果は WIP 末尾。MengTo の no-ai-design-slop はオーナーが vault に承認（プロジェクトへの導入は未）。
+- 2026-12-28: デザインスキル紹介2本を記事登録（手元コミットは未 push）。検品結果は WIP 末尾。MengTo の no-ai-design-slop はオーナーが vault に承認（プロジェクトへの導入は未）。
 - 2026-12-28: コンテキストファイルを整理（`lessons.md` はルールのみ、古い WIP は `docs/archive/`）。上限確認は `node scripts/check_context_size.js`。
 - 2026-12-23: origin を merge して f5c4ab9 まで push 済み。司書に検索ノイズの `--miss` 記録を追加して配布済み。Edit deny の重複と広い許可ルールを整理。本番ページの表示を確認（834件、コンソールエラーなし）。
 - 2026-12-15: 承認済みスキル導入 CLI `scripts/skill_activate.js`（9b2a935）。3件×2プロジェクトを試用中。手動確認は項目1〜3が合格、4〜6は省略＝実端末では未確認。
 - 2026-12-14〜15: 『魔王軍採用録』の分析・note素材（`docs/` に未追跡）。仕組みの移植は『猫の手も借りてNTR』側で実装中。note 原稿化は保留。
 
 ## 次回課題・既知の課題
+- `skill_intake.js scan` は SKILL.md の frontmatter のフックを判定に数えない（taste-skill で確認、改修は未着手）。
 - 参考集: `node scripts/export_references.js` で非公開の一覧を書き出す（設計は `private_knowhow/`）。Raindrop のコレクションは作成済み。項目ありの確認と Google ドライブへの控え（各セッションの書き込みあり。次の課題）は未。
 - Raindrop の古い未登録799件（主に2026-01〜03）は取り込まないと決定（12-28。必要になれば走査範囲を広げて取り込める）。
 - 12-28 に取り込んだ27件（計863件）は push 済み（fb16a9a）。
