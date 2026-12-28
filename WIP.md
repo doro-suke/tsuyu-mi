@@ -286,3 +286,9 @@
 - `private_knowhow/`（Git管理外）を追加。`scripts/export_references.js` で Raindrop の該当コレクションをそこへ書き出す。
 - 確認: コレクション未作成の場合の表示と整形関数のみ。実データでは未実行。
 - 戻し方: 該当コミットを revert。
+
+## 2026-12-28 wrap-up 2（Claude Code）
+- 完了: 取り込み分を push（fb16a9a、オーナー実行）。Raindrop の参考用コレクションを作成し、書き出しを空の状態で確認。Gemini の定時実行の出力が Gmail から読めることを確認。`private_knowhow/` に各セッションの書き込みが始まった。
+- 検証: コンテキストサイズ確認のみ（テストスイートなし）。本番ページの表示は未確認。参考書き出しの項目ありの実行は未確認。
+- 未完了: `private_knowhow/` を Google ドライブ（非公開）へ控える（秘密情報がないか確認してから）。12-29 以降の試用スキル判定。未 push の docs コミットは次の機会に。
+- 再開手順: `STATE.md` → `git status -sb` → 上の未完了。
