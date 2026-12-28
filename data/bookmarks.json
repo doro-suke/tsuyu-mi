@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T05:32:57.309Z",
+  "updated_at": "2026-12-28T05:41:14.166Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -16920,6 +16920,40 @@
       "is_structured": true,
       "analyzed_at": "2026-12-28T05:32:57.308Z",
       "markdown_path": "data/notebooklm_sources/2026122802_AIっぽいデザイン（AIスロップ）を避けるスキル5選.md"
+    },
+    {
+      "id": "2026122803",
+      "url": "local://pasted/2026-12-28-video-repos-16",
+      "title": "Claudeで動画制作をするための無料GitHubリポジトリ16選（モーション・3D・AI動画・レンダリング）",
+      "excerpt": "Claudeで動画制作をするための無料GitHubリポジトリ16選（モーション・3D・AI動画・レンダリング）",
+      "summary": "【結論】動画をAIに作らせるときは、モーション・3D・動画生成・レンダリングの役割ごとに道具を分け、用途とライセンスと必要な計算機を確かめて必要なものだけ使う。\n【NG】「すべて無料」「つなげばMP4まで作れる」という紹介文のまま、ライセンス条件やGPUの要否を確かめずに全部入れること。",
+      "score": 80,
+      "domain": "other",
+      "source": "Local Stock",
+      "core_rule": "動画をAIに作らせるときは、モーション・3D・動画生成・レンダリングの役割ごとに道具を分け、用途とライセンスと必要な計算機を確かめて必要なものだけ使う。",
+      "anti_pattern": "「すべて無料」「つなげばMP4まで作れる」という紹介文のまま、ライセンス条件やGPUの要否を確かめずに全部入れること。",
+      "specific_tags": [
+        "Remotion",
+        "HyperFrames",
+        "GSAP",
+        "Three.js",
+        "ComfyUI",
+        "FFmpeg",
+        "BlenderMCP",
+        "動画制作"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "動画生成AI",
+        "ClaudeCode",
+        "ゲーム開発",
+        "ComfyUI"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-28T05:41:14.165Z",
+      "markdown_path": "data/notebooklm_sources/2026122803_Claudeで動画制作をするための無料GitHubリポジトリ16選（モーション・3D・AI動画・レンダリング）.md"
     }
   ]
 }
