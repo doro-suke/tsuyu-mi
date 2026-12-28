@@ -10,7 +10,6 @@
 - 2026-12-28: コンテキストファイルを整理（`lessons.md` はルールのみ、古い WIP は `docs/archive/`）。上限確認は `node scripts/check_context_size.js`。
 - 2026-12-23: origin を merge して f5c4ab9 まで push 済み。司書に検索ノイズの `--miss` 記録を追加して配布済み。Edit deny の重複と広い許可ルールを整理。本番ページの表示を確認（834件、コンソールエラーなし）。
 - 2026-12-15: 承認済みスキル導入 CLI `scripts/skill_activate.js`（9b2a935）。3件×2プロジェクトを試用中。手動確認は項目1〜3が合格、4〜6は省略＝実端末では未確認。
-- 2026-12-14〜15: 『魔王軍採用録』の分析・note素材（`docs/` に未追跡）。仕組みの移植は『猫の手も借りてNTR』側で実装中。note 原稿化は保留。
 
 ## 次回課題・既知の課題
 - `skill_intake.js scan` は SKILL.md の frontmatter のフックを判定に数えない（taste-skill で確認、改修は未着手）。
