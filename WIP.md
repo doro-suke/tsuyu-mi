@@ -292,3 +292,16 @@
 - 検証: コンテキストサイズ確認のみ（テストスイートなし）。本番ページの表示は未確認。参考書き出しの項目ありの実行は未確認。
 - 未完了: `private_knowhow/` を Google ドライブ（非公開）へ控える（秘密情報がないか確認してから）。12-29 以降の試用スキル判定。未 push の docs コミットは次の機会に。
 - 再開手順: `STATE.md` → `git status -sb` → 上の未完了。
+
+## 2026-12-28 デザインスキル紹介2本の取り込み（Claude Code）
+- 変更: 記事 2026122801（10選）・2026122802（脱AI感5選）を追加（計865件、score 80 は手動）。origin/main の自動同期1件を merge。
+- 検品（いずれも未承認・未導入。隔離は data/quarantine/20261228-*、スキルのフォルダ単位の結果）:
+  - MengTo no-ai-design-slop: REVIEW／検品役 A。report.md 作成済み（20261228-143152）。承認はオーナー。
+  - samber frontend-design-deslop: BLOCK_RECOMMEND（high は eval_methodology への誤検知とみられる）。承認CLIは拒否する仕様。
+  - ui-ux-pro-max: REVIEW／A。中核の scripts と CSV が未取得で、取り込めるのは文書3件だけ。
+  - Hallmark: BLOCK_RECOMMEND／reject（未検査の .mjs 実行、フック追加、外部API）。
+  - taste-skill: BLOCK_RECOMMEND／reject（Stop フックで未検査の gate.mjs を自動実行）。機械判定はこのフックを数えていない。
+- 4hands.dev/tactile-design は HTTP 402 で未確認。
+- 確認: test_search_kb_baseline 12/0。
+- 戻し方: 本コミットを `git revert`。
+- 次回: 承認の要否。frontmatter のフックを scan が検出できるようにする改修は提案のみ。

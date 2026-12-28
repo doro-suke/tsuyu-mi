@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T00:49:26.386Z",
+  "updated_at": "2026-12-28T05:32:57.309Z",
   "articles": [
     {
       "id": "loc_20261214_8b0a401c31",
@@ -16852,6 +16852,74 @@
       "is_structured": true,
       "analyzed_at": "2026-12-28T00:49:26.386Z",
       "markdown_path": "data/notebooklm_sources/1981333349_AI駆動ニュースサイト制作記③ サイトマップ(案)を作ったら、作るものが見えてきた｜Miccell(ミクセル) _ 人生を楽しむ仕組みを作る.md"
+    },
+    {
+      "id": "2026122801",
+      "url": "local://quarantine/20261228-142423-local-pasted",
+      "title": "AIのウェブデザインを底上げするスキル10選（Hallmark・UI/UX Pro Max・Taste Skill ほか）",
+      "excerpt": "AIのウェブデザインを底上げするスキル10選（Hallmark・UI/UX Pro Max・Taste Skill ほか）",
+      "summary": "【結論】ウェブの見た目はプロンプトの手直しを重ねる前に、用途に合うデザインスキル（脱AI感・配色と書体・図表・スライドなど）を選び、隔離検品を通してから使う。\n【NG】紹介文のスター数や評価を鵜呑みにして、外部スキルを検品せず直接インストールすること。",
+      "score": 80,
+      "domain": "other",
+      "source": "Local Stock",
+      "core_rule": "ウェブの見た目はプロンプトの手直しを重ねる前に、用途に合うデザインスキル（脱AI感・配色と書体・図表・スライドなど）を選び、隔離検品を通してから使う。",
+      "anti_pattern": "紹介文のスター数や評価を鵜呑みにして、外部スキルを検品せず直接インストールすること。",
+      "specific_tags": [
+        "Hallmark",
+        "ui-ux-pro-max",
+        "taste-skill",
+        "scroll-world",
+        "frontend-slides",
+        "diagram-design",
+        "archify",
+        "stitch-skills",
+        "UIデザイン"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "UI・デザイン",
+        "ClaudeCode",
+        "AIエージェント",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-28T05:32:57.291Z",
+      "markdown_path": "data/notebooklm_sources/2026122801_AIのウェブデザインを底上げするスキル10選（Hallmark・UI_UX Pro Max・Taste Skill ほか）.md"
+    },
+    {
+      "id": "2026122802",
+      "url": "local://quarantine/20261228-143244-local-pasted",
+      "title": "AIっぽいデザイン（AIスロップ）を避けるスキル5選",
+      "excerpt": "AIっぽいデザイン（AIスロップ）を避けるスキル5選",
+      "summary": "【結論】AIっぽい画面を避けるには、ばらつき・動き・密度と、レイアウト・タイポグラフィ・面・モーションの規則を先に決めてから作る。\n【NG】紫のグラデーションや型どおりのレイアウトを、指定なしのまま受け入れること。",
+      "score": 80,
+      "domain": "other",
+      "source": "Local Stock",
+      "core_rule": "AIっぽい画面を避けるには、ばらつき・動き・密度と、レイアウト・タイポグラフィ・面・モーションの規則を先に決めてから作る。",
+      "anti_pattern": "紫のグラデーションや型どおりのレイアウトを、指定なしのまま受け入れること。",
+      "specific_tags": [
+        "AIスロップ",
+        "taste-skill",
+        "tactile-design",
+        "frontend-design",
+        "frontend-design-deslop",
+        "no-ai-design-slop",
+        "UIデザイン"
+      ],
+      "read_now_reason": "",
+      "defer_reason": "",
+      "tags": [
+        "UI・デザイン",
+        "ClaudeCode",
+        "AIエージェント",
+        "生成AI・LLM"
+      ],
+      "status": "unread",
+      "is_structured": true,
+      "analyzed_at": "2026-12-28T05:32:57.308Z",
+      "markdown_path": "data/notebooklm_sources/2026122802_AIっぽいデザイン（AIスロップ）を避けるスキル5選.md"
     }
   ]
 }

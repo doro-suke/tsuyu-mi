@@ -1,14 +1,14 @@
 # STATE — Vesper の現在地（30行以内・上書き式）
 最終更新: 2026-12-28 / 更新者: Claude Code
 ## 概要
-- Raindrop.io ブックマーク＋ローカルメディア（計 **863件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
+- Raindrop.io ブックマーク＋ローカルメディア（計 **865件**）を AI で構造化要約・スコア付けし、PWA ダッシュボード（`index.html`）と NotebookLM / カテゴリ別 Markdown に反映。毎日 09:00(JST) に GitHub Actions（`sync.yml`）で自動同期。
 - 他プロジェクト横断ナレッジ基盤 **`vesper-kb`**（`scripts/search_kb.js`）と専属司書 **`vesper-librarian`** が稼働中。Vesper のセッションは司書役で、PdM ではない。
 - 既読・削除の状態はブラウザの localStorage に保存される（`bookmarks.json` の status からは分からない）。
 
 ## 直近の主な変更
+- 2026-12-28: デザインスキル紹介2本を記事登録（未 push）。検品結果は WIP 末尾。承認候補は MengTo の no-ai-design-slop のみ（未承認）。
 - 2026-12-28: コンテキストファイルを整理（`lessons.md` はルールのみ、古い WIP は `docs/archive/`）。上限確認は `node scripts/check_context_size.js`。
 - 2026-12-23: origin を merge して f5c4ab9 まで push 済み。司書に検索ノイズの `--miss` 記録を追加して配布済み。Edit deny の重複と広い許可ルールを整理。本番ページの表示を確認（834件、コンソールエラーなし）。
-- 2026-12-23: Shorts 草案の予約9本を答え合わせ（順位相関 0.12、n=9）。**vault 登録はしない**（`docs/drafts/shorts-jp/`、Git管理外）。
 - 2026-12-15: 承認済みスキル導入 CLI `scripts/skill_activate.js`（9b2a935）。3件×2プロジェクトを試用中。手動確認は項目1〜3が合格、4〜6は省略＝実端末では未確認。
 - 2026-12-14〜15: 『魔王軍採用録』の分析・note素材（`docs/` に未追跡）。仕組みの移植は『猫の手も借りてNTR』側で実装中。note 原稿化は保留。
 
