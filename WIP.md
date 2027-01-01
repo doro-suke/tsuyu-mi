@@ -347,3 +347,19 @@
 - 一覧は手動更新（自動で追記されない）。生成スクリプトはセッションの一時領域のみ。
 - 検証: test_search_kb_baseline 12/0、検索「便利サイト」でヒット、リンク31件。本番表示は push 後に確認。
 - 戻し方: このコミットを `git revert`。
+
+## 2026-12-31 試用スキルの継続判断（Claude Code）
+- 完了: 6件を判定。NTR の game-feel・game-ui-basics は継続、NTR の godot-signals-groups と Godot_MVP_Boilerplate の3件は 2027-01-12 まで延長。
+- 根拠: Claude Code の会話記録（12-15 以降）。他の AI ツールの利用は未確認。
+- 戻し方: STATE.md と WIP.md は `git restore`。docs/skill_trials.md は未追跡なので手で戻す。
+- 次回: 01-12 以降に再判定。記録がなければ中止（uninstall はオーナー）。
+
+## 2026-12-31 wrap-up（Claude Code）
+- 検証: `check_context_size.js` は終了コード0（超過なし）。変更は記録のみで、テストは未実行。
+- 未完了: STATE.md と WIP.md の記録は未コミット。
+- 再開手順: `STATE.md` → `git status -sb` → `git fetch`。01-12 以降に `docs/skill_trials.md` の延長4件を再判定。
+
+## 2027-01-01 wrap-up（Claude Code・広報セッション経由のオーナー依頼）
+- 確認: `git fetch` 後、origin/main が自動同期の3コミット分先行（2cb7b2e, 41d67b9, eb9753f）。取り込みはオーナー未回答のため未実施。
+- 記録のみの変更。テストは未実行。push はしていない。
+- 再開手順: `STATE.md` → `git status -sb` → `git merge origin/main`。
