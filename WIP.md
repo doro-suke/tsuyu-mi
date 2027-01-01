@@ -363,3 +363,8 @@
 - 確認: `git fetch` 後、origin/main が自動同期の3コミット分先行（2cb7b2e, 41d67b9, eb9753f）。取り込みはオーナー未回答のため未実施。
 - 記録のみの変更。テストは未実行。push はしていない。
 - 再開手順: `STATE.md` → `git status -sb` → `git merge origin/main`。
+
+## 2027-01-01 自動同期の取り込み（Claude Code・オーナー依頼）
+- origin/main の自動同期4コミット（〜5571bb1）を衝突なしでマージ。変更は index.html と data/notebooklm_master.md。868件は変わらず。
+- テストは未実行。push はしていない（ローカルが先行）。戻し方: 新しいコミットで対応（履歴は書き換えない）。
+- 次回: push はオーナー実行。上の「取り込みは未実施」は解消。
